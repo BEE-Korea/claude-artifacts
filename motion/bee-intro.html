@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEE Korea 소개</title>
+<meta name="description" content="BEE Korea 소개 모션 영상 — 웹 재생 + MP4 렌더 공용 소스 (가로·숏츠 · 한국어·영어)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=block" rel="stylesheet">
+<!--
+  한 소스 → 4가지 영상:  ?lang=ko|en  &fmt=wide|short   (render=1 은 MP4 렌더용)
+  - 장면 길이 = 그 장면 내레이션 길이 + 여유. 길이표 = bee-intro.narr-<lang>.js (tools/narrate.py 가 만든다)
+  - 장면 안의 움직임은 T.p('낱말') = 내레이션에서 그 낱말이 나올 무렵에 맞춘다 (글자 위치 비례)
+  - MP4: tools/make-motion.sh bee-intro ko wide   ·  문구 출처 = ~/scripts/docs/BEE-IDENTITY.md
+-->
+<script>
+  const P = new URLSearchParams(location.search);
+  const LANG = P.get('lang') === 'en' ? 'en' : 'ko', FMT = P.get('fmt') === 'short' ? 'short' : 'wide';
+  document.write('<script src="bee-intro.narr-' + LANG + '.js"><\/script>');
+</script>
+<style>
+:root{--cream:#f9f7f4;--cream2:#f0ece4;--navy:#1e3a5f;--blue:#2d5fb0;--honey:#e8963e;--honey2:#f0a854;--ink:#2a2622;--mute:#8a8178;--line:#e3ddd4;--frame:#15130f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--frame:#0c0b09}}
+:root[data-theme="dark"]{--frame:#0c0b09}
+html,body{margin:0;height:100%;background:var(--frame);overflow:hidden;font-family:'Noto Sans KR',sans-serif}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--cream);overflow:hidden;color:var(--ink)}
+#bg{position:absolute;inset:-300px;background-image:radial-gradient(circle,#e3ddd4 2px,transparent 2.5px);background-size:48px 48px;opacity:.55}
+.scene{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.ch{display:inline-block}
+.h1{font-size:78px;font-weight:900;color:var(--navy);letter-spacing:-1.5px}
+.h2{font-size:52px;font-weight:700;color:var(--navy);letter-spacing:-1px}
+.sub{font-size:34px;color:var(--mute);font-weight:500}
+em{font-style:normal;color:var(--honey)}
+.chip{position:absolute;left:110px;top:86px;padding:10px 24px;border-radius:999px;background:#fff;border:2px solid var(--line);font-size:26px;font-weight:700;color:var(--navy);white-space:nowrap}
+.chip b{color:var(--honey);margin-right:10px}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 22px 50px rgba(30,58,95,.12);border:1px solid var(--line);box-sizing:border-box}
+.num{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--honey);color:#fff;font-weight:900;font-size:30px}
+.pill{position:absolute;padding:14px 30px;border-radius:999px;font-size:32px;font-weight:700;white-space:nowrap;box-sizing:border-box;text-align:center}
+.dot{position:absolute;border-radius:50%;background:#cfc7bc}
+.dot i{position:absolute;inset:0;border-radius:50%;background:var(--honey);opacity:0}
+.node{position:absolute;border-radius:50%;background:var(--navy)}
+.serif{font-family:'Noto Serif KR',serif}
+.strike{position:absolute;left:-14px;right:-14px;top:54%;height:8px;border-radius:4px;background:var(--honey);transform-origin:left;opacity:0}
+.track{position:absolute;height:12px;border-radius:6px;background:var(--cream2)}
+.track i{display:block;height:100%;width:0;border-radius:6px;background:var(--honey)}
+#ctl{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font:500 14px 'Noto Sans KR',sans-serif;opacity:0;transition:opacity .3s}
+body:hover #ctl,#ctl.show{opacity:1}
+#ctl button,#ctl a{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;min-width:44px;min-height:36px;box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#ctl a.on{background:var(--honey)}
+#ctl input{flex:1;min-width:60px;accent-color:var(--honey)}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#start span{background:rgba(30,58,95,.92);color:#fff;font:700 22px 'Noto Sans KR',sans-serif;padding:18px 34px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.render #ctl,.render #start{display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="bg"></div></div>
+<div id="start"><span>▶ 소리와 함께 재생</span></div>
+<div id="ctl"><button id="bPlay" aria-label="재생/멈춤">▶</button><button id="bRe" aria-label="처음부터">↺</button><input id="seek" type="range" min="0" step="0.01" aria-label="재생 위치"><span id="tm">0:00</span><span id="pick"></span></div>
+<audio id="snd" preload="auto"></audio>
+
+<script>
+/* ═════════ 화면 글 (STR) — key_s = 숏츠에서만 쓰는 모양 ═════════ */
+const STR = {
+ ko: {
+  title_en:'Biblical Education by Extension', title_ko:'성경연장교육원',
+  need_chip:'왜 필요한가', need_a:'전 세계 목회자 100명 가운데', need_b:'단 5명', need_c:'만 훈련을 받고 사역합니다',
+  need_d:'2백만 명이 넘는 목회자가 성경·신학 교육 없이 교회를 섬깁니다', need_d_s:'2백만 명이 넘는 목회자가<br>성경·신학 교육 없이 교회를 섬깁니다',
+  need_src:'Ramesh Richard, Lausanne Global Analysis (2015)',
+  ext_chip:'Extension = 연장', ext_a:'학생이 학교로 오지 않습니다', ext_b:'학교가 <em>학생에게</em> 갑니다',
+  ext_school:'이동식 신학교', ext_school2:'학습서 + 인도자', ext_people:'교회 지도자', ext_people2:'삶과 사역의 현장',
+  ext_c:'현장을 떠나지 않고, <b style="color:var(--navy)">그 자리에서</b> 배웁니다',
+  m_chip:'가르치는 방법', m_t:'작은 그룹에서, <em>학습서</em>로',
+  m_cards:[['학습서','선생은 사람이 아니라 학습서.<br>누가 가르쳐도<br>같은 내용이 전해집니다'],['인도자','알려 주기보다<br>학생이 스스로 찾도록<br>돕는 사람'],['소그룹 세미나','15명 안팎이<br>함께 묻고 토론하며<br>삶과 사역에 적용합니다']],
+  m_pills:['지식','성품','사역 기술'], m_whole:'= 전인적 사역',
+  r_chip:'재생산', r_verse:'또 네가 많은 증인 앞에서 내게 들은 바를 충성된 사람들에게 부탁하라<br>그들이 또 다른 사람들을 가르칠 수 있으리라', r_ref:'디모데후서 2:2',
+  r_gens:['바울','디모데','충성된 사람들','다른 사람들'], r_c:'배운 것을 <em>배운 방식 그대로</em> — 또 다른 사람에게',
+  l_chip:'현지화', l_t:'목표는 <em>현지화</em> — 현지 교회가 스스로', l_t_s:'목표는 <em>현지화</em>', l_sub_s:'현지 교회가 스스로',
+  l_areas:[['Admin','행정','정책·행정을 스스로'],['Facilitator','인력','자국인 인도자 양성'],['Workbook','학습서','현지어 번역·출판'],['Finance','재정','외부 지원 없이 자립'],['Ministry','사역','사역 개발·진행']],
+  l_l:'현지화를 이루고 독립한 BEE', l_tags:['BEE Qatar · 2020','BEE India · 2020','BEE China · 2022','BEE America · 2022'],
+  f_chip:'지금까지의 열매', f_t:'1994년 창립부터 지금까지',
+  f_tiles:[[30,'년+','1994.7.8 창립'],[40,'만 명+','훈련받은 교회 지도자 (누적)'],[37,'개국','BEE Korea 현재 사역 국가'],[516,'명','인도자 (2026) · 선교사 49명']],
+  f_src:'출처: 30주년 역사서 「말씀으로 세계로」 · 조문상 「BEE를 통한 선교적 결실과 미래지향적인 제안」 · BMTC 2026 강의',
+  e_a:'말씀으로 세계로', e_b:'With the Word, to the World',
+  // 내레이션 낱말 (장면 안 움직임을 맞추는 표지) — 대본의 낱말 그대로
+  q:{ need:['단 다섯','2백만'], ext:['학교가','목회자는','그 자리에서'], method:['작은 그룹','인도자는','지식과'],
+      multiply:['배운 사람','가르칩니다','디모데후서','한 사람에게서','세대를'],
+      local:['행정','인력','학습서와','재정','사역까지','카타르','인도,','중국','미국'], fruit:['1994년','40만','37개','516명'] }
+ }
+};
+STR.en = STR.ko; // 영어판은 5단계에서 채운다
+const S = k => (FMT === 'short' && STR[LANG][k + '_s'] !== undefined) ? STR[LANG][k + '_s'] : STR[LANG][k];
+
+/* ═════════ 엔진: 시간 t(초) → 화면 ═════════ */
+const $ = s => document.querySelector(s);
+const E = {lin:t=>t, out:t=>1-Math.pow(1-t,3), in:t=>t*t*t, io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  back:t=>{const a=1.70158,b=a+1;return 1+b*Math.pow(t-1,3)+a*Math.pow(t-1,2)}};
+const D = {o:1,x:0,y:0,s:1,sx:1,r:0,bl:0};
+const TR = new Map(), CUES = [];
+function tw(el,s,d,props,e='out'){const m=TR.get(el)||{};for(const k in props)(m[k]=m[k]||[]).push({s,d,a:props[k][0],b:props[k][1],e});TR.set(el,m);}
+function val(list,t){let v=list[0].a;for(const w of list){if(t<w.s)break;const p=w.d?Math.min(1,(t-w.s)/w.d):1;v=w.a+(w.b-w.a)*E[w.e](p);}return v;}
+function seek(t){for(const [el,m] of TR){const g=k=>m[k]?val(m[k],t):D[k];
+  el.style.opacity=g('o');
+  if(m.x||m.y||m.s||m.sx||m.r)el.style.transform=`translate(${g('x')}px,${g('y')}px) rotate(${g('r')}deg) scale(${g('s')}) scaleX(${g('sx')})`;
+  if(m.bl)el.style.filter=g('bl')>.05?`blur(${g('bl')}px)`:'none';
+  if(m.w)el.style.width=g('w')+'%';
+  if(m.dash)el.style.strokeDashoffset=g('dash');
+  if(m.num)el.textContent=Math.round(g('num')).toLocaleString('en');}}
+const cue=(t,k)=>CUES.push({t:+t.toFixed(3),k});
+function split(el){const out=[];(function walk(n){[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){
+    if(ch===' '||ch==='\n'){f.append(' ');continue}const s=document.createElement('span');s.className='ch';s.textContent=ch;f.append(s);out.push(s);}
+    c.replaceWith(f);}else if(c.nodeName!=='BR')walk(c);});})(el);return out;}
+function el(parent,html,css,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html||'';if(css)d.style.cssText=css;parent.append(d);return d;}
+
+/* 움직임 묶음 (소리 표지도 같이 남긴다) */
+const pop=(e,s,d=.6,snd=true)=>{tw(e,s,d,{s:[.6,1]},'back');tw(e,s,d*.6,{o:[0,1]});if(snd)cue(s,'pop');};
+const up=(e,s,d=.7,dy=40)=>tw(e,s,d,{o:[0,1],y:[dy,0]});
+const fade=(e,s,d=.5)=>tw(e,s,d,{o:[0,1]});
+const chars=(e,s,st=.035)=>{split(e).forEach((c,i)=>tw(c,s+i*st,.5,{o:[0,1],y:[34,0],bl:[8,0]}));cue(s,'type');};
+const chip=(e,s)=>{tw(e,s,.6,{o:[0,1],x:[-40,0]});};
+const wipe=(e,s,d=.5)=>{tw(e,s,d,{sx:[0,1]},'io');tw(e,s,.01,{o:[0,1]});cue(s,'swipe');};
+
+/* ═════════ 장면 ═════════ */
+const SHORT = FMT === 'short', W = SHORT ? 1080 : 1920, H = SHORT ? 1920 : 1080;
+const stage = $('#stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+const svgLine = (parent, css) => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('width', W); s.setAttribute('height', H); s.style.cssText = 'position:absolute;left:0;top:0;' + (css || ''); parent.append(s); return s; };
+const line = (svg, x1, y1, x2, y2, sw = 3, col = '#c8bfb4') => { const L = document.createElementNS('http://www.w3.org/2000/svg','line');
+  Object.entries({x1,y1,x2,y2,stroke:col,'stroke-width':sw,'stroke-dasharray':1,pathLength:1,'stroke-linecap':'round'}).forEach(([k,v])=>L.setAttribute(k,v));
+  L.style.opacity = 0; svg.append(L); return L; };
+const drawLine = (L, s, d = .5) => { tw(L, s, d, {dash:[1,0]}, 'io'); tw(L, s, .01, {o:[0,1]}); };
+const ICON_SCHOOL = '<svg width="200" height="130" viewBox="0 0 200 130"><path d="M100 6 186 52H14z" fill="#e8963e"/><rect x="28" y="52" width="144" height="74" fill="#1e3a5f"/><rect x="86" y="80" width="28" height="46" fill="#f9f7f4"/><rect x="44" y="68" width="26" height="22" fill="#f9f7f4"/><rect x="130" y="68" width="26" height="22" fill="#f9f7f4"/></svg>';
+const ICON_PEOPLE = '<svg width="300" height="130" viewBox="0 0 300 130" fill="#1e3a5f"><circle cx="60" cy="34" r="22"/><path d="M22 128c0-34 17-56 38-56s38 22 38 56z"/><circle cx="150" cy="30" r="25"/><path d="M107 128c0-38 19-62 43-62s43 24 43 62z"/><circle cx="240" cy="34" r="22"/><path d="M202 128c0-34 17-56 38-56s38 22 38 56z"/></svg>';
+const chipEl = (sc, n, k) => el(sc, `<b>${n}</b>${S(k)}`, SHORT ? 'left:70px;top:90px' : '', 'chip');
+
+const SCENES = {
+ title: { min: 5.5, tin: 'fade', build(sc, T) {
+  const logo = el(sc, '<img src="bee-logo.png" alt="BEE Korea" style="width:100%">', SHORT ? 'left:110px;top:690px;width:860px' : 'left:520px;top:300px;width:880px', 'abs');
+  const bar = el(sc, '', `left:${W/2-200}px;top:${SHORT?900:560}px;width:400px;height:6px;border-radius:3px;background:var(--honey);transform-origin:left`, 'abs');
+  const en = el(sc, S('title_en'), `top:${SHORT?940:600}px;font-size:44px;color:var(--blue);letter-spacing:1px`, 'c sub');
+  const ko = el(sc, S('title_ko'), `top:${SHORT?1020:680}px;font-size:58px`, 'c h2');
+  tw(logo, T.o(.2), 1.1, {o:[0,1], s:[.85,1], bl:[14,0]}); cue(T.o(.2), 'rise');
+  wipe(bar, T.o(1.1), .8); chars(en, T.o(1.5), .025); up(ko, T.o(2.4));
+ }},
+ need: { min: 8, tin: 'slide', build(sc, T) {
+  chip(chipEl(sc, '01', 'need_chip'), T.o(.2));
+  const [g, gap] = SHORT ? [58, 30] : [34, 18];
+  const grid = el(sc, '', SHORT ? `left:${(W-(10*g+9*gap))/2}px;top:420px` : 'left:250px;top:290px', 'abs');
+  const a = el(sc, S('need_a'), SHORT ? 'top:300px;font-weight:500;color:var(--ink)' : 'left:900px;top:300px;font-weight:500;color:var(--ink)', SHORT ? 'c h2' : 'abs h2');
+  const b = el(sc, S('need_b'), (SHORT ? 'top:1290px;' : 'left:892px;top:370px;') + 'font-size:190px;font-weight:900;color:var(--honey);letter-spacing:-6px;line-height:1.1', SHORT ? 'c' : 'abs');
+  const c = el(sc, S('need_c'), SHORT ? 'top:1520px' : 'left:900px;top:600px', SHORT ? 'c h2' : 'abs h2');
+  const d = el(sc, S('need_d'), (SHORT ? 'top:1620px;line-height:1.5;' : 'left:900px;top:700px;') + 'font-size:32px', SHORT ? 'c sub' : 'abs sub');
+  const src = el(sc, S('need_src'), (SHORT ? 'top:1760px;' : 'left:900px;top:790px;') + 'font-size:22px;color:#a89f95', SHORT ? 'c' : 'abs');
+  const lit = [7, 23, 48, 61, 86], tLit = T.p('단 다섯') - .2;
+  for (let i = 0; i < 100; i++) { const r = Math.floor(i / 10), cc = i % 10;
+    const dd = el(grid, '<i></i>', `left:${cc*(g+gap)}px;top:${r*(g+gap)}px;width:${g}px;height:${g}px`, 'dot');
+    tw(dd, T.o(.5) + (r + cc) * .045, .45, {o:[0,1], s:[0,1]}, 'back');
+    const k = lit.indexOf(i);
+    if (k < 0) tw(dd, tLit, .6, {o:[1,.22]});
+    else { tw(dd, tLit + k * .12, .5, {s:[1,1.3]}, 'back'); fade(dd.firstChild, tLit + k * .12, .3); } }
+  cue(T.o(.5), 'sparkle'); for (let k = 0; k < 5; k++) cue(tLit + k * .12, 'pop');
+  up(a, T.o(.8)); pop(b, tLit + .3, .7, false); up(c, tLit + .9); up(d, T.p('2백만')); fade(src, T.p('2백만') + .6);
+ }},
+ ext: { min: 8, tin: 'slide', build(sc, T) {
+  chip(chipEl(sc, '02', 'ext_chip'), T.o(.2));
+  const a = el(sc, `<span style="position:relative;display:inline-block">${S('ext_a')}<span class="strike"></span></span>`, `top:${SHORT?300:160}px;color:var(--mute)${SHORT?';font-size:66px':''}`, 'c h1');
+  const b = el(sc, S('ext_b'), `top:${SHORT?410:270}px${SHORT?';font-size:66px':''}`, 'c h1');
+  const card = (html, css) => el(sc, html, css + ';padding:34px;text-align:center', 'card');
+  const inner = (ic, t1, t2) => `${ic}<div style="font-size:36px;font-weight:700;color:var(--navy);margin-top:18px">${t1}</div><div style="font-size:26px;color:var(--mute);margin-top:6px">${t2}</div>`;
+  const svg = svgLine(sc);
+  const path = SHORT ? line(svg, 540, 940, 540, 1300, 6) : line(svg, 660, 690, 1260, 690, 6);
+  const people = card(inner(ICON_PEOPLE, S('ext_people'), S('ext_people2')), SHORT ? 'left:350px;top:1300px;width:380px;height:300px' : 'left:1260px;top:540px;width:380px;height:300px');
+  const school = card(inner(ICON_SCHOOL, S('ext_school'), S('ext_school2')), (SHORT ? 'left:350px;top:640px;' : 'left:280px;top:540px;') + 'width:380px;height:300px;border:3px solid var(--honey)');
+  const cap = el(sc, S('ext_c'), `top:${SHORT?1700:900}px`, 'c sub');
+  const tB = T.p('학교가'), tM = T.p('목회자는');
+  chars(a, T.o(.4), .04);
+  wipe(a.querySelector('.strike'), tB - .5, .5); tw(a, tB - .5, .5, {o:[1,.45]});
+  chars(b, tB - .1, .05);
+  up(people, tB + .5); up(school, tB + .7);
+  drawLine(path, tB + 1.3, 1.0);
+  const mv = SHORT ? {y:[0,300]} : {x:[0,500]};
+  tw(school, tB + 1.6, 1.3, mv, 'io'); cue(tB + 1.6, 'whoosh');
+  tw(school, tB + 1.6, .65, {r:[0,-3]}); tw(school, tB + 2.25, .65, {r:[-3,0]});
+  tw(people, tB + 2.9, .5, {s:[1,1.05]}, 'back'); cue(tB + 2.9, 'pop');
+  up(cap, Math.max(tM, tB + 3.2));
+ }},
+ method: { min: 8, tin: 'zoom', build(sc, T) {
+  chip(chipEl(sc, '03', 'm_chip'), T.o(.2));
+  chars(el(sc, S('m_t'), 'top:160px', 'c h1'), T.o(.4), .045);
+  const tG = T.p('작은 그룹'), tI = T.p('인도자는'), tK = T.p('지식과');
+  S('m_cards').forEach(([h, d], i) => {
+    const c = el(sc, `<span class="num">${i+1}</span><div style="font-size:50px;font-weight:900;color:var(--navy);margin-top:26px">${h}</div><div style="font-size:30px;line-height:1.55;color:#5a524a;margin-top:16px">${d}</div>`,
+      `left:${180+i*530}px;top:320px;width:500px;height:380px;padding:44px`, 'card');
+    const t = i === 1 ? tI - .3 : tG + i * .35; up(c, t, .8, 80); cue(t, 'pop'); });
+  const xs = [470, 650, 830];
+  S('m_pills').forEach((p, i) => { const e = el(sc, p, `left:${xs[i]}px;top:790px;background:var(--navy);color:#fff`, 'pill'); pop(e, tK + i * .4);
+    if (i < 2) fade(el(sc, '+', `left:${xs[i]+130}px;top:796px;font-size:40px;color:var(--mute)`, 'abs'), tK + i * .4 + .3, .3); });
+  tw(el(sc, S('m_whole'), 'left:1060px;top:792px;font-size:44px', 'abs h2'), tK + 1.4, .6, {o:[0,1], x:[-30,0]});
+ }},
+ multiply: { min: 8, tin: 'slide', build(sc, T) {
+  chip(chipEl(sc, '04', 'r_chip'), T.o(.2));
+  chars(el(sc, S('r_verse'), 'top:150px;font-size:44px;line-height:1.6;color:var(--navy);font-weight:700', 'c serif'), T.o(.3), .012);
+  fade(el(sc, S('r_ref'), 'top:300px;font-size:28px;color:var(--honey);font-weight:700', 'c'), T.o(1.2));
+  const rows = [440, 580, 720, 850], size = [46, 38, 28, 20], gap = [0, 480, 160, 53];
+  const q = STR[LANG].q.multiply, tN = [T.p(q[0]), T.p(q[1]), T.p(q[2]), T.p(q[3])];
+  const svg = svgLine(sc); let prev = [960];
+  rows.forEach((y, r) => { const xs = r === 0 ? [960] : prev.flatMap(p => [p - gap[r], p, p + gap[r]]);
+    xs.forEach((x, i) => {
+      if (r > 0) drawLine(line(svg, prev[Math.floor(i/3)], rows[r-1], x, y), tN[r] - .4, .45);
+      const n = el(sc, '', `left:${x-size[r]/2}px;top:${y-size[r]/2}px;width:${size[r]}px;height:${size[r]}px;${r===3?'background:var(--honey)':''}`, 'node');
+      pop(n, tN[r] + i * (r === 3 ? .018 : .05), .5, false); });
+    cue(tN[r], r === 3 ? 'sparkle' : 'pop');
+    const lb = el(sc, S('r_gens')[r], `left:${Math.max(...xs)+size[r]/2+36}px;top:${y-22}px;font-size:32px;font-weight:700;color:${r===3?'var(--honey)':'var(--navy)'};white-space:nowrap`, 'abs');
+    tw(lb, tN[r] + .2, .5, {o:[0,1], x:[30,0]});
+    prev = xs; });
+  up(el(sc, S('r_c'), 'top:950px;font-size:44px', 'c h2'), Math.max(T.p(q[4]), tN[3] + 1));
+ }},
+ local: { min: 9, tin: 'zoom', build(sc, T) {
+  chip(chipEl(sc, '05', 'l_chip'), T.o(.2));
+  chars(el(sc, S('l_t'), `top:${SHORT?300:160}px`, 'c h1'), T.o(.4), .04);
+  if (SHORT) up(el(sc, S('l_sub_s'), 'top:410px;font-size:40px', 'c sub'), T.o(1.0));
+  const q = STR[LANG].q.local;
+  S('l_areas').forEach(([en, ko, ds], i) => {
+    const html = SHORT
+      ? `<div style="position:absolute;left:36px;top:26px;font-size:38px;font-weight:900;color:var(--navy)">${en}</div><div style="position:absolute;left:36px;top:80px;font-size:28px;font-weight:700;color:var(--honey)">${ko}</div><div style="position:absolute;left:400px;top:32px;font-size:30px;color:#5a524a">${ds}</div><div class="track" style="left:400px;right:36px;bottom:34px"><i></i></div>`
+      : `<div style="font-size:40px;font-weight:900;color:var(--navy)">${en}</div><div style="font-size:30px;font-weight:700;color:var(--honey);margin-top:4px">${ko}</div><div style="font-size:25px;color:#5a524a;margin-top:22px;line-height:1.5">${ds}</div><div class="track" style="left:34px;right:34px;bottom:36px"><i></i></div>`;
+    const c = el(sc, html, SHORT ? `left:90px;top:${530+i*170}px;width:900px;height:150px` : `left:${130+i*340}px;top:320px;width:300px;height:330px;padding:34px`, 'card');
+    up(c, T.p(q[0]) - .8 + i * .18, .7, SHORT ? 50 : 70);
+    const tb = T.p(q[i]); tw(c.querySelector('.track i'), tb, .9, {w:[0,100]}, 'io'); cue(tb, 'tick'); });
+  up(el(sc, S('l_l'), `top:${SHORT?1410:740}px;font-size:30px`, 'c sub'), T.p(q[5]) - .6);
+  S('l_tags').forEach((t, i) => {
+    const css = SHORT ? `left:${90+(i%2)*470}px;top:${1480+Math.floor(i/2)*100}px;width:430px` : `left:${215+i*380}px;top:810px`;
+    pop(el(sc, t, css + ';background:#fff;border:3px solid var(--navy);color:var(--navy)', 'pill'), T.p(q[5 + i], q[5])); });
+ }},
+ fruit: { min: 8, tin: 'slide', build(sc, T) {
+  chip(chipEl(sc, '06', 'f_chip'), T.o(.2));
+  chars(el(sc, S('f_t'), 'top:160px', 'c h1'), T.o(.4), .04);
+  const q = STR[LANG].q.fruit;
+  S('f_tiles').forEach(([n, u, l], i) => {
+    const t = el(sc, `<div><span class="cnt" style="font-size:120px;font-weight:900;color:var(--navy);letter-spacing:-3px">0</span><span style="font-size:44px;font-weight:700;color:var(--honey);margin-left:6px">${u}</span></div><div style="font-size:29px;color:var(--mute);margin-top:18px">${l}</div>`,
+      `left:${100+i*440}px;top:340px;width:400px;height:380px;padding-top:96px;text-align:center`, 'card');
+    up(t, T.o(.9) + i * .15, .7, 70);
+    const tc = Math.max(T.p(q[i]) - .3, T.o(1.2) + i * .15); tw(t.querySelector('.cnt'), tc, 1.6, {num:[0, n]}, 'io'); cue(tc, 'rise'); });
+  fade(el(sc, S('f_src'), 'top:800px;font-size:22px;color:#a89f95', 'c'), T.p(q[3]) + 1);
+ }},
+ end: { min: 6.5, tin: 'none', build(sc, T) {
+  const r = SHORT ? 2300 : 2400;
+  const circ = el(sc, '', `left:${W/2-100}px;top:${H/2-100}px;width:200px;height:200px;border-radius:50%;background:var(--navy)`, 'abs');
+  tw(circ, T.o(0), 1.0, {s:[0, r/100]}, 'io'); cue(T.o(0), 'boom');
+  const ring = el(sc, '', `left:${W/2-260}px;top:${(SHORT?1280:760)-260}px;width:520px;height:520px;border-radius:50%;border:3px solid var(--honey2);box-sizing:border-box`, 'abs');
+  const a = el(sc, S('e_a'), `top:${SHORT?640:300}px;font-size:${SHORT?118:132}px;font-weight:900;color:#fff;letter-spacing:4px`, 'c serif');
+  const b = el(sc, S('e_b'), `top:${SHORT?840:500}px;font-size:${SHORT?42:46}px;color:var(--honey2);font-weight:500;letter-spacing:2px`, 'c');
+  const logo = el(sc, '<img src="bee-logo.png" alt="" style="width:100%;filter:brightness(0) invert(1)">', `left:${W/2-260}px;top:${SHORT?1240:680}px;width:520px`, 'abs');
+  const url = el(sc, 'www.beekorea.org', `top:${SHORT?1420:830}px;font-size:30px;color:#c9d3e0;letter-spacing:1px`, 'c');
+  chars(a, T.o(.8), .09); up(b, T.o(1.9)); up(logo, T.o(2.4), .8); fade(url, T.o(3.0));
+  tw(ring, T.o(2.6), 2.6, {o:[.0,.0], s:[.4,.4]}); tw(ring, T.o(2.6), .3, {o:[0,.9]}); tw(ring, T.o(2.6), 2.4, {s:[.4,1.6]}, 'out'); tw(ring, T.o(3.4), 1.6, {o:[.9,0]}, 'out');
+  tw(logo, T.o(3.4), 3, {s:[1, 1.04]}, 'io');
+ }}
+};
+const ORDER = SHORT ? ['title','need','ext','local','end'] : ['title','need','ext','method','multiply','local','fruit','end'];
+
+/* ═════════ 타임라인: 장면 길이 = 내레이션 + 여유 ═════════ */
+const LEAD = .6, TAIL = 1.0, XF = .4, N = window.NARR || {};
+let t0 = 0; const PLAN = [];
+for (const id of ORDER) {
+  const sc = el(stage, '', '', 'scene'); const spec = SCENES[id];
+  const nd = N[id] ? N[id].dur : 0, text = N[id] ? N[id].text : '';
+  const len = Math.max(spec.min, LEAD + nd + TAIL);
+  const T = { o: s => t0 + s,
+    // 내레이션에서 그 낱말이 나올 무렵 (글자 위치 비례). from = 그 낱말 뒤에서 찾기
+    p: (w, from) => { if (!text) return t0 + LEAD + 1; const i0 = from ? Math.max(0, text.indexOf(from)) : 0; const i = text.indexOf(w, i0);
+      return t0 + LEAD + nd * (i < 0 ? .5 : i / text.length); } };
+  PLAN.push({ id, start: t0, len, narr: t0 + LEAD, ndur: nd });
+  // 들어오기 / 나가기
+  tw(sc, t0, .001, {o:[0,1]}, 'lin');
+  if (spec.tin === 'slide') { tw(sc, t0, .7, {x:[SHORT ? 0 : 140, 0], y:[SHORT ? 140 : 0, 0]}); tw(sc, t0, .5, {o:[0,1]}); cue(t0, 'whoosh'); }
+  if (spec.tin === 'zoom') { tw(sc, t0, .7, {s:[.94, 1]}); tw(sc, t0, .5, {o:[0,1]}); cue(t0, 'whoosh'); }
+  if (spec.tin === 'fade') tw(sc, t0, .6, {o:[0,1]});
+  spec.build(sc, T);
+  const last = id === ORDER[ORDER.length - 1];
+  if (!last) { const nx = SCENES[ORDER[ORDER.indexOf(id) + 1]].tin;
+    if (nx === 'slide') tw(sc, t0 + len - XF, .5, {o:[1,0], x:[0, SHORT ? 0 : -140], y:[0, SHORT ? -140 : 0]}, 'in');
+    else tw(sc, t0 + len - XF, .5, {o:[1,0], s:[1, 1.03]}, 'in');
+    t0 += len - XF; } else t0 += len;
+}
+const DURATION = +t0.toFixed(2);
+tw($('#bg'), 0, DURATION, {x:[0,-140], y:[0,-60]}, 'lin');
+CUES.sort((a, b) => a.t - b.t);
+
+/* ═════════ 재생 ═════════ */
+const R = P.has('render');
+function fit(){const k=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(${(innerWidth-W*k)/2}px,${(innerHeight-H*k)/2}px) scale(${k})`;}
+addEventListener('resize', fit); fit();
+window.MOTION = { seek, duration: DURATION, meta: () => ({ duration: DURATION, lang: LANG, fmt: FMT, w: W, h: H, voice: N._voice || null, scenes: PLAN, cues: CUES }) };
+if (R) { document.documentElement.classList.add('render'); seek(0); }
+else {
+  const sk = $('#seek'), tm = $('#tm'), bp = $('#bPlay'), snd = $('#snd');
+  snd.src = `audio/bee-intro/mix-${LANG}-${FMT}.mp3`;
+  let hasSnd = true; snd.onerror = () => { hasSnd = false; };
+  sk.max = DURATION; let playing = false, t = 0, last = 0;
+  const mmss = x => `${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+  const show = () => { sk.value = t; tm.textContent = `${mmss(t)} / ${mmss(DURATION)}`; bp.textContent = playing ? '❚❚' : '▶'; };
+  function loop(now) {
+    if (playing) { if (hasSnd && !snd.paused) t = snd.currentTime; else t += (now - last) / 1000;
+      if (t >= DURATION) { t = DURATION; playing = false; snd.pause(); } }
+    last = now; seek(t); show(); requestAnimationFrame(loop); }
+  const play = () => { if (t >= DURATION) t = 0; playing = true; $('#start').style.display = 'none';
+    if (hasSnd) { snd.currentTime = t; snd.play().catch(() => {}); } };
+  const pause = () => { playing = false; snd.pause(); };
+  const toggle = () => playing ? pause() : play();
+  bp.onclick = toggle; stage.onclick = toggle; $('#start').onclick = play;
+  $('#bRe').onclick = () => { t = 0; play(); };
+  sk.oninput = () => { t = +sk.value; if (hasSnd) snd.currentTime = t; };
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); toggle(); } });
+  // 판 고르기 (한국어/영어 · 가로/숏츠)
+  const opt = (l, f, label) => `<a href="?lang=${l}&fmt=${f}" class="${l===LANG&&f===FMT?'on':''}">${label}</a>`;
+  $('#pick').innerHTML = opt('ko','wide','가로') + ' ' + opt('ko','short','숏츠');
+  $('#pick').style.cssText = 'display:flex;gap:6px';
+  if (matchMedia('(hover:none)').matches) $('#ctl').classList.add('show');
+  seek(0); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
