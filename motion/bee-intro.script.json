@@ -1,5 +1,5 @@
 {
-  "_": "BEE 소개 내레이션 대본 — 화면 글은 bee-intro.html 의 STR, 여기는 「소리 내어 읽는 글」. 출처 ~/scripts/docs/BEE-IDENTITY.md · 2026-11-29 관리자 확인(「이대로 해봐」). 발음 때문에 바꾼 곳: BEE → 「비 코리아」(「비가」=rain 으로 들림), 15명 → 열다섯 명 · 2026-12-01 중국 이름 뺌(보안국 — 「카타르, 인도, 미국 등 4개 나라」) · 2026-12-02 「비 코리아의」가 문장 맨 앞이면 「비아이 코리아」로 읽혀(4판 모두) → 「하지만 비 코리아는 다릅니다」(「비 코리아의」는 앞에 말을 붙여도 「비아이」 — 「의」가 문제)",
+  "_": "BEE 소개 내레이션 대본 — 화면 글은 bee-intro.html 의 STR, 여기는 「소리 내어 읽는 글」. 출처 ~/scripts/docs/BEE-IDENTITY.md · 2026-11-29 관리자 확인(「이대로 해봐」). 발음 때문에 바꾼 곳: BEE → 「비 코리아」(「비가」=rain 으로 들림), 15명 → 열다섯 명 · 2026-12-01 중국 이름 뺌(보안국 — 「카타르, 인도, 미국 등 4개 나라」) · 2026-12-02 「비 코리아의」가 문장 맨 앞이면 「비아이 코리아」로 읽혀(4판 모두) → 「하지만 비 코리아는 다릅니다」(「비 코리아의」는 앞에 말을 붙여도 「비아이」 — 「의」가 문제) · 2026-12-02 영어 용어 = indigenization(관리자 「우리는 localization 이라고 안 해」 · 소개 책자와 같게)",
   "ko": {
     "title": "성경연장교육원, 비 코리아입니다.",
     "need": "전 세계 목회자 100명 가운데, 훈련을 받고 사역하는 사람은 단 다섯 명입니다. 2백만 명이 넘는 목회자가 성경과 신학 교육 없이 교회를 섬기고 있습니다.",
@@ -16,7 +16,7 @@
     "ext": "BEE Korea takes a different approach. Instead of students coming to the school, the school goes to the students. Pastors learn right where they are, without leaving their lives and ministries.",
     "method": "Small groups of about fifteen study together with workbooks. Facilitators help students find answers for themselves, so that knowledge, character, and ministry skills grow together.",
     "multiply": "Those who learn go on to teach others. As Second Timothy chapter two, verse two says, training that begins with one person spreads from generation to generation.",
-    "local": "Our goal is localization. We help local churches take ownership of administration, leaders, workbooks, finances, and ministry. Qatar, India, the United States, and one other country have already become localized and independent.",
+    "local": "Our goal is indigenization. We help local churches take ownership of administration, leaders, workbooks, finances, and ministry. Qatar, India, the United States, and one other country have already completed indigenization and become independent.",
     "fruit": "Since its founding in 1994, about four hundred thousand church leaders have been trained. Today, in 37 countries, 516 facilitators and 49 missionaries serve together.",
     "end": "With the Word, to the World. BEE Korea."
   }

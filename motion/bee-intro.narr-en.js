@@ -21,8 +21,8 @@ window.NARR={
   "text": "Those who learn go on to teach others. As Second Timothy chapter two, verse two says, training that begins with one person spreads from generation to generation."
  },
  "local": {
-  "dur": 14.611,
-  "text": "Our goal is localization. We help local churches take ownership of administration, leaders, workbooks, finances, and ministry. Qatar, India, the United States, and one other country have already become localized and independent."
+  "dur": 17.177,
+  "text": "Our goal is indigenization. We help local churches take ownership of administration, leaders, workbooks, finances, and ministry. Qatar, India, the United States, and one other country have already completed indigenization and become independent."
  },
  "fruit": {
   "dur": 14.434,
