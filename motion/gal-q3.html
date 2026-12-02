@@ -138,7 +138,7 @@ const FULL = (sc, src) => { const f = el(sc, `<img src="${src}" alt="" style="wi
 const URL = (sc, t, col) => fade(el(sc, 'lms.beekorea.org', `top:1380px;font-size:44px;font-weight:700;letter-spacing:1px;color:${col}`, 'c'), t);
 const SCENES = {
  hook: { min: 2.6, tin: 'fade', lead: 1.0, build(sc, T) {
-  const f = FULL(sc, 'gal-shorts/img/tutor-full.jpg'); tw(f, T.o(0), 6, {s:[1.12,1.0]}, 'out'); cue(T.o(0), 'whoosh');
+  const f = FULL(sc, 'gal-shorts/img/tutor-full.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.12,1.0]}, 'out'); cue(T.o(0), 'whoosh');
   fade(el(sc, S('h_a'), 'top:1060px;font-size:56px;color:rgba(255,255,255,.85);font-weight:700', 'c'), T.o(0), .2);
   POP(el(sc, S('h_b'), 'top:1150px;font-size:130px;line-height:1.15;font-weight:900;color:#fff;letter-spacing:-2px', 'c'), T.o(.25));
  }},
@@ -178,7 +178,7 @@ const SCENES = {
   fade(el(sc, S('s_ref'), 'top:1340px;font-size:40px;color:rgba(255,255,255,.7);font-weight:700', 'c'), t2 + .9);
  }},
  tutor: { min: 3.6, tin: 'cut', build(sc, T) {
-  const f = FULL(sc, 'gal-shorts/img/tutor-full.jpg'); tw(f, T.o(0), 6, {s:[1.0,1.35], x:[0,-60], y:[0,-260]}, 'io');
+  const f = FULL(sc, 'gal-shorts/img/tutor-full.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.0,1.35], x:[0,-60], y:[0,-260]}, 'io');
   POP(el(sc, S('t_a'), 'top:1100px;font-size:110px;font-weight:900;color:#fff', 'c'), T.o(.1)); cue(T.o(.1), 'pop');
   up(el(sc, S('t_b'), 'top:1270px;font-size:64px;line-height:1.3;font-weight:700;color:var(--honey2)', 'c'), T.p(STR[LANG].q.t[0]) - .15, .4);
  }},
@@ -190,7 +190,7 @@ const SCENES = {
  }},
  v24a: { min: 3, tin: 'cut', build(sc, T) {
   BG(sc, 'var(--navy)');
-  const svg = svgLine(sc); const L = line(svg, -20, 560, 540, 560, 10, 'var(--honey)'); drawLine(L, T.o(0), .7);
+  const svg = svgLine(sc); const L = line(svg, 60, 560, 1020, 560, 10, 'var(--honey)'); drawLine(L, T.o(0), .9);   // 화면 끝까지
   const v = el(sc, S('v1'), 'top:600px;font-size:92px;line-height:1.3;font-weight:900;color:#fff', 'c serif'); chars(v, T.o(.15), .035);
   const g = v.querySelector('em'); if (g) { tw(g, T.p('그리스도께로'), .5, {s:[1,1.12]}, 'back'); tw(g, T.p('그리스도께로') + .5, .4, {s:[1.12,1]}, 'io'); cue(T.p('그리스도께로'), 'sparkle'); }
   fade(el(sc, S('v_ref'), 'top:1150px;font-size:42px;color:var(--honey2);font-weight:700', 'c'), T.o(.4));
@@ -230,14 +230,14 @@ const SCENES = {
 const ORDER = ['hook','promise','q321','a321','sin','tutor','meet','v24a','v24b','v25','point','end'];
 
 /* ═════════ 타임라인: 장면 길이 = 내레이션 + 여유 ═════════ */
-const LEAD = .06, TAIL = .3, XF = .1,  /* 3편 2판: 장면 사이 여백 0.36초 */ N = window.NARR || {};
+const LEAD = .12, TAIL = .55, XF = .2,  /* 3편: 말끝 여유 0.55초 · 사라짐 0.2초 (12/2 밤 「너무 빡빡 잘린다」) */ N = window.NARR || {};
 let t0 = 0; const PLAN = [];
 for (const id of ORDER) {
   const sc = el(stage, '', '', 'scene'); const spec = SCENES[id];
   const nd = N[id] ? N[id].dur : 0, text = N[id] ? N[id].text : '';
   const LD = spec.lead ?? LEAD;  // 장면별 앞 여유(3편: 첫 화면 1초 보여 주고 말 시작)
   const len = Math.max(spec.min, LD + nd + TAIL);
-  const T = { o: s => t0 + s,
+  const T = { len, o: s => t0 + s,   // len = 이 장면 길이 — 움직임이 장면 안에서 끝나게
     // 내레이션에서 그 낱말이 나올 무렵 (글자 위치 비례). from = 그 낱말 뒤에서 찾기
     p: (w, from) => { if (!text) return t0 + LD + 1; const i0 = from ? Math.max(0, text.indexOf(from)) : 0; const i = text.indexOf(w, i0);
       return t0 + LD + nd * (i < 0 ? .5 : i / text.length); } };
@@ -252,7 +252,7 @@ for (const id of ORDER) {
   spec.build(sc, T);
   const last = id === ORDER[ORDER.length - 1];
   if (!last) { const nx = SCENES[ORDER[ORDER.indexOf(id) + 1]].tin;
-    if (nx === 'cut') tw(sc, t0 + len - XF, .08, {o:[1,0]}, 'lin');
+    if (nx === 'cut') tw(sc, t0 + len - XF, .2, {o:[1,0]}, 'lin');
     else if (nx === 'slide') tw(sc, t0 + len - XF, .5, {o:[1,0], x:[0, SHORT ? 0 : -140], y:[0, SHORT ? -140 : 0]}, 'in');
     else tw(sc, t0 + len - XF, .5, {o:[1,0], s:[1, 1.03]}, 'in');
     t0 += len - XF; } else t0 += len;
@@ -266,7 +266,12 @@ CUES.sort((a, b) => a.t - b.t);
 const R = P.has('render');
 function fit(){const k=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(${(innerWidth-W*k)/2}px,${(innerHeight-H*k)/2}px) scale(${k})`;}
 addEventListener('resize', fit); fit();
-window.MOTION = { seek, duration: DURATION, meta: () => ({ duration: DURATION, lang: LANG, fmt: FMT, w: W, h: H, voice: N._voice || null, scenes: PLAN, cues: CUES }) };
+// 검사(12/2 「도형이 끝까지 안 간다」): 장면이 사라지기 전에 끝나지 않는 움직임 목록
+function overruns(){const out=[];const scenes=[...document.querySelectorAll('.scene')];
+  for(const [el,m] of TR){const sc=el.classList&&el.classList.contains('scene')?null:el.closest&&el.closest('.scene');if(!sc)continue;const P=PLAN[scenes.indexOf(sc)];if(!P)continue;const end=P.start+P.len-XF;
+    for(const k in m){if(k==='o'&&m[k].some(w=>w.b===0))continue;for(const w of m[k]){if(w.s+w.d>end+.01)out.push({scene:P.id,prop:k,over:+(w.s+w.d-end).toFixed(2),text:(el.textContent||el.tagName).slice(0,20)});}}}
+  return out;}
+window.MOTION = { overruns, seek, duration: DURATION, meta: () => ({ duration: DURATION, lang: LANG, fmt: FMT, w: W, h: H, voice: N._voice || null, scenes: PLAN, cues: CUES }) };
 if (R) { document.documentElement.classList.add('render'); seek(0); }
 else {
   const sk = $('#seek'), tm = $('#tm'), bp = $('#bPlay'), snd = $('#snd');
