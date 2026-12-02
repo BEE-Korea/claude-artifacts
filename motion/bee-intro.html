@@ -91,7 +91,30 @@ const STR = {
       local:['행정','인력','학습서와','재정','사역까지','카타르','인도,','미국','4개'], fruit:['1994년','40만','37개','516명'] }
  }
 };
-STR.en = STR.ko; // 영어판은 5단계에서 채운다
+STR.en = {
+  title_en:'Since 1994', title_ko:'Biblical Education by Extension',
+  need_chip:'Why it matters', need_a:'Of every 100 pastors in the world', need_b:'only 5', need_c:'are trained for ministry',
+  need_d:'Over 2 million pastors serve without biblical or theological training', need_d_s:'Over 2 million pastors serve without<br>biblical or theological training',
+  need_src:'Ramesh Richard, Lausanne Global Analysis (2015)',
+  ext_chip:'What "Extension" means', ext_a:'Students don’t go to school', ext_b:'The school goes <em>to them</em>',
+  ext_school:'Mobile seminary', ext_school2:'Workbooks + facilitator', ext_people:'Church leaders', ext_people2:'Where they serve',
+  ext_c:'They learn <b style="color:var(--navy)">right where they are</b>',
+  m_chip:'How we teach', m_t:'Small groups, with <em>workbooks</em>',
+  m_cards:[['Workbooks','The workbook is the teacher —<br>the same content,<br>whoever leads'],['Facilitators','Help students<br>find answers<br>for themselves'],['Small groups','About 15 people<br>ask, discuss, and apply<br>to life and ministry']],
+  m_pills:['Knowledge','Character','Skills'], m_whole:'= Whole-person ministry',
+  r_chip:'Multiplication', r_verse:'And the things you have heard me say in the presence of many witnesses<br>entrust to reliable people who will also be qualified to teach others.', r_ref:'2 Timothy 2:2 (NIV)',
+  r_gens:['Paul','Timothy','Reliable people','Others'], r_c:'What you learned, <em>the way you learned it</em> — passed on',
+  l_chip:'Localization', l_t:'The goal: <em>localization</em> — local churches leading', l_t_s:'The goal: <em>localization</em>', l_sub_s:'Local churches leading the work',
+  l_areas:[['Admin','Self-governing','Policy and admin run locally'],['Facilitator','National leaders','Train local facilitators'],['Workbook','Local language','Translate and publish'],['Finance','Self-supporting','No outside funding needed'],['Ministry','Self-led','Develop and lead ministry']],
+  l_l:'BEE ministries now localized and independent', l_tags:['BEE Qatar · 2020','BEE India · 2020','BEE America · 2022','+ 1 more'],
+  f_chip:'Fruit so far', f_t:'Since 1994',
+  f_tiles:[[30,'+ yrs','Founded July 8, 1994'],[400,'K+','Church leaders trained'],[37,'','Countries served today'],[516,'','Facilitators (2026) · 49 missionaries']],
+  f_src:'Sources: BEE Korea 30th-anniversary history · BMTC 2026 lectures',
+  e_a:'With the Word,<br>to the World', e_b:'말씀으로 세계로',
+  q:{ need:['only five','two million'], ext:['the school goes','Pastors learn','right where'], method:['Small groups','Facilitators','knowledge'],
+      multiply:['Those who learn','teach others','Second Timothy','one person','generation'],
+      local:['administration','leaders','workbooks','finances','ministry','Qatar','India','United States','one other'], fruit:['1994','four hundred','37','516'] }
+};
 const S = k => (FMT === 'short' && STR[LANG][k + '_s'] !== undefined) ? STR[LANG][k + '_s'] : STR[LANG][k];
 
 /* ═════════ 엔진: 시간 t(초) → 화면 ═════════ */
@@ -155,7 +178,7 @@ const SCENES = {
   const c = el(sc, S('need_c'), SHORT ? 'top:1520px' : 'left:900px;top:600px', SHORT ? 'c h2' : 'abs h2');
   const d = el(sc, S('need_d'), (SHORT ? 'top:1620px;line-height:1.5;' : 'left:900px;top:700px;') + 'font-size:32px', SHORT ? 'c sub' : 'abs sub');
   const src = el(sc, S('need_src'), (SHORT ? 'top:1760px;' : 'left:900px;top:790px;') + 'font-size:22px;color:#a89f95', SHORT ? 'c' : 'abs');
-  const lit = [7, 23, 48, 61, 86], tLit = T.p('단 다섯') - .2;
+  const lit = [7, 23, 48, 61, 86], tLit = T.p(STR[LANG].q.need[0]) - .2;
   for (let i = 0; i < 100; i++) { const r = Math.floor(i / 10), cc = i % 10;
     const dd = el(grid, '<i></i>', `left:${cc*(g+gap)}px;top:${r*(g+gap)}px;width:${g}px;height:${g}px`, 'dot');
     tw(dd, T.o(.5) + (r + cc) * .045, .45, {o:[0,1], s:[0,1]}, 'back');
@@ -163,7 +186,7 @@ const SCENES = {
     if (k < 0) tw(dd, tLit, .6, {o:[1,.22]});
     else { tw(dd, tLit + k * .12, .5, {s:[1,1.3]}, 'back'); fade(dd.firstChild, tLit + k * .12, .3); } }
   cue(T.o(.5), 'sparkle'); for (let k = 0; k < 5; k++) cue(tLit + k * .12, 'pop');
-  up(a, T.o(.8)); pop(b, tLit + .3, .7, false); up(c, tLit + .9); up(d, T.p('2백만')); fade(src, T.p('2백만') + .6);
+  up(a, T.o(.8)); pop(b, tLit + .3, .7, false); up(c, tLit + .9); up(d, T.p(STR[LANG].q.need[1])); fade(src, T.p(STR[LANG].q.need[1]) + .6);
  }},
  ext: { min: 8, tin: 'slide', build(sc, T) {
   chip(chipEl(sc, '02', 'ext_chip'), T.o(.2));
@@ -176,7 +199,7 @@ const SCENES = {
   const people = card(inner(ICON_PEOPLE, S('ext_people'), S('ext_people2')), SHORT ? 'left:350px;top:1300px;width:380px;height:300px' : 'left:1260px;top:540px;width:380px;height:300px');
   const school = card(inner(ICON_SCHOOL, S('ext_school'), S('ext_school2')), (SHORT ? 'left:350px;top:640px;' : 'left:280px;top:540px;') + 'width:380px;height:300px;border:3px solid var(--honey)');
   const cap = el(sc, S('ext_c'), `top:${SHORT?1700:900}px`, 'c sub');
-  const tB = T.p('학교가'), tM = T.p('목회자는');
+  const tB = T.p(STR[LANG].q.ext[0]), tM = T.p(STR[LANG].q.ext[1]);
   chars(a, T.o(.4), .04);
   wipe(a.querySelector('.strike'), tB - .5, .5); tw(a, tB - .5, .5, {o:[1,.45]});
   chars(b, tB - .1, .05);
@@ -191,7 +214,7 @@ const SCENES = {
  method: { min: 8, tin: 'zoom', build(sc, T) {
   chip(chipEl(sc, '03', 'm_chip'), T.o(.2));
   chars(el(sc, S('m_t'), 'top:160px', 'c h1'), T.o(.4), .045);
-  const tG = T.p('작은 그룹'), tI = T.p('인도자는'), tK = T.p('지식과');
+  const qm = STR[LANG].q.method, tG = T.p(qm[0]), tI = T.p(qm[1]), tK = T.p(qm[2]);
   S('m_cards').forEach(([h, d], i) => {
     const c = el(sc, `<span class="num">${i+1}</span><div style="font-size:50px;font-weight:900;color:var(--navy);margin-top:26px">${h}</div><div style="font-size:30px;line-height:1.55;color:#5a524a;margin-top:16px">${d}</div>`,
       `left:${180+i*530}px;top:320px;width:500px;height:380px;padding:44px`, 'card');
@@ -252,8 +275,9 @@ const SCENES = {
   const circ = el(sc, '', `left:${W/2-100}px;top:${H/2-100}px;width:200px;height:200px;border-radius:50%;background:var(--navy)`, 'abs');
   tw(circ, T.o(0), 1.0, {s:[0, r/100]}, 'io'); cue(T.o(0), 'boom');
   const ring = el(sc, '', `left:${W/2-260}px;top:${(SHORT?1280:760)-260}px;width:520px;height:520px;border-radius:50%;border:3px solid var(--honey2);box-sizing:border-box`, 'abs');
-  const a = el(sc, S('e_a'), `top:${SHORT?640:300}px;font-size:${SHORT?118:132}px;font-weight:900;color:#fff;letter-spacing:4px`, 'c serif');
-  const b = el(sc, S('e_b'), `top:${SHORT?840:500}px;font-size:${SHORT?42:46}px;color:var(--honey2);font-weight:500;letter-spacing:2px`, 'c');
+  const EN = LANG === 'en'; // 영어 슬로건은 길어서 두 줄 · 작게
+  const a = el(sc, S('e_a'), `top:${SHORT?(EN?560:640):(EN?230:300)}px;font-size:${EN?(SHORT?96:100):(SHORT?118:132)}px;line-height:1.15;font-weight:900;color:#fff;letter-spacing:${EN?1:4}px`, 'c serif');
+  const b = el(sc, S('e_b'), `top:${SHORT?(EN?860:840):(EN?500:500)}px;font-size:${SHORT?42:46}px;color:var(--honey2);font-weight:500;letter-spacing:2px`, 'c');
   const logo = el(sc, '<img src="bee-logo.png" alt="" style="width:100%;filter:brightness(0) invert(1)">', `left:${W/2-260}px;top:${SHORT?1240:680}px;width:520px`, 'abs');
   const url = el(sc, 'www.beekorea.org', `top:${SHORT?1420:830}px;font-size:30px;color:#c9d3e0;letter-spacing:1px`, 'c');
   chars(a, T.o(.8), .09); up(b, T.o(1.9)); up(logo, T.o(2.4), .8); fade(url, T.o(3.0));
