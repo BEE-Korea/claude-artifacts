@@ -20,6 +20,8 @@ from scipy.signal import butter, lfilter, sosfilt
 
 SR = 48000
 RNG = np.random.default_rng(7)  # 매번 같은 소리 (결정적)
+PULSE = os.environ.get('MUSIC_PULSE') == '1'   # 가벼운 박자 층
+BPM = float(os.environ.get('MUSIC_BPM', '76'))
 
 
 def note(n):  # MIDI → Hz
@@ -72,7 +74,7 @@ def reverb(x, wet=.28):
 def music(total):
     n = int(total * SR)
     L, R = np.zeros(n), np.zeros(n)
-    beat = 60 / 76
+    beat = 60 / BPM
     chord_len = beat * 8
     prog = [(48, [60, 64, 67, 72]), (43, [59, 62, 67, 71]), (45, [57, 60, 64, 69]), (41, [57, 60, 65, 69]),
             (48, [60, 64, 67, 72]), (43, [59, 62, 67, 71]), (41, [57, 60, 65, 69]), (43, [59, 62, 67, 74])]
@@ -102,6 +104,18 @@ def music(total):
                 pan = .5 + .25 * np.sin(s)
                 L[a0:a1] += p[:a1 - a0] * (1 - pan) * 2
                 R[a0:a1] += p[:a1 - a0] * pan * 2
+        if PULSE:  # 가벼운 박자감(12/2 갈라디아서 쇼츠 합의 — 흔들림·킥 없이 낮은 플럭과 작은 틱만)
+            for s2 in range(16):
+                ts = t0 + s2 * beat / 2
+                if ts >= total: break
+                a0 = int(ts * SR)
+                if s2 % 2 == 0:
+                    p = pluck(note(root), 0.5, .09)
+                else:
+                    n2 = int(.03 * SR); tt2 = np.arange(n2) / SR
+                    p = bp_noise(n2, 5000, 9000) * np.exp(-tt2 / .008) * .05
+                a1 = min(n, a0 + len(p))
+                L[a0:a1] += p[:a1 - a0]; R[a0:a1] += p[:a1 - a0]
         t0 += chord_len; k += 1
     lp = butter(2, 5200, 'low', fs=SR, output='sos')
     L, R = sosfilt(lp, L), sosfilt(lp, R)
@@ -167,6 +181,10 @@ def main():
     fade_in = np.minimum(1, np.arange(n) / (1.5 * SR))
     fade_out = np.clip((total - np.arange(n) / SR) / 3.0, 0, 1)
     g = .9 * duck * fade_in * fade_out
+    for c in meta['cues']:  # 'break' = 그 순간 앞 0.35초 음악을 비운다(답 직전 정적)
+        if c['k'] == 'break':
+            a0, a1 = int(max(0, c['t'] - .35) * SR), int(c['t'] * SR)
+            g[a0:a1] *= np.linspace(1, 0, a1 - a0) ** 4 if a1 > a0 else 1
     L = mL[:n] * g + voice
     R = mR[:n] * g + voice
     # 효과음

@@ -34,7 +34,7 @@ def trim(p):
     os.replace(t, p)
 
 
-TEMPO = float(os.environ.get("NARR_TEMPO", "1"))  # 예: NARR_TEMPO=1.1 → 1.1배 빠르게(대본 표지에 @1.1 이 붙는다)
+TEMPO0 = float(os.environ.get("NARR_TEMPO", "1"))  # 예: NARR_TEMPO=1.1 → 1.1배 빠르게(대본 표지에 @1.1 이 붙는다) · 장면만 다르게: 대본 값을 {"text":…, "tempo":1.08}
 
 
 def main():
@@ -47,7 +47,8 @@ def main():
     stamp_p = os.path.join(out_dir, "_made.json")
     stamp = json.load(open(stamp_p)) if os.path.exists(stamp_p) else {}
     narr = {"_voice": f"{engine}:{voice}"}
-    for sid, text in script.items():
+    for sid, val in script.items():
+        text, TEMPO = (val["text"], float(val.get("tempo", TEMPO0))) if isinstance(val, dict) else (val, TEMPO0)
         wav = os.path.join(out_dir, f"{sid}.wav")
         key = f"{engine}:{voice}:{text}" + (f"@{TEMPO}" if TEMPO != 1 else "")
         if not (os.path.exists(wav) and stamp.get(sid) == key):

@@ -29,7 +29,8 @@ def from_script(meta_p, script_p, lang, out_srt):
     script = json.load(open(script_p))[lang]
     cues = []
     for s in meta["scenes"]:
-        text = script.get(s["id"], "").strip()
+        v = script.get(s["id"], "")
+        text = (v["text"] if isinstance(v, dict) else v).strip()  # 장면별 속도 대본({"text","tempo"})도
         if not text:
             continue
         sents = [x.strip() for x in re.split(r"(?<=[.?!])\s+", text) if x.strip()]
