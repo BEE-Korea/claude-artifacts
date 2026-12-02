@@ -11,6 +11,8 @@ HTML 이 이 길이표를 읽어 장면 길이를 목소리에 맞춘다(목소�
 이미 있는 파일은 같은 글·같은 목소리면 다시 만들지 않는다(돈 드는 엔진 때문에).
 """
 import json
+import time
+import urllib.error
 import os
 import subprocess
 import sys
@@ -32,6 +34,9 @@ def trim(p):
     os.replace(t, p)
 
 
+TEMPO = float(os.environ.get("NARR_TEMPO", "1"))  # 예: NARR_TEMPO=1.1 → 1.1배 빠르게(대본 표지에 @1.1 이 붙는다)
+
+
 def main():
     src, lang, engine, voice = sys.argv[1:5]
     script = json.load(open(src))[lang]
@@ -44,13 +49,25 @@ def main():
     narr = {"_voice": f"{engine}:{voice}"}
     for sid, text in script.items():
         wav = os.path.join(out_dir, f"{sid}.wav")
-        key = f"{engine}:{voice}:{text}"
+        key = f"{engine}:{voice}:{text}" + (f"@{TEMPO}" if TEMPO != 1 else "")
         if not (os.path.exists(wav) and stamp.get(sid) == key):
             if engine == "gemini":
-                tts.gemini(voice, text, wav, "")
+                for n in range(6):  # 429 = 사용량 제한 — 운영 기능과 같은 키라 몰아 부르지 않고 기다린다 (12/2)
+                    try:
+                        tts.gemini(voice, text, wav, "")
+                        break
+                    except urllib.error.HTTPError as e:
+                        if e.code != 429 or n == 5:
+                            raise
+                        print(f"  {sid}: 429 — 45초 뒤 다시 ({n + 1}/5)", flush=True)
+                        time.sleep(45)
             else:
                 tts.edge(voice, text, wav, "+0%")
             trim(wav)
+            if TEMPO != 1:  # 빠른 판(12/2 갈라디아서 쇼츠 — 젊은 사람 템포) · 음높이는 그대로
+                t = wav + ".f.wav"
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", f"atempo={TEMPO}", "-ar", "48000", "-ac", "1", t], check=True)
+                os.replace(t, wav)
             stamp[sid] = key
             json.dump(stamp, open(stamp_p, "w"), ensure_ascii=False, indent=1)
         narr[sid] = {"dur": round(dur(wav), 3), "text": text}
