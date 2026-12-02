@@ -54,9 +54,13 @@ def gemini(voice, text, out, style):
     for seg in part.get("mimeType", "").split(";"):
         if seg.strip().startswith("rate="):
             rate = int(seg.split("=")[1])
-    with tempfile.NamedTemporaryFile(suffix=".pcm", delete=False) as f:
+    # ⚠️ 2026-12-02: 응답이 raw PCM 이 아니라 mimeType audio/wav 로 온다 — 앞에 WAV 머리 44바이트,
+    #    끝에 C2PA(AI 생성 표시) 덩어리 약 7.7KB. raw 로 읽으면 머리·C2PA 가 소리가 되어
+    #    문장마다 앞뒤에 「치직」(끝 약 160ms). → RIFF 면 WAV 로 읽힌다(ffmpeg 는 data 덩어리만 읽는다)
+    is_wav = pcm[:4] == b"RIFF"
+    with tempfile.NamedTemporaryFile(suffix=".wav" if is_wav else ".pcm", delete=False) as f:
         f.write(pcm)
-    to_wav48(f.name, out, ("-f", "s16le", "-ar", str(rate), "-ac", "1"))
+    to_wav48(f.name, out, () if is_wav else ("-f", "s16le", "-ar", str(rate), "-ac", "1"))
     os.unlink(f.name)
     return d.get("usageMetadata")
 
