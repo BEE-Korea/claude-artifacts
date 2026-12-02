@@ -65,19 +65,22 @@ body:hover #ctl,#ctl.show{opacity:1}
 <script>
 /* ═════════ 화면 글 (STR) — key_s = 숏츠에서만 쓰는 모양 ═════════ */
 /* ═════════ 갈라디아서 쇼츠 1편 「믿음으로 구원받는다면」 — 화면 글 (출처: 학습서 서문 · 개역개정) ═════════ */
+/* ═════════ 갈라디아서 쇼츠 1편 「믿음으로 구원받는다면」 2판 — 빠른 전환 · 은혜(칭의) 중심 · 끝은 성령의 열매로 열어 둠
+   출처: 학습서 서문 · 4과(2:16 · 2:20) · 7과(사람의 노력의 실패 → 성령님 안에서 승리하는 삶) · 구절은 개역개정 ═════════ */
 const STR = { ko: {
-  q_a:'믿음으로 구원받는다면,', q_b:'삶은 어떠하든', q_c:'<em>상관없을까요?</em>',
-  f_chip:'갈라디아서 서문의 질문들',
-  f_cards:['구약 사람들은 율법을 지켜<br>구원받았을까?','믿음에 행위를<br>더해야 할까?','하나님의 아들은<br>왜 죽어야만 했을까?'],
-  f_c:'초대교회 때부터 물어 온 질문',
-  l_chip:'바울의 편지', l_v:'의인은 믿음으로<br>살리라', l_ref:'갈라디아서 3:11', l_pill:'16세기 · 마틴 루터 · 종교개혁',
-  p_chip:'갈라디아서의 두 부분', p_a:'교리', p_a2:'믿음으로<br>의롭게 됨', p_b:'실천', p_b2:'믿음으로<br>살아가는 삶',
-  p_c:'우연이 아니라 <em>계획</em>', p_d:'믿음으로 받은 의는<br>삶과 떨어져 있지 않습니다',
-  v_chip:'살아 있는 믿음', v_v:'믿음으로<br><em>믿음에</em> 이르게 하나니', v_ref:'로마서 1:17', v_a:'첫 믿음', v_b:'살아 있는 믿음',
-  b_chip:'그렇다면', b_q:'그 믿음은<br>내 곁의 사람과의 관계를<br><em>어떻게</em> 바꿀까요?', b_v:'너희가 짐을 서로 지라', b_ref:'갈라디아서 6:2', b_pill:'바울의 대답 → 갈라디아서 5~6장',
-  e_a:'갈라디아서', e_b:'복음의 길잡이', e_s1:'학습서로 먼저 공부하고', e_s2:'소그룹에서 함께 나눕니다', e_url:'lms.beekorea.org',
-  q:{ flurry:['구약','행위를','아들은','초대교회'], letter:['16세기','의인은'], parts:['교리와','우연이','믿음으로 받은'],
-      living:['믿음으로 믿음에','첫 믿음','살아 있는'], burden:['바울의 대답'], end:['학습서로','소그룹에서'] }
+  h_a:'믿음으로 구원받는다면,', h_b:'삶은', h_c:'<em>상관없을까?</em>',
+  qa_n:'Q1', qa:'구약 사람들은<br>율법을 지켜서?',
+  qb_n:'Q2', qb:'믿음 <em>+</em> 행위?',
+  qc_n:'Q3', qc:'왜<br><em>십자가</em>?', qc_s:'하나님의 아들은 왜 죽어야 했을까',
+  ag_a:'2,000년 전', ag_b:'갈라디아 교회도<br>흔들렸다',
+  an_ref:'갈라디아서 2:16', an_a:'율법의 행위로', an_b:'그리스도를<br><em>믿음으로</em>', an_c:'의롭게 된다',
+  lu_a:'16세기', lu_b:'이 편지가<br><em>종교개혁</em>의 불씨로', lu_c:'“의인은 믿음으로 살리라” 갈 3:11',
+  tw_a:'그럼 진짜', tw_b:'삶은<br><em>상관없을까?</em>',
+  cr_a:'이제는<br>내가 사는 것이 아니요', cr_b:'내 안에 <em>그리스도</em>께서<br>사시는 것이라', cr_ref:'갈라디아서 2:20',
+  op_a:'내 노력이 아니라면', op_b:'무엇이<br><em>나를</em> 바꿀까?', op_h:'성령의 ○○', op_ref:'갈라디아서 5:22',
+  op_chips:['사랑','희락','화평','오래 참음','자비','양선','충성','온유','절제'],
+  e_a:'갈라디아서', e_b:'복음의 길잡이', e_s1:'학습서로 공부하고', e_s2:'소그룹에서 함께', e_url:'lms.beekorea.org',
+  q:{ an:['율법의','예수'], lu:['종교개혁'], cr:['이제는','내 안에'], op:['5장'], end:['학습서로','소그룹에서'] }
 }};
 const S = k => STR[LANG][k];
 
@@ -125,98 +128,85 @@ const ICON_PEOPLE = '<svg width="300" height="130" viewBox="0 0 300 130" fill="#
 const chipEl = (sc, n, k) => el(sc, `<b>${n}</b>${S(k)}`, SHORT ? 'left:70px;top:90px' : '', 'chip');
 
 const IMG = n => `<img src="gal-shorts/img/${n}.png" alt="" style="width:100%;display:block;mix-blend-mode:multiply">`;
+const BG = (sc, col) => el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:${col}`, 'abs');
+const WH = 'color:#fff';
+const bigQ = (sc, T, n, txt, col, sub) => {           // 질문 한 장 — 번호 · 큰 글 · (작은 글)
+  const num = el(sc, n, `top:720px;font-size:56px;font-weight:900;letter-spacing:4px;${col}`, 'c'); fade(num, T.o(0), .2);
+  const q = el(sc, txt, `top:830px;font-size:128px;line-height:1.15;font-weight:900;letter-spacing:-3px;${col}`, 'c');
+  tw(q, T.o(0), .35, {o:[0,1], s:[1.25,1]}, 'out');
+  if (sub) fade(el(sc, sub, `top:1250px;font-size:42px;font-weight:500;${col};opacity:.8`, 'c'), T.o(.4));
+};
 const SCENES = {
- q: { min: 5, tin: 'fade', build(sc, T) {
-  const mark = el(sc, '?', 'left:0;right:0;top:360px;font-size:1100px;line-height:1;font-weight:900;color:var(--honey);opacity:0', 'c serif');
-  tw(mark, T.o(0), 1.4, {o:[0,.10], s:[1.25,1]}, 'out'); cue(T.o(0), 'boom');
-  const a = el(sc, S('q_a'), 'top:620px;font-size:70px', 'c h1');
-  const b = el(sc, S('q_b'), 'top:740px;font-size:70px', 'c h1');
-  const c = el(sc, S('q_c'), 'top:860px;font-size:96px', 'c h1');
-  chars(a, T.o(.15), .035); chars(b, T.o(.9), .04); pop(c, T.o(1.5), .7);
+ hook: { min: 3.6, tin: 'fade', build(sc, T) {
+  const mark = el(sc, '?', 'left:0;right:0;top:300px;font-size:1150px;line-height:1;font-weight:900;color:var(--honey);opacity:0', 'c serif');
+  tw(mark, T.o(0), 1.0, {o:[0,.12], s:[1.4,1]}, 'out'); cue(T.o(0), 'boom');
+  chars(el(sc, S('h_a'), 'top:620px;font-size:64px', 'c h1'), T.o(.05), .03);
+  const b = el(sc, S('h_b'), 'top:760px;font-size:130px', 'c h1'); tw(b, T.o(.7), .3, {o:[0,1], s:[1.3,1]}, 'out');
+  const c = el(sc, S('h_c'), 'top:920px;font-size:130px', 'c h1'); tw(c, T.o(1.1), .35, {o:[0,1], s:[1.3,1]}, 'out'); cue(T.o(1.1), 'pop');
  }},
- flurry: { min: 8, tin: 'slide', build(sc, T) {
-  chip(el(sc, `<b>?</b>${S('f_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const pic = el(sc, IMG('bible'), 'left:280px;top:290px;width:520px;opacity:0', 'abs');
-  tw(pic, T.o(.3), 1.2, {o:[0,1], y:[30,0]});
-  const q = STR[LANG].q.flurry;
-  S('f_cards').forEach((t, i) => {
-    const c = el(sc, `<div style="font-size:44px;font-weight:700;color:var(--navy);line-height:1.35">${t}</div>`,
-      `left:110px;top:${960 + i * 178}px;width:860px;padding:22px 30px 22px 110px;text-align:left`, 'card');
-    el(c, '?', 'left:28px;top:50%;margin-top:-30px;width:60px;height:60px;border-radius:50%;background:var(--honey);color:#fff;font:900 40px/60px "Noto Sans KR";text-align:center', 'abs');
-    const tt = T.p(q[i]) - .2; tw(c, tt, .6, {o:[0,1], x:[80,0], r:[i % 2 ? 2 : -2, i % 2 ? 1 : -1]}, 'back'); cue(tt, 'pop');
-    if (i < 2) tw(c, T.p(q[i + 1]) - .2, .5, {o:[1,.45]}); });
-  // 카드 높이가 달라도 겹치지 않게 아래로 쌓기
-  up(el(sc, S('f_c'), 'top:1515px;font-size:40px', 'c sub'), T.p(q[3]));
+ qa: { min: 1.6, tin: 'cut', build(sc, T) { BG(sc, 'var(--navy)'); bigQ(sc, T, S('qa_n'), S('qa'), WH); }},
+ qb: { min: 1.6, tin: 'cut', build(sc, T) { BG(sc, 'var(--honey)'); bigQ(sc, T, S('qb_n'), S('qb').replace('<em>','<em style="color:var(--navy)">'), WH); }},
+ qc: { min: 1.8, tin: 'cut', build(sc, T) { bigQ(sc, T, S('qc_n'), S('qc'), 'color:var(--navy)', S('qc_s')); }},
+ ago: { min: 3, tin: 'cut', build(sc, T) {
+  const pic = el(sc, IMG('scroll'), 'left:90px;top:230px;width:900px;opacity:0', 'abs'); tw(pic, T.o(0), 3, {o:[0,1], s:[1.12,1]}, 'out');
+  const a = el(sc, S('ag_a'), 'top:1060px;font-size:120px;font-weight:900;color:var(--honey);letter-spacing:-2px', 'c'); tw(a, T.o(.1), .35, {o:[0,1], s:[1.3,1]}, 'out');
+  up(el(sc, S('ag_b'), 'top:1230px;font-size:72px;line-height:1.25', 'c h1'), T.o(.6), .4);
  }},
- letter: { min: 8, tin: 'slide', build(sc, T) {
-  chip(el(sc, `<b>01</b>${S('l_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const pic = el(sc, IMG('scroll'), 'left:190px;top:290px;width:700px;opacity:0', 'abs');
-  tw(pic, T.o(.2), 1.4, {o:[0,1], s:[1.06,1]}, 'out');
-  const q = STR[LANG].q.letter;
-  up(el(sc, S('l_pill'), 'left:200px;top:1060px;width:680px;background:#fff;border:3px solid var(--navy);color:var(--navy)', 'pill'), T.p(q[0]));
-  const v = el(sc, S('l_v'), 'top:1180px;font-size:96px;line-height:1.25;font-weight:900;color:var(--navy)', 'c serif');
-  chars(v, T.p(q[1]) - .3, .07); cue(T.p(q[1]) - .3, 'type');
-  fade(el(sc, S('l_ref'), 'top:1440px;font-size:36px;color:var(--honey);font-weight:700', 'c'), T.p(q[1]) + .8);
+ an: { min: 3, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)'); const q = STR[LANG].q.an;
+  fade(el(sc, S('an_ref'), 'left:340px;top:600px;width:400px;background:rgba(255,255,255,.12);color:var(--honey2)', 'pill'), T.o(0), .2);
+  const a = el(sc, `<span style="position:relative;display:inline-block">${S('an_a')}<span class="strike"></span></span>`, 'top:780px;font-size:96px;font-weight:900;color:rgba(255,255,255,.9)', 'c');
+  up(a, T.p(q[0]) - .3, .35); wipe(a.querySelector('.strike'), T.p(q[0]) + .9, .35); tw(a, T.p(q[0]) + .9, .35, {o:[1,.4]});
+  const b = el(sc, S('an_b'), 'top:980px;font-size:124px;line-height:1.15;font-weight:900;color:#fff', 'c');
+  tw(b, T.p(q[1]) - .2, .4, {o:[0,1], s:[1.3,1]}, 'out'); cue(T.p(q[1]) - .2, 'pop');
+  fade(el(sc, S('an_c'), 'top:1310px;font-size:60px;font-weight:700;color:var(--honey2)', 'c'), T.p(q[1]) + .5);
  }},
- parts: { min: 8, tin: 'zoom', build(sc, T) {
-  chip(el(sc, `<b>02</b>${S('p_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const q = STR[LANG].q.parts, tA = T.p(q[0]), tU = T.p(q[1]);
-  const ring = (t1, t2, x, col) => el(sc, `<div style="font-size:64px;font-weight:900;color:#fff">${t1}</div><div style="font-size:32px;color:rgba(255,255,255,.88);margin-top:10px;line-height:1.35">${t2}</div>`,
-    `left:${x}px;top:420px;width:400px;height:400px;border-radius:50%;background:${col};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:.95`, 'abs');
-  const A = ring(S('p_a'), S('p_a2'), 100, 'var(--navy)'), B = ring(S('p_b'), S('p_b2'), 580, 'var(--honey)');
-  tw(A, tA - .2, .7, {o:[0,.95], s:[.6,1]}, 'back'); tw(B, tA + .4, .7, {o:[0,.95], s:[.6,1]}, 'back'); cue(tA - .2, 'pop'); cue(tA + .4, 'pop');
-  tw(A, tU, 1.0, {x:[0,110]}, 'io'); tw(B, tU, 1.0, {x:[0,-110]}, 'io'); cue(tU + .8, 'sparkle');
-  pop(el(sc, S('p_c'), 'top:930px;font-size:72px', 'c h1'), tU + .5, .7, false);
-  up(el(sc, S('p_d'), 'top:1080px;font-size:46px;line-height:1.45;font-weight:500;color:var(--ink)', 'c'), T.p(q[2]));
+ lu: { min: 2.6, tin: 'cut', build(sc, T) {
+  const a = el(sc, S('lu_a'), 'top:560px;font-size:150px;font-weight:900;color:var(--honey);letter-spacing:-3px', 'c'); tw(a, T.o(0), .35, {o:[0,1], s:[1.3,1]}, 'out');
+  up(el(sc, S('lu_b'), 'top:780px;font-size:84px;line-height:1.25', 'c h1'), T.o(.35), .4);
+  fade(el(sc, S('lu_c'), 'top:1060px;font-size:40px;color:var(--mute);font-weight:500', 'c serif'), T.p(STR[LANG].q.lu[0]));
  }},
- living: { min: 8, tin: 'slide', build(sc, T) {
-  chip(el(sc, `<b>03</b>${S('v_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const q = STR[LANG].q.living;
-  const v = el(sc, S('v_v'), 'top:330px;font-size:84px;line-height:1.35;font-weight:900;color:var(--navy)', 'c serif');
-  chars(v, Math.max(T.o(.3), T.p(q[0]) - .3), .06); cue(T.p(q[0]) - .3, 'type');
-  fade(el(sc, S('v_ref'), 'top:580px;font-size:36px;color:var(--honey);font-weight:700', 'c'), T.p(q[0]) + 1.2);
-  // 씨앗 → 자라는 줄기
-  const svg = svgLine(sc);
-  const stem = line(svg, 540, 1330, 540, 900, 10, '#5f8f4e');
-  const seed = el(sc, '', 'left:500px;top:1310px;width:80px;height:46px;border-radius:50%;background:var(--honey)', 'abs');
-  const leaf = (x, r) => el(sc, '', `left:${x}px;top:${r}px;width:120px;height:56px;border-radius:60px 0;background:#7fb069;opacity:0`, 'abs');
-  const L1 = leaf(420, 1080), L2 = leaf(545, 960);
-  const tF = T.p(q[1]), tL = T.p(q[2]);
-  pop(seed, tF - .3, .6);
-  el(sc, S('v_a'), 'top:1390px;font-size:40px;font-weight:700;color:var(--honey)', 'c');
-  fade(sc.lastChild, tF - .1);
-  drawLine(stem, tL - .4, 1.6); tw(L1, tL + .3, .7, {o:[0,1], s:[0,1]}, 'back'); tw(L2, tL + .8, .7, {o:[0,1], s:[0,1]}, 'back'); cue(tL - .4, 'rise');
-  const lb = el(sc, S('v_b'), 'top:800px;font-size:56px;font-weight:900;color:#4f7d3e', 'c'); pop(lb, tL + 1.2, .7, false);
+ twist: { min: 2.4, tin: 'cut', build(sc, T) {
+  const pic = el(sc, IMG('hands'), 'left:190px;top:260px;width:700px;opacity:0', 'abs'); tw(pic, T.o(0), 2.5, {o:[0,1], s:[1.08,1]}, 'out');
+  fade(el(sc, S('tw_a'), 'top:880px;font-size:64px;color:var(--mute);font-weight:700', 'c'), T.o(0), .2);
+  const b = el(sc, S('tw_b'), 'top:980px;font-size:120px;line-height:1.15', 'c h1'); tw(b, T.o(.3), .35, {o:[0,1], s:[1.3,1]}, 'out'); cue(T.o(.3), 'pop');
  }},
- burden: { min: 8, tin: 'slide', build(sc, T) {
-  chip(el(sc, `<b>04</b>${S('b_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const pic = el(sc, IMG('hands'), 'left:240px;top:290px;width:600px;opacity:0', 'abs');
-  tw(pic, T.o(.2), 1.2, {o:[0,1], y:[30,0]});
-  const qq = el(sc, S('b_q'), 'top:1000px;font-size:60px;line-height:1.35', 'c h2');
-  chars(qq, T.o(.6), .03);
-  const q = STR[LANG].q.burden, tA = T.p(q[0]);
-  fade(el(sc, `“${S('b_v')}”  <span style="color:var(--honey)">${S('b_ref')}</span>`, 'top:1270px;font-size:36px;color:var(--navy);font-weight:700', 'c serif'), tA - .8);
-  pop(el(sc, S('b_pill'), 'left:140px;top:1360px;width:800px;background:var(--navy);color:#fff', 'pill'), tA);
+ cr: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)'); const q = STR[LANG].q.cr;
+  const a = el(sc, S('cr_a'), 'top:520px;font-size:76px;line-height:1.35;font-weight:900;color:rgba(255,255,255,.75)', 'c serif');
+  chars(a, T.p(q[0]) - .2, .045); cue(T.p(q[0]) - .2, 'type');
+  const b = el(sc, S('cr_b'), 'top:820px;font-size:86px;line-height:1.3;font-weight:900;color:#fff', 'c serif');
+  chars(b, T.p(q[1]) - .2, .05);
+  fade(el(sc, S('cr_ref'), 'top:1100px;font-size:40px;color:var(--honey2);font-weight:700', 'c'), T.p(q[1]) + .6);
  }},
- end: { min: 7, tin: 'none', build(sc, T) {
+ op: { min: 4, tin: 'cut', build(sc, T) {
+  fade(el(sc, S('op_a'), 'top:330px;font-size:60px;color:var(--mute);font-weight:700', 'c'), T.o(0), .2);
+  const b = el(sc, S('op_b'), 'top:430px;font-size:120px;line-height:1.15', 'c h1'); tw(b, T.o(.25), .35, {o:[0,1], s:[1.3,1]}, 'out');
+  const t5 = T.p(STR[LANG].q.op[0]) - 1.2;
+  pop(el(sc, S('op_h'), 'top:820px;font-size:76px;font-weight:900;color:var(--honey)', 'c serif'), t5, .5);
+  S('op_chips').forEach((w, i) => {
+    const c = el(sc, w, `left:${110 + (i % 3) * 290}px;top:${980 + Math.floor(i / 3) * 120}px;width:270px;background:#fff;border:3px solid var(--line);color:var(--navy)`, 'pill');
+    tw(c, t5 + .4 + i * .06, .3, {o:[0,1], y:[30,0], bl:[10,10]}); });
+  cue(t5 + .4, 'sparkle');
+  fade(el(sc, S('op_ref'), 'top:1360px;font-size:40px;color:var(--honey);font-weight:700', 'c'), t5 + 1.2);
+ }},
+ end: { min: 6, tin: 'none', build(sc, T) {
   const circ = el(sc, '', `left:${W/2-100}px;top:${H/2-100}px;width:200px;height:200px;border-radius:50%;background:var(--navy)`, 'abs');
-  tw(circ, T.o(0), 1.0, {s:[0, 23]}, 'io'); cue(T.o(0), 'boom');
+  tw(circ, T.o(0), .7, {s:[0, 23]}, 'io'); cue(T.o(0), 'boom');
   const a = el(sc, S('e_a'), 'top:420px;font-size:136px;font-weight:900;color:#fff;letter-spacing:4px', 'c serif');
   const b = el(sc, S('e_b'), 'top:620px;font-size:60px;color:var(--honey2);font-weight:700;letter-spacing:6px', 'c');
-  chars(a, T.o(.6), .12); up(b, T.o(1.4));
+  chars(a, T.o(.3), .08); up(b, T.o(.9));
   const q = STR[LANG].q.end;
-  const s1 = el(sc, `<span class="num" style="margin-right:18px">1</span>${S('e_s1')}`, 'left:170px;top:840px;font-size:42px;color:#fff;font-weight:700', 'abs');
-  const s2 = el(sc, `<span class="num" style="margin-right:18px">2</span>${S('e_s2')}`, 'left:170px;top:950px;font-size:42px;color:#fff;font-weight:700', 'abs');
-  up(s1, T.p(q[0]) - .2); up(s2, T.p(q[1]) - .2);
-  const logo = el(sc, '<img src="bee-logo.png" alt="" style="width:100%;filter:brightness(0) invert(1)">', `left:${W/2-230}px;top:1120px;width:460px`, 'abs');
-  up(logo, T.p(q[1]) + .8, .8);
-  fade(el(sc, S('e_url'), 'top:1290px;font-size:44px;color:var(--honey2);font-weight:700;letter-spacing:1px', 'c'), T.p(q[1]) + 1.4);
+  up(el(sc, `<span class="num" style="margin-right:18px">1</span>${S('e_s1')}`, 'left:230px;top:840px;font-size:46px;color:#fff;font-weight:700', 'abs'), T.p(q[0]) - .2);
+  up(el(sc, `<span class="num" style="margin-right:18px">2</span>${S('e_s2')}`, 'left:230px;top:950px;font-size:46px;color:#fff;font-weight:700', 'abs'), T.p(q[1]) - .2);
+  up(el(sc, '<img src="bee-logo.png" alt="" style="width:100%;filter:brightness(0) invert(1)">', `left:${W/2-230}px;top:1120px;width:460px`, 'abs'), T.p(q[1]) + .5, .6);
+  fade(el(sc, S('e_url'), 'top:1290px;font-size:44px;color:var(--honey2);font-weight:700;letter-spacing:1px', 'c'), T.p(q[1]) + 1.0);
  }}
 };
-const ORDER = ['q','flurry','letter','parts','living','burden','end'];
+const ORDER = ['hook','qa','qb','qc','ago','an','lu','twist','cr','op','end'];
 
 /* ═════════ 타임라인: 장면 길이 = 내레이션 + 여유 ═════════ */
-const LEAD = .6, TAIL = 1.0, XF = .4, N = window.NARR || {};
+const LEAD = .15, TAIL = .45, XF = .12,  /* 빠른 전환판 */ N = window.NARR || {};
 let t0 = 0; const PLAN = [];
 for (const id of ORDER) {
   const sc = el(stage, '', '', 'scene'); const spec = SCENES[id];
@@ -232,15 +222,18 @@ for (const id of ORDER) {
   if (spec.tin === 'slide') { tw(sc, t0, .7, {x:[SHORT ? 0 : 140, 0], y:[SHORT ? 140 : 0, 0]}); tw(sc, t0, .5, {o:[0,1]}); cue(t0, 'whoosh'); }
   if (spec.tin === 'zoom') { tw(sc, t0, .7, {s:[.94, 1]}); tw(sc, t0, .5, {o:[0,1]}); cue(t0, 'whoosh'); }
   if (spec.tin === 'fade') tw(sc, t0, .6, {o:[0,1]});
+  if (spec.tin === 'cut') { tw(sc, t0, .3, {s:[1.06, 1]}, 'out'); cue(t0, 'swipe'); }
   spec.build(sc, T);
   const last = id === ORDER[ORDER.length - 1];
   if (!last) { const nx = SCENES[ORDER[ORDER.indexOf(id) + 1]].tin;
-    if (nx === 'slide') tw(sc, t0 + len - XF, .5, {o:[1,0], x:[0, SHORT ? 0 : -140], y:[0, SHORT ? -140 : 0]}, 'in');
+    if (nx === 'cut') tw(sc, t0 + len - XF, .08, {o:[1,0]}, 'lin');
+    else if (nx === 'slide') tw(sc, t0 + len - XF, .5, {o:[1,0], x:[0, SHORT ? 0 : -140], y:[0, SHORT ? -140 : 0]}, 'in');
     else tw(sc, t0 + len - XF, .5, {o:[1,0], s:[1, 1.03]}, 'in');
     t0 += len - XF; } else t0 += len;
 }
 const DURATION = +t0.toFixed(2);
 tw($('#bg'), 0, DURATION, {x:[0,-140], y:[0,-60]}, 'lin');
+{ const pb = el($('#stage'), '', `left:0;top:0;width:${W}px;height:10px;background:var(--honey);transform-origin:left;z-index:5`, 'abs'); tw(pb, 0, DURATION, {sx:[0,1]}, 'lin'); }  // 진행 막대
 CUES.sort((a, b) => a.t - b.t);
 
 /* ═════════ 재생 ═════════ */

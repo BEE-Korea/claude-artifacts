@@ -1,90 +1,77 @@
 const IMG = n => `<img src="gal-shorts/img/${n}.png" alt="" style="width:100%;display:block;mix-blend-mode:multiply">`;
+const BG = (sc, col) => el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:${col}`, 'abs');
+const WH = 'color:#fff';
+const bigQ = (sc, T, n, txt, col, sub) => {           // 질문 한 장 — 번호 · 큰 글 · (작은 글)
+  const num = el(sc, n, `top:720px;font-size:56px;font-weight:900;letter-spacing:4px;${col}`, 'c'); fade(num, T.o(0), .2);
+  const q = el(sc, txt, `top:830px;font-size:128px;line-height:1.15;font-weight:900;letter-spacing:-3px;${col}`, 'c');
+  tw(q, T.o(0), .35, {o:[0,1], s:[1.25,1]}, 'out');
+  if (sub) fade(el(sc, sub, `top:1250px;font-size:42px;font-weight:500;${col};opacity:.8`, 'c'), T.o(.4));
+};
 const SCENES = {
- q: { min: 5, tin: 'fade', build(sc, T) {
-  const mark = el(sc, '?', 'left:0;right:0;top:360px;font-size:1100px;line-height:1;font-weight:900;color:var(--honey);opacity:0', 'c serif');
-  tw(mark, T.o(0), 1.4, {o:[0,.10], s:[1.25,1]}, 'out'); cue(T.o(0), 'boom');
-  const a = el(sc, S('q_a'), 'top:620px;font-size:70px', 'c h1');
-  const b = el(sc, S('q_b'), 'top:740px;font-size:70px', 'c h1');
-  const c = el(sc, S('q_c'), 'top:860px;font-size:96px', 'c h1');
-  chars(a, T.o(.15), .035); chars(b, T.o(.9), .04); pop(c, T.o(1.5), .7);
+ hook: { min: 3.6, tin: 'fade', build(sc, T) {
+  const mark = el(sc, '?', 'left:0;right:0;top:300px;font-size:1150px;line-height:1;font-weight:900;color:var(--honey);opacity:0', 'c serif');
+  tw(mark, T.o(0), 1.0, {o:[0,.12], s:[1.4,1]}, 'out'); cue(T.o(0), 'boom');
+  chars(el(sc, S('h_a'), 'top:620px;font-size:64px', 'c h1'), T.o(.05), .03);
+  const b = el(sc, S('h_b'), 'top:760px;font-size:130px', 'c h1'); tw(b, T.o(.7), .3, {o:[0,1], s:[1.3,1]}, 'out');
+  const c = el(sc, S('h_c'), 'top:920px;font-size:130px', 'c h1'); tw(c, T.o(1.1), .35, {o:[0,1], s:[1.3,1]}, 'out'); cue(T.o(1.1), 'pop');
  }},
- flurry: { min: 8, tin: 'slide', build(sc, T) {
-  chip(el(sc, `<b>?</b>${S('f_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const pic = el(sc, IMG('bible'), 'left:280px;top:290px;width:520px;opacity:0', 'abs');
-  tw(pic, T.o(.3), 1.2, {o:[0,1], y:[30,0]});
-  const q = STR[LANG].q.flurry;
-  S('f_cards').forEach((t, i) => {
-    const c = el(sc, `<div style="font-size:44px;font-weight:700;color:var(--navy);line-height:1.35">${t}</div>`,
-      `left:110px;top:${960 + i * 178}px;width:860px;padding:22px 30px 22px 110px;text-align:left`, 'card');
-    el(c, '?', 'left:28px;top:50%;margin-top:-30px;width:60px;height:60px;border-radius:50%;background:var(--honey);color:#fff;font:900 40px/60px "Noto Sans KR";text-align:center', 'abs');
-    const tt = T.p(q[i]) - .2; tw(c, tt, .6, {o:[0,1], x:[80,0], r:[i % 2 ? 2 : -2, i % 2 ? 1 : -1]}, 'back'); cue(tt, 'pop');
-    if (i < 2) tw(c, T.p(q[i + 1]) - .2, .5, {o:[1,.45]}); });
-  // 카드 높이가 달라도 겹치지 않게 아래로 쌓기
-  up(el(sc, S('f_c'), 'top:1515px;font-size:40px', 'c sub'), T.p(q[3]));
+ qa: { min: 1.6, tin: 'cut', build(sc, T) { BG(sc, 'var(--navy)'); bigQ(sc, T, S('qa_n'), S('qa'), WH); }},
+ qb: { min: 1.6, tin: 'cut', build(sc, T) { BG(sc, 'var(--honey)'); bigQ(sc, T, S('qb_n'), S('qb').replace('<em>','<em style="color:var(--navy)">'), WH); }},
+ qc: { min: 1.8, tin: 'cut', build(sc, T) { bigQ(sc, T, S('qc_n'), S('qc'), 'color:var(--navy)', S('qc_s')); }},
+ ago: { min: 3, tin: 'cut', build(sc, T) {
+  const pic = el(sc, IMG('scroll'), 'left:90px;top:230px;width:900px;opacity:0', 'abs'); tw(pic, T.o(0), 3, {o:[0,1], s:[1.12,1]}, 'out');
+  const a = el(sc, S('ag_a'), 'top:1060px;font-size:120px;font-weight:900;color:var(--honey);letter-spacing:-2px', 'c'); tw(a, T.o(.1), .35, {o:[0,1], s:[1.3,1]}, 'out');
+  up(el(sc, S('ag_b'), 'top:1230px;font-size:72px;line-height:1.25', 'c h1'), T.o(.6), .4);
  }},
- letter: { min: 8, tin: 'slide', build(sc, T) {
-  chip(el(sc, `<b>01</b>${S('l_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const pic = el(sc, IMG('scroll'), 'left:190px;top:290px;width:700px;opacity:0', 'abs');
-  tw(pic, T.o(.2), 1.4, {o:[0,1], s:[1.06,1]}, 'out');
-  const q = STR[LANG].q.letter;
-  up(el(sc, S('l_pill'), 'left:200px;top:1060px;width:680px;background:#fff;border:3px solid var(--navy);color:var(--navy)', 'pill'), T.p(q[0]));
-  const v = el(sc, S('l_v'), 'top:1180px;font-size:96px;line-height:1.25;font-weight:900;color:var(--navy)', 'c serif');
-  chars(v, T.p(q[1]) - .3, .07); cue(T.p(q[1]) - .3, 'type');
-  fade(el(sc, S('l_ref'), 'top:1440px;font-size:36px;color:var(--honey);font-weight:700', 'c'), T.p(q[1]) + .8);
+ an: { min: 3, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)'); const q = STR[LANG].q.an;
+  fade(el(sc, S('an_ref'), 'left:340px;top:600px;width:400px;background:rgba(255,255,255,.12);color:var(--honey2)', 'pill'), T.o(0), .2);
+  const a = el(sc, `<span style="position:relative;display:inline-block">${S('an_a')}<span class="strike"></span></span>`, 'top:780px;font-size:96px;font-weight:900;color:rgba(255,255,255,.9)', 'c');
+  up(a, T.p(q[0]) - .3, .35); wipe(a.querySelector('.strike'), T.p(q[0]) + .9, .35); tw(a, T.p(q[0]) + .9, .35, {o:[1,.4]});
+  const b = el(sc, S('an_b'), 'top:980px;font-size:124px;line-height:1.15;font-weight:900;color:#fff', 'c');
+  tw(b, T.p(q[1]) - .2, .4, {o:[0,1], s:[1.3,1]}, 'out'); cue(T.p(q[1]) - .2, 'pop');
+  fade(el(sc, S('an_c'), 'top:1310px;font-size:60px;font-weight:700;color:var(--honey2)', 'c'), T.p(q[1]) + .5);
  }},
- parts: { min: 8, tin: 'zoom', build(sc, T) {
-  chip(el(sc, `<b>02</b>${S('p_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const q = STR[LANG].q.parts, tA = T.p(q[0]), tU = T.p(q[1]);
-  const ring = (t1, t2, x, col) => el(sc, `<div style="font-size:64px;font-weight:900;color:#fff">${t1}</div><div style="font-size:32px;color:rgba(255,255,255,.88);margin-top:10px;line-height:1.35">${t2}</div>`,
-    `left:${x}px;top:420px;width:400px;height:400px;border-radius:50%;background:${col};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:.95`, 'abs');
-  const A = ring(S('p_a'), S('p_a2'), 100, 'var(--navy)'), B = ring(S('p_b'), S('p_b2'), 580, 'var(--honey)');
-  tw(A, tA - .2, .7, {o:[0,.95], s:[.6,1]}, 'back'); tw(B, tA + .4, .7, {o:[0,.95], s:[.6,1]}, 'back'); cue(tA - .2, 'pop'); cue(tA + .4, 'pop');
-  tw(A, tU, 1.0, {x:[0,110]}, 'io'); tw(B, tU, 1.0, {x:[0,-110]}, 'io'); cue(tU + .8, 'sparkle');
-  pop(el(sc, S('p_c'), 'top:930px;font-size:72px', 'c h1'), tU + .5, .7, false);
-  up(el(sc, S('p_d'), 'top:1080px;font-size:46px;line-height:1.45;font-weight:500;color:var(--ink)', 'c'), T.p(q[2]));
+ lu: { min: 2.6, tin: 'cut', build(sc, T) {
+  const a = el(sc, S('lu_a'), 'top:560px;font-size:150px;font-weight:900;color:var(--honey);letter-spacing:-3px', 'c'); tw(a, T.o(0), .35, {o:[0,1], s:[1.3,1]}, 'out');
+  up(el(sc, S('lu_b'), 'top:780px;font-size:84px;line-height:1.25', 'c h1'), T.o(.35), .4);
+  fade(el(sc, S('lu_c'), 'top:1060px;font-size:40px;color:var(--mute);font-weight:500', 'c serif'), T.p(STR[LANG].q.lu[0]));
  }},
- living: { min: 8, tin: 'slide', build(sc, T) {
-  chip(el(sc, `<b>03</b>${S('v_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const q = STR[LANG].q.living;
-  const v = el(sc, S('v_v'), 'top:330px;font-size:84px;line-height:1.35;font-weight:900;color:var(--navy)', 'c serif');
-  chars(v, Math.max(T.o(.3), T.p(q[0]) - .3), .06); cue(T.p(q[0]) - .3, 'type');
-  fade(el(sc, S('v_ref'), 'top:580px;font-size:36px;color:var(--honey);font-weight:700', 'c'), T.p(q[0]) + 1.2);
-  // 씨앗 → 자라는 줄기
-  const svg = svgLine(sc);
-  const stem = line(svg, 540, 1330, 540, 900, 10, '#5f8f4e');
-  const seed = el(sc, '', 'left:500px;top:1310px;width:80px;height:46px;border-radius:50%;background:var(--honey)', 'abs');
-  const leaf = (x, r) => el(sc, '', `left:${x}px;top:${r}px;width:120px;height:56px;border-radius:60px 0;background:#7fb069;opacity:0`, 'abs');
-  const L1 = leaf(420, 1080), L2 = leaf(545, 960);
-  const tF = T.p(q[1]), tL = T.p(q[2]);
-  pop(seed, tF - .3, .6);
-  el(sc, S('v_a'), 'top:1390px;font-size:40px;font-weight:700;color:var(--honey)', 'c');
-  fade(sc.lastChild, tF - .1);
-  drawLine(stem, tL - .4, 1.6); tw(L1, tL + .3, .7, {o:[0,1], s:[0,1]}, 'back'); tw(L2, tL + .8, .7, {o:[0,1], s:[0,1]}, 'back'); cue(tL - .4, 'rise');
-  const lb = el(sc, S('v_b'), 'top:800px;font-size:56px;font-weight:900;color:#4f7d3e', 'c'); pop(lb, tL + 1.2, .7, false);
+ twist: { min: 2.4, tin: 'cut', build(sc, T) {
+  const pic = el(sc, IMG('hands'), 'left:190px;top:260px;width:700px;opacity:0', 'abs'); tw(pic, T.o(0), 2.5, {o:[0,1], s:[1.08,1]}, 'out');
+  fade(el(sc, S('tw_a'), 'top:880px;font-size:64px;color:var(--mute);font-weight:700', 'c'), T.o(0), .2);
+  const b = el(sc, S('tw_b'), 'top:980px;font-size:120px;line-height:1.15', 'c h1'); tw(b, T.o(.3), .35, {o:[0,1], s:[1.3,1]}, 'out'); cue(T.o(.3), 'pop');
  }},
- burden: { min: 8, tin: 'slide', build(sc, T) {
-  chip(el(sc, `<b>04</b>${S('b_chip')}`, 'left:70px;top:200px', 'chip'), T.o(.2));
-  const pic = el(sc, IMG('hands'), 'left:240px;top:290px;width:600px;opacity:0', 'abs');
-  tw(pic, T.o(.2), 1.2, {o:[0,1], y:[30,0]});
-  const qq = el(sc, S('b_q'), 'top:1000px;font-size:60px;line-height:1.35', 'c h2');
-  chars(qq, T.o(.6), .03);
-  const q = STR[LANG].q.burden, tA = T.p(q[0]);
-  fade(el(sc, `“${S('b_v')}”  <span style="color:var(--honey)">${S('b_ref')}</span>`, 'top:1270px;font-size:36px;color:var(--navy);font-weight:700', 'c serif'), tA - .8);
-  pop(el(sc, S('b_pill'), 'left:140px;top:1360px;width:800px;background:var(--navy);color:#fff', 'pill'), tA);
+ cr: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)'); const q = STR[LANG].q.cr;
+  const a = el(sc, S('cr_a'), 'top:520px;font-size:76px;line-height:1.35;font-weight:900;color:rgba(255,255,255,.75)', 'c serif');
+  chars(a, T.p(q[0]) - .2, .045); cue(T.p(q[0]) - .2, 'type');
+  const b = el(sc, S('cr_b'), 'top:820px;font-size:86px;line-height:1.3;font-weight:900;color:#fff', 'c serif');
+  chars(b, T.p(q[1]) - .2, .05);
+  fade(el(sc, S('cr_ref'), 'top:1100px;font-size:40px;color:var(--honey2);font-weight:700', 'c'), T.p(q[1]) + .6);
  }},
- end: { min: 7, tin: 'none', build(sc, T) {
+ op: { min: 4, tin: 'cut', build(sc, T) {
+  fade(el(sc, S('op_a'), 'top:330px;font-size:60px;color:var(--mute);font-weight:700', 'c'), T.o(0), .2);
+  const b = el(sc, S('op_b'), 'top:430px;font-size:120px;line-height:1.15', 'c h1'); tw(b, T.o(.25), .35, {o:[0,1], s:[1.3,1]}, 'out');
+  const t5 = T.p(STR[LANG].q.op[0]) - 1.2;
+  pop(el(sc, S('op_h'), 'top:820px;font-size:76px;font-weight:900;color:var(--honey)', 'c serif'), t5, .5);
+  S('op_chips').forEach((w, i) => {
+    const c = el(sc, w, `left:${110 + (i % 3) * 290}px;top:${980 + Math.floor(i / 3) * 120}px;width:270px;background:#fff;border:3px solid var(--line);color:var(--navy)`, 'pill');
+    tw(c, t5 + .4 + i * .06, .3, {o:[0,1], y:[30,0], bl:[10,10]}); });
+  cue(t5 + .4, 'sparkle');
+  fade(el(sc, S('op_ref'), 'top:1360px;font-size:40px;color:var(--honey);font-weight:700', 'c'), t5 + 1.2);
+ }},
+ end: { min: 6, tin: 'none', build(sc, T) {
   const circ = el(sc, '', `left:${W/2-100}px;top:${H/2-100}px;width:200px;height:200px;border-radius:50%;background:var(--navy)`, 'abs');
-  tw(circ, T.o(0), 1.0, {s:[0, 23]}, 'io'); cue(T.o(0), 'boom');
+  tw(circ, T.o(0), .7, {s:[0, 23]}, 'io'); cue(T.o(0), 'boom');
   const a = el(sc, S('e_a'), 'top:420px;font-size:136px;font-weight:900;color:#fff;letter-spacing:4px', 'c serif');
   const b = el(sc, S('e_b'), 'top:620px;font-size:60px;color:var(--honey2);font-weight:700;letter-spacing:6px', 'c');
-  chars(a, T.o(.6), .12); up(b, T.o(1.4));
+  chars(a, T.o(.3), .08); up(b, T.o(.9));
   const q = STR[LANG].q.end;
-  const s1 = el(sc, `<span class="num" style="margin-right:18px">1</span>${S('e_s1')}`, 'left:170px;top:840px;font-size:42px;color:#fff;font-weight:700', 'abs');
-  const s2 = el(sc, `<span class="num" style="margin-right:18px">2</span>${S('e_s2')}`, 'left:170px;top:950px;font-size:42px;color:#fff;font-weight:700', 'abs');
-  up(s1, T.p(q[0]) - .2); up(s2, T.p(q[1]) - .2);
-  const logo = el(sc, '<img src="bee-logo.png" alt="" style="width:100%;filter:brightness(0) invert(1)">', `left:${W/2-230}px;top:1120px;width:460px`, 'abs');
-  up(logo, T.p(q[1]) + .8, .8);
-  fade(el(sc, S('e_url'), 'top:1290px;font-size:44px;color:var(--honey2);font-weight:700;letter-spacing:1px', 'c'), T.p(q[1]) + 1.4);
+  up(el(sc, `<span class="num" style="margin-right:18px">1</span>${S('e_s1')}`, 'left:230px;top:840px;font-size:46px;color:#fff;font-weight:700', 'abs'), T.p(q[0]) - .2);
+  up(el(sc, `<span class="num" style="margin-right:18px">2</span>${S('e_s2')}`, 'left:230px;top:950px;font-size:46px;color:#fff;font-weight:700', 'abs'), T.p(q[1]) - .2);
+  up(el(sc, '<img src="bee-logo.png" alt="" style="width:100%;filter:brightness(0) invert(1)">', `left:${W/2-230}px;top:1120px;width:460px`, 'abs'), T.p(q[1]) + .5, .6);
+  fade(el(sc, S('e_url'), 'top:1290px;font-size:44px;color:var(--honey2);font-weight:700;letter-spacing:1px', 'c'), T.p(q[1]) + 1.0);
  }}
 };
-const ORDER = ['q','flurry','letter','parts','living','burden','end'];
+const ORDER = ['hook','qa','qb','qc','ago','an','lu','twist','cr','op','end'];
