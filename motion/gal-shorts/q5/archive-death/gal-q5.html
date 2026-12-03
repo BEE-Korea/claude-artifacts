@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>갈라디아서 — 질문 5</title>
+<meta name="description" content="갈라디아서 과목 소개 쇼츠 5편 「왜 죽어야 했나」 — 화면 글은 gal-shorts/q5/scenes.js, 장면은 q5/build.js · 의논 q5/review (bee-intro 엔진)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=block" rel="stylesheet">
+<!--
+  한 소스 → 4가지 영상:  ?lang=ko|en  &fmt=wide|short   (render=1 은 MP4 렌더용)
+  - 장면 길이 = 그 장면 내레이션 길이 + 여유. 길이표 = gal-q5.narr-<lang>.js (tools/narrate.py 가 만든다)
+  - 장면 안의 움직임은 T.p('낱말') = 내레이션에서 그 낱말이 나올 무렵에 맞춘다 (글자 위치 비례)
+  - MP4: tools/make-motion.sh gal-q5 ko short   ·  문구 출처 = ~/scripts/docs/BEE-IDENTITY.md
+-->
+<script>
+  const P = new URLSearchParams(location.search);
+  const LANG = P.get('lang') === 'en' ? 'en' : 'ko', FMT = 'short';
+  document.write('<script src="gal-q5.narr-' + LANG + '.js"><\/script>');
+</script>
+<style>
+:root{--cream:#f9f7f4;--cream2:#f0ece4;--navy:#1e3a5f;--blue:#2d5fb0;--honey:#e8963e;--honey2:#f0a854;--ink:#2a2622;--mute:#8a8178;--line:#e3ddd4;--frame:#15130f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--frame:#0c0b09}}
+:root[data-theme="dark"]{--frame:#0c0b09}
+html,body{margin:0;height:100%;background:var(--frame);overflow:hidden;font-family:'Noto Sans KR',sans-serif}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--cream);overflow:hidden;color:var(--ink)}
+#bg{position:absolute;inset:-300px;background-image:radial-gradient(circle,#e3ddd4 2px,transparent 2.5px);background-size:48px 48px;opacity:.55}
+.scene{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.ch{display:inline-block}
+.h1{font-size:78px;font-weight:900;color:var(--navy);letter-spacing:-1.5px}
+.h2{font-size:52px;font-weight:700;color:var(--navy);letter-spacing:-1px}
+.sub{font-size:34px;color:var(--mute);font-weight:500}
+em{font-style:normal;color:var(--honey)}
+.chip{position:absolute;left:110px;top:86px;padding:10px 24px;border-radius:999px;background:#fff;border:2px solid var(--line);font-size:26px;font-weight:700;color:var(--navy);white-space:nowrap}
+.chip b{color:var(--honey);margin-right:10px}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 22px 50px rgba(30,58,95,.12);border:1px solid var(--line);box-sizing:border-box}
+.num{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--honey);color:#fff;font-weight:900;font-size:30px}
+.pill{position:absolute;padding:14px 30px;border-radius:999px;font-size:32px;font-weight:700;white-space:nowrap;box-sizing:border-box;text-align:center}
+.dot{position:absolute;border-radius:50%;background:#cfc7bc}
+.dot i{position:absolute;inset:0;border-radius:50%;background:var(--honey);opacity:0}
+.node{position:absolute;border-radius:50%;background:var(--navy)}
+.serif{font-family:'Noto Serif KR',serif}
+.strike{position:absolute;left:-14px;right:-14px;top:54%;height:8px;border-radius:4px;background:var(--honey);transform-origin:left;opacity:0}
+.track{position:absolute;height:12px;border-radius:6px;background:var(--cream2)}
+.track i{display:block;height:100%;width:0;border-radius:6px;background:var(--honey)}
+#ctl{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font:500 14px 'Noto Sans KR',sans-serif;opacity:0;transition:opacity .3s}
+body:hover #ctl,#ctl.show{opacity:1}
+#ctl button,#ctl a{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;min-width:44px;min-height:36px;box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#ctl a.on{background:var(--honey)}
+#ctl input{flex:1;min-width:60px;accent-color:var(--honey)}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#start span{background:rgba(30,58,95,.92);color:#fff;font:700 22px 'Noto Sans KR',sans-serif;padding:18px 34px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.render #ctl,.render #start{display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="bg"></div></div>
+<div id="start"><span>▶ 소리와 함께 재생</span></div>
+<div id="ctl"><button id="bPlay" aria-label="재생/멈춤">▶</button><button id="bRe" aria-label="처음부터">↺</button><input id="seek" type="range" min="0" step="0.01" aria-label="재생 위치"><span id="tm">0:00</span><span id="pick"></span></div>
+<audio id="snd" preload="auto"></audio>
+
+<script>
+/* ═════════ 화면 글 (STR) — key_s = 숏츠에서만 쓰는 모양 ═════════ */
+/* ═════════ 갈라디아서 쇼츠 1편 「믿음으로 구원받는다면」 — 화면 글 (출처: 학습서 서문 · 개역개정) ═════════ */
+/* ═════════ 갈라디아서 쇼츠 1편 「믿음으로 구원받는다면」 2판 — 빠른 전환 · 은혜(칭의) 중심 · 끝은 성령의 열매로 열어 둠
+   출처: 학습서 서문 · 4과(2:16 · 2:20) · 7과(사람의 노력의 실패 → 성령님 안에서 승리하는 삶) · 구절은 개역개정 ═════════ */
+/* ═════════ 갈라디아서 쇼츠 2편 「구약 사람들은 율법을 지켜서 구원받았을까?」 — 출처: 학습서 5과(3:6-9 · 3:15-18) · 구절 개역개정 ═════════ */
+/* ═════════ 갈라디아서 쇼츠 3편 2판 「율법은 왜 주셨을까?」 — 셋의 의논(review/) 합의안: 약 40초 · 초등교사 하나 · 3:21 은 구절 그대로의 질문 · 끝은 소그룹 질문
+   출처: 학습서 5과(3:19-25) · 구절 개역개정(3:21 · 3:22 · 3:24 · 3:25) ═════════ */
+/* ═════════ 갈라디아서 쇼츠 3편 5판 「율법은 왜 주셨을까?」 — 두 번째 의논(review2) 합의: 학습서 5과 재료(호송자·선생님께 맡김 · 빈칸 · 유언장엔 덧붙일 수 없다 · 속도 표지판) + 전체 그림(3:11 · 「덧붙이기」)
+   구절 개역개정(3:15 · 3:19 · 3:21 · 3:24) · 결론 = 관리자 문장 ═════════ */
+/* ═════════ 갈라디아서 쇼츠 4편 「바울은 왜 베드로를 책망했을까?」 — 학습서 4과(2:11-21) · 세 AI 의논(q4/review) · 구절 개역개정(2:12 · 2:13 · 2:14 · 2:16 · 1:10) ═════════ */
+/* ═════════ 갈라디아서 쇼츠 5편 「하나님의 아들은 왜 죽어야 했을까?」 — 학습서 5과(3:10-14) · 4과(2:20-21) · 세 AI 의논 q5/review · 구절 개역개정(2:21 · 3:10 · 약 2:10 · 3:13 · 벧전 1:18-19 · 3:14 · 2:20) ═════════ */
+/* ═════════ 갈라디아서 쇼츠 5편 2판 「하나님의 아들은 왜 죽어야 했을까?」 — 다시 의논(q5/review2): 저울 ✗ · 교회를 박해하던 바울(3과 1:13-14) · 2:20 빈칸으로 열고 닫음(Codex) · 4:4 보내심을 십자가 앞에
+   구절 개역개정(2:20 · 1:13-14 · 3:10-11 · 4:4 · 3:13) ═════════ */
+const STR = { ko: {
+  bl_t:'학습서 4과 · 빈칸 채우기', bl_1:'나를', bl_2:'나를', bl_ref:'갈라디아서 2:20',
+  h_q:'하나님의 아들은<br><em>왜</em> 죽어야 했을까?',
+  s_a:'“하나님의 교회를<br><em>심히 박해하여</em>”', s_b:'조상의 전통에 더욱 열심이었던 사람', s_ref:'갈라디아서 1:13-14',
+  n_a:'“모든 일을 항상”', n_b:'율법으로 의롭게 될 사람<br><em>한 사람도 없다</em>', n_ref:'갈라디아서 3:10-11',
+  st_a:'그런 우리를 사랑하셔서', st_v:'“때가 차매 하나님이<br><em>그 아들을 보내사</em>”', st_ref:'갈라디아서 4:4 · 요한복음 3:16 함께 읽기',
+  q_a:'그 아들은', q_b:'무엇을 하셨을까?',
+  c_v:'그리스도께서 우리를 위하여<br>저주를 받은 바 되사<br>율법의 저주에서 우리를<br><em>속량하셨으니</em>', c_ref:'갈라디아서 3:13', c_w:'속량 = 다시 값을 주고 사다',
+  pt_a:'하나님은 나를 사랑하셔서', pt_b:'<em>아들을 보내셨고</em>', pt_c:'그 아들은<br>내가 받을 벌을 <em>대신 지셨습니다</em>',
+  g_t:'소그룹에서 나눌 질문', g_q:'‘<em>나를</em> 위하여’라고 읽을 때<br>내 삶의 어떤 순간이<br>떠오르나요?',
+  e_a:'갈라디아서 — 복음의 길잡이', e_c:'학습서 + 소그룹 세미나', e_url:'lms.beekorea.org'
+}};
+const S = k => STR[LANG][k];
+
+/* ═════════ 엔진: 시간 t(초) → 화면 ═════════ */
+const $ = s => document.querySelector(s);
+const E = {lin:t=>t, out:t=>1-Math.pow(1-t,3), in:t=>t*t*t, io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  back:t=>{const a=1.70158,b=a+1;return 1+b*Math.pow(t-1,3)+a*Math.pow(t-1,2)}};
+const D = {o:1,x:0,y:0,s:1,sx:1,r:0,bl:0};
+const TR = new Map(), CUES = [];
+function tw(el,s,d,props,e='out'){const m=TR.get(el)||{};for(const k in props)(m[k]=m[k]||[]).push({s,d,a:props[k][0],b:props[k][1],e});TR.set(el,m);}
+function val(list,t){let v=list[0].a;for(const w of list){if(t<w.s)break;const p=w.d?Math.min(1,(t-w.s)/w.d):1;v=w.a+(w.b-w.a)*E[w.e](p);}return v;}
+function seek(t){for(const [el,m] of TR){const g=k=>m[k]?val(m[k],t):D[k];
+  el.style.opacity=g('o');
+  if(m.x||m.y||m.s||m.sx||m.r)el.style.transform=`translate(${g('x')}px,${g('y')}px) rotate(${g('r')}deg) scale(${g('s')}) scaleX(${g('sx')})`;
+  if(m.bl)el.style.filter=g('bl')>.05?`blur(${g('bl')}px)`:'none';
+  if(m.w)el.style.width=g('w')+'%';
+  if(m.dash)el.style.strokeDashoffset=g('dash');
+  if(m.num)el.textContent=Math.round(g('num')).toLocaleString('en');}}
+const cue=(t,k)=>CUES.push({t:+t.toFixed(3),k});
+function split(el){const out=[];(function walk(n){[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){
+    if(ch===' '||ch==='\n'){f.append(' ');continue}const s=document.createElement('span');s.className='ch';s.textContent=ch;f.append(s);out.push(s);}
+    c.replaceWith(f);}else if(c.nodeName!=='BR')walk(c);});})(el);return out;}
+function el(parent,html,css,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html||'';if(css)d.style.cssText=css;parent.append(d);return d;}
+
+/* 움직임 묶음 (소리 표지도 같이 남긴다) */
+const pop=(e,s,d=.6,snd=true)=>{tw(e,s,d,{s:[.6,1]},'back');tw(e,s,d*.6,{o:[0,1]});if(snd)cue(s,'pop');};
+const up=(e,s,d=.7,dy=40)=>tw(e,s,d,{o:[0,1],y:[dy,0]});
+const fade=(e,s,d=.5)=>tw(e,s,d,{o:[0,1]});
+const chars=(e,s,st=.035)=>{split(e).forEach((c,i)=>tw(c,s+i*st,.5,{o:[0,1],y:[34,0],bl:[8,0]}));cue(s,'type');};
+const chip=(e,s)=>{tw(e,s,.6,{o:[0,1],x:[-40,0]});};
+const wipe=(e,s,d=.5)=>{tw(e,s,d,{sx:[0,1]},'io');tw(e,s,.01,{o:[0,1]});cue(s,'swipe');};
+
+/* ═════════ 장면 ═════════ */
+const SHORT = FMT === 'short', W = SHORT ? 1080 : 1920, H = SHORT ? 1920 : 1080;
+const stage = $('#stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+const svgLine = (parent, css) => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('width', W); s.setAttribute('height', H); s.style.cssText = 'position:absolute;left:0;top:0;' + (css || ''); parent.append(s); return s; };
+const line = (svg, x1, y1, x2, y2, sw = 3, col = '#c8bfb4') => { const L = document.createElementNS('http://www.w3.org/2000/svg','line');
+  Object.entries({x1,y1,x2,y2,stroke:col,'stroke-width':sw,'stroke-dasharray':1,pathLength:1,'stroke-linecap':'round'}).forEach(([k,v])=>L.setAttribute(k,v));
+  L.style.opacity = 0; svg.append(L); return L; };
+const drawLine = (L, s, d = .5) => { tw(L, s, d, {dash:[1,0]}, 'io'); tw(L, s, .01, {o:[0,1]}); };
+const ICON_SCHOOL = '<svg width="200" height="130" viewBox="0 0 200 130"><path d="M100 6 186 52H14z" fill="#e8963e"/><rect x="28" y="52" width="144" height="74" fill="#1e3a5f"/><rect x="86" y="80" width="28" height="46" fill="#f9f7f4"/><rect x="44" y="68" width="26" height="22" fill="#f9f7f4"/><rect x="130" y="68" width="26" height="22" fill="#f9f7f4"/></svg>';
+const ICON_PEOPLE = '<svg width="300" height="130" viewBox="0 0 300 130" fill="#1e3a5f"><circle cx="60" cy="34" r="22"/><path d="M22 128c0-34 17-56 38-56s38 22 38 56z"/><circle cx="150" cy="30" r="25"/><path d="M107 128c0-38 19-62 43-62s43 24 43 62z"/><circle cx="240" cy="34" r="22"/><path d="M202 128c0-34 17-56 38-56s38 22 38 56z"/></svg>';
+const chipEl = (sc, n, k) => el(sc, `<b>${n}</b>${S(k)}`, SHORT ? 'left:70px;top:90px' : '', 'chip');
+
+const BG = (sc, col) => el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:${col}`, 'abs');
+const POP = (e, t, d = .35) => tw(e, t, d, {o:[0,1], s:[1.25,1]}, 'out');
+const FULL = (sc, src) => { const f = el(sc, `<img src="${src}" alt="" style="width:1280px;height:1920px;display:block">`, 'left:-100px;top:0;width:1280px;height:1920px', 'abs');
+  el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:linear-gradient(180deg,rgba(15,30,50,0) 35%,rgba(15,30,50,.82) 72%,rgba(15,30,50,.92) 100%)`, 'abs'); return f; };
+const BADGE = (sc, txt, top, t) => fade(el(sc, txt, `left:290px;top:${top}px;width:500px;background:var(--navy);color:#fff;font-size:36px`, 'pill'), t);
+const VERSE = (sc, txt, top, size, col, t0) => { const v = el(sc, txt, `top:${top}px;font-size:${size}px;line-height:1.35;font-weight:900;color:${col}`, 'c serif'); chars(v, t0, .035); return v; };
+// 2:20 빈칸 카드 — 처음과 끝에 같은 모양(Codex: 빈칸으로 열고 「나를」로 닫는다)
+const CARD220 = (sc, T, fillT1, fillT2) => {
+  const card = el(sc, '', 'left:70px;top:520px;width:940px;height:600px;background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(30,58,95,.12);border:1px solid var(--line)', 'abs'); tw(card, T.o(0), .4, {o:[0,1], y:[40,0]}, 'out');
+  BADGE(sc, S('bl_t'), 470, T.o(.05));
+  const BK = id => `<span style="display:inline-block;position:relative;width:180px;height:1.1em;border-bottom:6px solid var(--honey);vertical-align:-0.15em;margin:0 10px"><span data-a="${id}" style="position:absolute;left:0;right:0;bottom:-10px;text-align:center;color:var(--honey);font-weight:900;opacity:0">${S(id)}</span></span>`;
+  const v = el(sc, `${BK('bl_1')}사랑하사<br>${BK('bl_2')}위하여<br>자기 자신을 버리신<br>하나님의 아들`, 'top:610px;font-size:70px;line-height:1.5;font-weight:700;color:var(--ink)', 'c serif'); fade(v, T.o(.2));
+  el(sc, S('bl_ref'), 'top:1150px;font-size:38px;color:var(--honey);font-weight:700', 'c');
+  if (fillT1 != null) { const f = (id, t) => { const a = v.querySelector(`[data-a="${id}"]`); tw(a, t, .45, {o:[0,1], y:[20,0]}, 'out'); cue(t, 'type'); }; f('bl_1', fillT1); f('bl_2', fillT2); }
+};
+const SCENES = {
+ hook: { min: 3, tin: 'fade', lead: 1.0, build(sc, T) {
+  BG(sc, 'var(--cream)'); CARD220(sc, T, null, null);
+  POP(el(sc, S('h_q'), 'top:1260px;font-size:80px;line-height:1.25', 'c h1'), T.p('하나님의') - .1); cue(T.p('하나님의') - .1, 'pop');
+ }},
+ saul: { min: 3.6, tin: 'cut', build(sc, T) {
+  const f = FULL(sc, 'gal-shorts/img/scroll-hands-full.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.0,1.12]}, 'io');
+  up(el(sc, S('s_b'), 'top:1060px;font-size:50px;color:rgba(255,255,255,.85);font-weight:700', 'c'), T.o(.2));
+  const v = el(sc, S('s_a').replace('<em>','<em style="color:var(--honey2)">'), 'top:1150px;font-size:92px;line-height:1.3;font-weight:900;color:#fff', 'c serif'); chars(v, T.p('그 열심으로') - .2, .045);
+  fade(el(sc, S('s_ref'), 'top:1400px;font-size:40px;color:var(--honey2);font-weight:700', 'c'), T.p('박해했습니다') - .2);
+ }},
+ none: { min: 3.4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  POP(el(sc, S('n_a'), 'top:560px;font-size:90px;font-weight:900;color:var(--navy)', 'c serif'), T.o(.05));
+  POP(el(sc, S('n_b'), 'top:740px;font-size:84px;line-height:1.3;font-weight:900;color:var(--navy)', 'c'), T.p('한 사람도') - .2);
+  fade(el(sc, S('n_ref'), 'top:1000px;font-size:40px;color:var(--honey);font-weight:700', 'c'), T.p('한 사람도') + .4);
+ }},
+ sent: { min: 3.6, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  fade(el(sc, S('st_a'), 'top:600px;font-size:62px;color:var(--mute);font-weight:700', 'c'), T.o(.05), .3);
+  VERSE(sc, S('st_v'), 720, 94, 'var(--navy)', T.p('아들을') - .4);
+  fade(el(sc, S('st_ref'), 'top:1000px;font-size:38px;color:var(--honey);font-weight:700', 'c'), T.p('보내셨습니다') - .3);
+ }},
+ qn: { min: 2.4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)');
+  fade(el(sc, S('q_a'), 'top:720px;font-size:66px;color:rgba(255,255,255,.75);font-weight:700', 'c'), T.o(0), .2);
+  POP(el(sc, S('q_b'), 'top:830px;font-size:120px;font-weight:900;color:#fff', 'c'), T.o(.15));
+  cue(T.o(0) + (window.NARR.qn ? window.NARR.qn.dur : 2) + .35, 'break');
+ }},
+ cross: { min: 4, tin: 'cut', build(sc, T) {
+  const f = FULL(sc, 'gal-shorts/img/cross-full.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.0,1.1]}, 'io'); cue(T.o(0), 'boom');
+  VERSE(sc, S('c_v'), 900, 74, '#fff', T.o(.3));
+  fade(el(sc, S('c_ref'), 'top:1300px;font-size:40px;color:var(--honey2);font-weight:700', 'c'), T.o(.9));
+  fade(el(sc, S('c_w'), 'left:240px;top:1380px;width:600px;background:rgba(255,255,255,.15);color:#fff;font-size:40px', 'pill'), T.p('속량') - .1);
+ }},
+ confess: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)'); CARD220(sc, T, T.p('나를') - .1, T.p('나를', '사랑하사') - .1);
+ }},
+ point: { min: 3.4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)');
+  fade(el(sc, S('pt_a'), 'top:540px;font-size:62px;color:rgba(255,255,255,.8);font-weight:700', 'c'), T.o(.05), .3);
+  POP(el(sc, S('pt_b').replace('<em>','<em style="color:var(--honey2)">'), 'top:640px;font-size:96px;font-weight:900;color:#fff', 'c serif'), T.p('아들을') - .1, .45);
+  up(el(sc, S('pt_c').replace(/<em>/g,'<em style="color:var(--honey2)">'), 'top:830px;font-size:80px;line-height:1.3;font-weight:900;color:#fff', 'c'), T.p('그 아들은') - .1);
+ }},
+ end: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  fade(el(sc, S('g_t'), 'left:290px;top:380px;width:500px;background:var(--navy);color:#fff;font-size:40px', 'pill'), T.o(0), .2);
+  POP(el(sc, S('g_q'), 'top:500px;font-size:78px;line-height:1.35', 'c h1'), T.o(.15));
+  const t2 = T.p('학습서') - .2;
+  const box = el(sc, '', `left:0;top:1000px;width:${W}px;height:${H - 1000}px;background:var(--navy)`, 'abs'); tw(box, t2, .4, {o:[0,1], y:[120,0]}, 'out');
+  up(el(sc, S('e_a'), 'top:1080px;font-size:62px;font-weight:900;color:#fff', 'c serif'), t2 + .15);
+  up(el(sc, S('e_c'), 'top:1180px;font-size:46px;color:var(--honey2);font-weight:700', 'c'), t2 + .35);
+  up(el(sc, '<img src="bee-logo.png" alt="" style="width:100%;filter:brightness(0) invert(1)">', `left:${W/2-200}px;top:1270px;width:400px`, 'abs'), t2 + .5, .5);
+  fade(el(sc, S('e_url'), 'top:1400px;font-size:46px;color:var(--honey2);font-weight:700;letter-spacing:1px', 'c'), t2 + .6);
+ }}
+};
+const ORDER = ['hook','saul','none','sent','qn','cross','confess','point','end'];
+
+/* ═════════ 타임라인: 장면 길이 = 내레이션 + 여유 ═════════ */
+const LEAD = .12, TAIL = .55, XF = .2,  /* 3편: 말끝 여유 0.55초 · 사라짐 0.2초 (12/2 밤 「너무 빡빡 잘린다」) */ N = window.NARR || {};
+let t0 = 0; const PLAN = [];
+for (const id of ORDER) {
+  const sc = el(stage, '', '', 'scene'); const spec = SCENES[id];
+  const nd = N[id] ? N[id].dur : 0, text = N[id] ? N[id].text : '';
+  const LD = spec.lead ?? LEAD;  // 장면별 앞 여유(3편: 첫 화면 1초 보여 주고 말 시작)
+  const len = Math.max(spec.min, LD + nd + TAIL);
+  const T = { len, o: s => t0 + s,   // len = 이 장면 길이 — 움직임이 장면 안에서 끝나게
+    // 내레이션에서 그 낱말이 나올 무렵 (글자 위치 비례). from = 그 낱말 뒤에서 찾기
+    p: (w, from) => { if (!text) return t0 + LD + 1; const i0 = from ? Math.max(0, text.indexOf(from)) : 0; const i = text.indexOf(w, i0);
+      return t0 + LD + nd * (i < 0 ? .5 : i / text.length); } };
+  PLAN.push({ id, start: t0, len, narr: t0 + LD, ndur: nd });
+  // 들어오기 / 나가기
+  tw(sc, t0, .001, {o:[0,1]}, 'lin');
+  if (spec.tin === 'slide') { tw(sc, t0, .7, {x:[SHORT ? 0 : 140, 0], y:[SHORT ? 140 : 0, 0]}); tw(sc, t0, .5, {o:[0,1]}); cue(t0, 'whoosh'); }
+  if (spec.tin === 'zoom') { tw(sc, t0, .7, {s:[.94, 1]}); tw(sc, t0, .5, {o:[0,1]}); cue(t0, 'whoosh'); }
+  if (spec.tin === 'fade') tw(sc, t0, .6, {o:[0,1]});
+  if (spec.tin === 'wipe') { tw(sc, t0, .45, {x:[W, 0]}, 'out'); cue(t0, 'whoosh'); }
+  if (spec.tin === 'cut') { tw(sc, t0, .3, {s:[1.06, 1]}, 'out'); cue(t0, 'swipe'); }
+  spec.build(sc, T);
+  const last = id === ORDER[ORDER.length - 1];
+  if (!last) { const nx = SCENES[ORDER[ORDER.indexOf(id) + 1]].tin;
+    if (nx === 'cut') tw(sc, t0 + len - XF, .2, {o:[1,0]}, 'lin');
+    else if (nx === 'slide') tw(sc, t0 + len - XF, .5, {o:[1,0], x:[0, SHORT ? 0 : -140], y:[0, SHORT ? -140 : 0]}, 'in');
+    else tw(sc, t0 + len - XF, .5, {o:[1,0], s:[1, 1.03]}, 'in');
+    t0 += len - XF; } else t0 += len;
+}
+const DURATION = +t0.toFixed(2);
+tw($('#bg'), 0, DURATION, {x:[0,-140], y:[0,-60]}, 'lin');
+{ const pb = el($('#stage'), '', `left:0;top:0;width:${W}px;height:10px;background:var(--honey);transform-origin:left;z-index:5`, 'abs'); tw(pb, 0, DURATION, {sx:[0,1]}, 'lin'); }  // 진행 막대
+CUES.sort((a, b) => a.t - b.t);
+
+/* ═════════ 재생 ═════════ */
+const R = P.has('render');
+function fit(){const k=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(${(innerWidth-W*k)/2}px,${(innerHeight-H*k)/2}px) scale(${k})`;}
+addEventListener('resize', fit); fit();
+// 검사(12/2 「도형이 끝까지 안 간다」): 장면이 사라지기 전에 끝나지 않는 움직임 목록
+function overruns(){const out=[];const scenes=[...document.querySelectorAll('.scene')];
+  for(const [el,m] of TR){const sc=el.classList&&el.classList.contains('scene')?null:el.closest&&el.closest('.scene');if(!sc)continue;const P=PLAN[scenes.indexOf(sc)];if(!P)continue;const end=P.start+P.len-XF;
+    for(const k in m){if(k==='o'&&m[k].some(w=>w.b===0))continue;for(const w of m[k]){if(w.s+w.d>end+.01)out.push({scene:P.id,prop:k,over:+(w.s+w.d-end).toFixed(2),text:(el.textContent||el.tagName).slice(0,20)});}}}
+  return out;}
+window.MOTION = { overruns, seek, duration: DURATION, meta: () => ({ duration: DURATION, lang: LANG, fmt: FMT, w: W, h: H, voice: N._voice || null, scenes: PLAN, cues: CUES }) };
+if (R) { document.documentElement.classList.add('render'); seek(0); }
+else {
+  const sk = $('#seek'), tm = $('#tm'), bp = $('#bPlay'), snd = $('#snd');
+  snd.src = `audio/gal-q5/mix-${LANG}-${FMT}.mp3`;
+  let hasSnd = true; snd.onerror = () => { hasSnd = false; };
+  sk.max = DURATION; let playing = false, t = 0, last = 0;
+  const mmss = x => `${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+  const show = () => { sk.value = t; tm.textContent = `${mmss(t)} / ${mmss(DURATION)}`; bp.textContent = playing ? '❚❚' : '▶'; };
+  function loop(now) {
+    if (playing) { if (hasSnd && !snd.paused) t = snd.currentTime; else t += (now - last) / 1000;
+      if (t >= DURATION) { t = DURATION; playing = false; snd.pause(); } }
+    last = now; seek(t); show(); requestAnimationFrame(loop); }
+  const play = () => { if (t >= DURATION) t = 0; playing = true; $('#start').style.display = 'none';
+    if (hasSnd) { snd.currentTime = t; snd.play().catch(() => {}); } };
+  const pause = () => { playing = false; snd.pause(); };
+  const toggle = () => playing ? pause() : play();
+  bp.onclick = toggle; stage.onclick = toggle; $('#start').onclick = play;
+  $('#bRe').onclick = () => { t = 0; play(); };
+  sk.oninput = () => { t = +sk.value; if (hasSnd) snd.currentTime = t; };
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); toggle(); } });
+  // 판 고르기 (한국어/영어 · 가로/숏츠)
+  const opt = (l, f, label) => `<a href="?lang=${l}&fmt=${f}" class="${l===LANG&&f===FMT?'on':''}">${label}</a>`;
+  $('#pick').innerHTML = opt('ko','short','쇼츠');
+  $('#pick').style.cssText = 'display:flex;gap:6px';
+  if (matchMedia('(hover:none)').matches) $('#ctl').classList.add('show');
+  seek(0); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

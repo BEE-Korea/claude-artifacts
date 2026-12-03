@@ -3,64 +3,60 @@ const POP = (e, t, d = .35) => tw(e, t, d, {o:[0,1], s:[1.25,1]}, 'out');
 const FULL = (sc, src) => { const f = el(sc, `<img src="${src}" alt="" style="width:1280px;height:1920px;display:block">`, 'left:-100px;top:0;width:1280px;height:1920px', 'abs');
   el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:linear-gradient(180deg,rgba(15,30,50,0) 35%,rgba(15,30,50,.82) 72%,rgba(15,30,50,.92) 100%)`, 'abs'); return f; };
 const BADGE = (sc, txt, top, t) => fade(el(sc, txt, `left:290px;top:${top}px;width:500px;background:var(--navy);color:#fff;font-size:36px`, 'pill'), t);
-const VERSE = (sc, txt, top, size, col, t0) => { const v = el(sc, txt, `top:${top}px;font-size:${size}px;line-height:1.35;font-weight:900;color:${col}`, 'c serif'); chars(v, t0, .035); return v; };
-// 2:20 빈칸 카드 — 처음과 끝에 같은 모양(Codex: 빈칸으로 열고 「나를」로 닫는다)
-const CARD220 = (sc, T, fillT1, fillT2) => {
-  const card = el(sc, '', 'left:70px;top:520px;width:940px;height:600px;background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(30,58,95,.12);border:1px solid var(--line)', 'abs'); tw(card, T.o(0), .4, {o:[0,1], y:[40,0]}, 'out');
-  BADGE(sc, S('bl_t'), 470, T.o(.05));
-  const BK = id => `<span style="display:inline-block;position:relative;width:180px;height:1.1em;border-bottom:6px solid var(--honey);vertical-align:-0.15em;margin:0 10px"><span data-a="${id}" style="position:absolute;left:0;right:0;bottom:-10px;text-align:center;color:var(--honey);font-weight:900;opacity:0">${S(id)}</span></span>`;
-  const v = el(sc, `${BK('bl_1')}사랑하사<br>${BK('bl_2')}위하여<br>자기 자신을 버리신<br>하나님의 아들`, 'top:610px;font-size:70px;line-height:1.5;font-weight:700;color:var(--ink)', 'c serif'); fade(v, T.o(.2));
-  el(sc, S('bl_ref'), 'top:1150px;font-size:38px;color:var(--honey);font-weight:700', 'c');
-  if (fillT1 != null) { const f = (id, t) => { const a = v.querySelector(`[data-a="${id}"]`); tw(a, t, .45, {o:[0,1], y:[20,0]}, 'out'); cue(t, 'type'); }; f('bl_1', fillT1); f('bl_2', fillT2); }
+const VERSE = (sc, txt, top, size, col, t0) => { const v = el(sc, txt, `top:${top}px;font-size:${size}px;line-height:1.35;font-weight:900;color:${col}`, 'c serif'); chars(v, t0, .03); return v; };
+const PERSON = (sc, T, img, a, b, v, ref, tv) => {
+  const f = FULL(sc, `gal-shorts/img/${img}.jpg`); tw(f, T.o(0), T.len - .25, {s:[1.0,1.1]}, 'io');
+  POP(el(sc, S(a), 'top:960px;font-size:104px;font-weight:900;color:#fff', 'c serif'), T.o(.1));
+  fade(el(sc, S(b), 'top:1100px;font-size:48px;color:var(--honey2);font-weight:700', 'c'), T.o(.4));
+  const q = el(sc, S(v), 'top:1200px;font-size:52px;line-height:1.4;font-weight:700;color:#fff', 'c serif'); chars(q, tv, .025);
+  fade(el(sc, S(ref), 'top:1360px;font-size:38px;color:var(--honey2);font-weight:700', 'c'), tv + 1.0);
 };
 const SCENES = {
- hook: { min: 3, tin: 'fade', lead: 1.0, build(sc, T) {
-  BG(sc, 'var(--cream)'); CARD220(sc, T, null, null);
-  POP(el(sc, S('h_q'), 'top:1260px;font-size:80px;line-height:1.25', 'c h1'), T.p('하나님의') - .1); cue(T.p('하나님의') - .1, 'pop');
+ hook: { min: 2.6, tin: 'fade', lead: 1.0, build(sc, T) {
+  const f = FULL(sc, 'gal-shorts/img/door-full.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.1,1.0]}, 'out'); cue(T.o(0), 'whoosh');
+  fade(el(sc, S('h_a'), 'top:1060px;font-size:62px;color:#fff;font-weight:900', 'c'), T.o(.1), .3);
+  POP(el(sc, S('h_b'), 'top:1170px;font-size:104px;line-height:1.2;font-weight:900;color:#fff', 'c'), T.p('바울은') - .1);
  }},
- saul: { min: 3.6, tin: 'cut', build(sc, T) {
-  const f = FULL(sc, 'gal-shorts/img/scroll-hands-full.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.0,1.12]}, 'io');
-  up(el(sc, S('s_b'), 'top:1060px;font-size:50px;color:rgba(255,255,255,.85);font-weight:700', 'c'), T.o(.2));
-  const v = el(sc, S('s_a').replace('<em>','<em style="color:var(--honey2)">'), 'top:1150px;font-size:92px;line-height:1.3;font-weight:900;color:#fff', 'c serif'); chars(v, T.p('그 열심으로') - .2, .045);
-  fade(el(sc, S('s_ref'), 'top:1400px;font-size:40px;color:var(--honey2);font-weight:700', 'c'), T.p('박해했습니다') - .2);
+ word: { min: 3, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)'); BADGE(sc, S('w_t'), 560, T.o(0));
+  POP(el(sc, S('w_a'), 'top:680px;font-size:130px;font-weight:900;color:var(--navy)', 'c serif'), T.o(.1));
+  up(el(sc, S('w_b'), 'top:880px;font-size:66px;line-height:1.35;font-weight:900;color:var(--navy)', 'c'), T.p('하나님이') - .1);
  }},
- none: { min: 3.4, tin: 'cut', build(sc, T) {
-  BG(sc, 'var(--cream)');
-  POP(el(sc, S('n_a'), 'top:560px;font-size:90px;font-weight:900;color:var(--navy)', 'c serif'), T.o(.05));
-  POP(el(sc, S('n_b'), 'top:740px;font-size:84px;line-height:1.3;font-weight:900;color:var(--navy)', 'c'), T.p('한 사람도') - .2);
-  fade(el(sc, S('n_ref'), 'top:1000px;font-size:40px;color:var(--honey);font-weight:700', 'c'), T.p('한 사람도') + .4);
+ timothy: { min: 3.6, tin: 'cut', build(sc, T) { PERSON(sc, T, 'timothy-full', 't_a', 't_b', 't_v', 't_ref', T.p('그 지역') - .3); }},
+ titus: { min: 3.6, tin: 'cut', build(sc, T) { PERSON(sc, T, 'titus-full', 'ti_a', 'ti_b', 'ti_v', 'ti_ref', T.p('끝까지') - .3); }},
+ ox: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)'); BADGE(sc, S('ox_t'), 420, T.o(0));
+  POP(el(sc, S('ox_q'), 'top:540px;font-size:86px;line-height:1.3', 'c h1'), T.o(.1));
+  const O = el(sc, 'O', 'left:270px;top:820px;width:200px;height:200px;border-radius:50%;border:8px solid var(--line);font:900 120px/184px "Noto Sans KR";text-align:center;color:var(--mute)', 'abs');
+  const X = el(sc, '✕', 'left:610px;top:820px;width:200px;height:200px;border-radius:50%;border:8px solid var(--line);font:900 120px/184px "Noto Sans KR";text-align:center;color:var(--mute)', 'abs');
+  fade(O, T.o(.3)); fade(X, T.o(.3));
+  const tA = T.p('아닙니다') - .15;
+  cue(tA - .05, 'break');
+  const ring = el(sc, '', 'left:590px;top:800px;width:240px;height:240px;border-radius:50%;border:12px solid var(--honey);box-sizing:border-box', 'abs'); tw(ring, tA, .4, {o:[0,1], s:[1.3,1]}, 'back'); cue(tA, 'pop');
+  tw(X, tA, .3, {o:[1,1]}); X.style.color = 'var(--navy)';
+  up(el(sc, S('ox_a'), 'top:1100px;font-size:60px;font-weight:900;color:var(--navy)', 'c'), tA + .3);
  }},
- sent: { min: 3.6, tin: 'cut', build(sc, T) {
-  BG(sc, 'var(--cream)');
-  fade(el(sc, S('st_a'), 'top:600px;font-size:62px;color:var(--mute);font-weight:700', 'c'), T.o(.05), .3);
-  VERSE(sc, S('st_v'), 720, 94, 'var(--navy)', T.p('아들을') - .4);
-  fade(el(sc, S('st_ref'), 'top:1000px;font-size:38px;color:var(--honey);font-weight:700', 'c'), T.p('보내셨습니다') - .3);
+ contrast: { min: 3.6, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)'); cue(T.o(0), 'boom');
+  const d = el(sc, '<img src="gal-shorts/img/door-full.jpg" style="width:100%;opacity:.12">', 'left:-100px;top:0;width:1280px', 'abs');
+  const row = (top, a, b, t) => { up(el(sc, `<span style="color:var(--honey2)">${a}</span>&nbsp;&nbsp;${b.replace(/<em>/g,'<em style="color:var(--honey2)">')}`, `top:${top}px;font-size:70px;font-weight:900;color:#fff`, 'c'), t); };
+  row(620, S('c_1'), S('c_1b'), T.o(.1)); row(780, S('c_2'), S('c_2b'), T.p('디도는') - .1);
+  fade(el(sc, S('c_3'), 'top:980px;font-size:56px;color:rgba(255,255,255,.8);font-weight:700', 'c'), T.p('기준은') - .3);
  }},
- qn: { min: 2.4, tin: 'cut', build(sc, T) {
-  BG(sc, 'var(--navy)');
-  fade(el(sc, S('q_a'), 'top:720px;font-size:66px;color:rgba(255,255,255,.75);font-weight:700', 'c'), T.o(0), .2);
-  POP(el(sc, S('q_b'), 'top:830px;font-size:120px;font-weight:900;color:#fff', 'c'), T.o(.15));
-  cue(T.o(0) + (window.NARR.qn ? window.NARR.qn.dur : 2) + .35, 'break');
- }},
- cross: { min: 4, tin: 'cut', build(sc, T) {
-  const f = FULL(sc, 'gal-shorts/img/cross-full.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.0,1.1]}, 'io'); cue(T.o(0), 'boom');
-  VERSE(sc, S('c_v'), 900, 74, '#fff', T.o(.3));
-  fade(el(sc, S('c_ref'), 'top:1300px;font-size:40px;color:var(--honey2);font-weight:700', 'c'), T.o(.9));
-  fade(el(sc, S('c_w'), 'left:240px;top:1380px;width:600px;background:rgba(255,255,255,.15);color:#fff;font-size:40px', 'pill'), T.p('속량') - .1);
- }},
- confess: { min: 4, tin: 'cut', build(sc, T) {
-  BG(sc, 'var(--cream)'); CARD220(sc, T, T.p('나를') - .1, T.p('나를', '사랑하사') - .1);
+ v5: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)'); const v = VERSE(sc, S('v5'), 560, 80, '#fff', T.o(.1));
+  const u = v.querySelector('em'); if (u) { u.style.borderBottom = '10px solid var(--honey)'; tw(u, T.p('너희') - .1, .5, {s:[1,1.15]}, 'back'); tw(u, T.p('너희') + .4, .4, {s:[1.15,1]}, 'io'); }
+  fade(el(sc, S('v5_ref'), 'top:1180px;font-size:42px;color:var(--honey2);font-weight:700', 'c'), T.o(.6));
  }},
  point: { min: 3.4, tin: 'cut', build(sc, T) {
-  BG(sc, 'var(--navy)');
-  fade(el(sc, S('pt_a'), 'top:540px;font-size:62px;color:rgba(255,255,255,.8);font-weight:700', 'c'), T.o(.05), .3);
-  POP(el(sc, S('pt_b').replace('<em>','<em style="color:var(--honey2)">'), 'top:640px;font-size:96px;font-weight:900;color:#fff', 'c serif'), T.p('아들을') - .1, .45);
-  up(el(sc, S('pt_c').replace(/<em>/g,'<em style="color:var(--honey2)">'), 'top:830px;font-size:80px;line-height:1.3;font-weight:900;color:#fff', 'c'), T.p('그 아들은') - .1);
+  const f = FULL(sc, 'gal-shorts/img/door-full.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.0,1.08]}, 'io');
+  const a = el(sc, S('pt_a'), 'top:1000px;font-size:72px;line-height:1.3;font-weight:900;color:#fff', 'c'); fade(a, T.o(.1), .4);
+  POP(el(sc, S('pt_b').replace(/<em>/g,'<em style="color:var(--honey2)">'), 'top:1200px;font-size:80px;line-height:1.3;font-weight:900;color:#fff', 'c'), T.o(.1) + (window.NARR.point ? window.NARR.point.dur * .45 : 2), .45);
  }},
  end: { min: 5, tin: 'cut', build(sc, T) {
   BG(sc, 'var(--cream)');
   fade(el(sc, S('g_t'), 'left:290px;top:380px;width:500px;background:var(--navy);color:#fff;font-size:40px', 'pill'), T.o(0), .2);
-  POP(el(sc, S('g_q'), 'top:500px;font-size:78px;line-height:1.35', 'c h1'), T.o(.15));
+  POP(el(sc, S('g_q'), 'top:500px;font-size:86px;line-height:1.3', 'c h1'), T.o(.15));
   const t2 = T.p('학습서') - .2;
   const box = el(sc, '', `left:0;top:1000px;width:${W}px;height:${H - 1000}px;background:var(--navy)`, 'abs'); tw(box, t2, .4, {o:[0,1], y:[120,0]}, 'out');
   up(el(sc, S('e_a'), 'top:1080px;font-size:62px;font-weight:900;color:#fff', 'c serif'), t2 + .15);
@@ -69,4 +65,4 @@ const SCENES = {
   fade(el(sc, S('e_url'), 'top:1400px;font-size:46px;color:var(--honey2);font-weight:700;letter-spacing:1px', 'c'), t2 + .6);
  }}
 };
-const ORDER = ['hook','saul','none','sent','qn','cross','confess','point','end'];
+const ORDER = ['hook','word','timothy','titus','ox','contrast','v5','point','end'];
