@@ -7,6 +7,10 @@ const VERSE = (sc, txt, top, size, col, t0) => { const v = el(sc, txt, `top:${to
 const HON = s => s.replace(/<em>/g, '<em style="color:var(--honey2)">');
 const UL = s => s.replace('<u>', '<span style="position:relative;color:var(--honey2)">').replace('</u>', '<i data-ul style="position:absolute;left:0;right:0;bottom:-4px;height:10px;background:var(--honey2);border-radius:5px;transform-origin:left;opacity:0"></i></span>');
 const IMG = 'rom-shorts/img/soldier-scroll-full.jpg';
+/* 학습서 지도(rome_plan_ko · 1772×845 → 폭 1080 = 높이 515). 고리·이름표는 지도 안에 넣어 확대와 같이 움직인다 — 좌표는 지도 안 px */
+const MAP = (sc, top) => { const m = el(sc, '<img src="rom-shorts/img/rome_plan_ko.png" alt="" style="width:100%;display:block">', `left:0;top:${top}px;width:${W}px;height:515px`, 'abs'); return m; };
+const RING = (m, x, y, t) => { const r = el(m, '', `left:${x - 34}px;top:${y - 34}px;width:68px;height:68px;border-radius:50%;border:7px solid var(--honey);box-sizing:border-box`, 'abs'); POP(r, t, .4); cue(t, 'pop'); };
+const LAB = (m, txt, x, y, t) => fade(el(m, txt, `left:${x}px;top:${y}px;background:#fff;color:var(--navy);font-size:40px;font-weight:900;padding:8px 22px;border:3px solid var(--navy)`, 'pill'), t, .3);
 /* 문제 45 카드 — 묻는 장면과 답 장면이 같은 모양(hot = 켜진 보기) */
 const QCARD = (sc, T, hot) => {
   BADGE(sc, S('ak_t'), 300, T.o(0), 480);
@@ -20,35 +24,40 @@ const QCARD = (sc, T, hot) => {
   return rows; };
 const SCENES = {
  hook: { min: 2.6, tin: 'fade', lead: 1.0, build(sc, T) {
-  const f = FULL(sc, IMG, -100); tw(f, T.o(0), T.len - .25, {s:[1.12,1.0]}, 'out'); cue(T.o(0), 'whoosh');
-  fade(el(sc, S('h_a'), 'top:1010px;font-size:60px;color:rgba(255,255,255,.88);font-weight:700', 'c'), T.p('친구가') - .1, .4);
-  POP(el(sc, HON(S('h_b')), 'top:1110px;font-size:120px;line-height:1.15;font-weight:900;color:#fff', 'c serif'), T.p('기독교가') - .15, .45);
-  up(el(sc, S('h_c'), 'top:1440px;font-size:62px;font-weight:900;color:var(--honey2)', 'c'), T.p('한 문장') - .2);
+  const f = FULL(sc, IMG, -250); f.style.transformOrigin = '790px 230px'; tw(f, T.o(0), T.len - .25, {s:[1.5,1.15]}, 'out'); cue(T.o(0), 'whoosh');
+  /* 두루마리 위에 책 이름 — 그림 안 좌표(1280×1920)라 확대와 같이 움직인다 */
+  const ti = el(f, S('h_t'), 'left:590px;top:150px;width:400px;text-align:center;font-size:108px;font-weight:900;color:var(--navy);letter-spacing:6px', 'abs serif');
+  tw(ti, T.o(0), .6, {o:[0,1], bl:[10,0]}, 'out');
+  fade(el(sc, S('h_a'), 'top:1000px;font-size:56px;color:rgba(255,255,255,.88);font-weight:700', 'c'), T.p('루터') - .3, .4);
+  POP(el(sc, HON(S('h_b')), 'top:1100px;font-size:104px;line-height:1.25;font-weight:900;color:#fff', 'c serif'), T.p('신약의') - .15, .45);
+  fade(el(sc, S('h_src'), 'top:1400px;font-size:40px;color:rgba(255,255,255,.7)', 'c'), T.p('가장') + .2);
+ }},
+ never: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  const m = MAP(sc, 330); tw(m, T.o(0), T.len - .25, {s:[1.0,1.35]}, 'io'); m.style.transformOrigin = '47% 38%';
+  RING(m, 508, 197, T.o(.2));
+  const x = el(m, S('nv_x'), 'left:300px;top:30px;background:var(--navy);color:#fff;font-size:34px', 'pill'); POP(x, T.p('한 번도') - .2, .4);
+  fade(el(sc, S('nv_a'), 'top:980px;font-size:60px;line-height:1.4;font-weight:700;color:var(--navy)', 'c'), T.p('첫인사가') - .2);
+  POP(el(sc, S('nv_b'), 'top:1160px;font-size:96px;font-weight:900;color:var(--honey)', 'c serif'), T.p('깁니다') - .15, .4);
+  POP(el(sc, S('nv_q'), 'top:1330px;font-size:190px;font-weight:900;color:var(--navy)', 'c serif'), T.p('왜일까요') - .1, .45);
+ }},
+ map: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)'); BADGE(sc, S('mp_t'), 250, T.o(0), 460);
+  const m = MAP(sc, 380); tw(m, T.o(0), T.len - .25, {s:[1.0,1.06]}, 'io');
+  RING(m, 744, 272, T.o(.2)); LAB(m, '고린도', 700, 320, T.o(.25));
+  LAB(m, '서바나', 40, 210, T.p('서바나로') - .1); LAB(m, '로마', 450, 40, T.p('로마에') - .1);
+  POP(el(m, S('mp_plan'), 'left:200px;top:80px;background:var(--honey);color:#fff;font-size:40px', 'pill'), T.p('계획') - .2, .4);
+  up(el(sc, S('mp_a').replace('<em>', '<em style="color:var(--honey)">'), 'top:960px;font-size:58px;line-height:1.4;font-weight:900;color:var(--navy)', 'c'), T.p('서바나로') - .2);
+  const t2 = T.p('그래서') - .1;
+  fade(el(sc, S('wt_a'), 'top:1200px;font-size:46px;font-weight:700;color:var(--mute)', 'c'), t2);
+  POP(el(sc, S('wt_b').replace('<em>', '<em style="color:var(--honey)">'), 'top:1280px;font-size:64px;line-height:1.4;font-weight:900;color:var(--navy)', 'c serif'), t2 + .3, .45);
  }},
  soldier: { min: 4, tin: 'cut', build(sc, T) {
   const f = FULL(sc, IMG, -100); tw(f, T.o(0), T.len - .25, {s:[1.0,1.08]}, 'io');
   fade(el(sc, S('so_tag'), 'left:250px;top:150px;width:580px;background:var(--navy);color:#fff;font-size:38px', 'pill'), T.o(0));
-  const a = el(sc, HON(S('so_a')), 'top:1060px;font-size:82px;line-height:1.25;font-weight:900;color:#fff', 'c'); up(a, T.p('고린도에서') - .2);
-  tw(a, T.p('로마로') - .2, .35, {o:[1,0]}, 'lin');
+  const a = el(sc, HON(S('so_a')), 'top:1060px;font-size:82px;line-height:1.25;font-weight:900;color:#fff', 'c'); up(a, T.p('이 편지를') - .2);
+  tw(a, T.p('철학자') - .3, .35, {o:[1,0]}, 'lin');
   POP(el(sc, S('so_b'), 'top:1040px;font-size:72px;line-height:1.35;font-weight:900;color:#fff', 'c serif'), T.p('철학자') - .1, .45);
- }},
- map: { min: 4, tin: 'cut', build(sc, T) {
-  BG(sc, 'var(--cream)'); BADGE(sc, S('mp_t'), 380, T.o(0), 460); cue(T.o(0), 'pop');
-  const m = el(sc, '<img src="rom-shorts/img/rome_plan_ko.png" alt="" style="width:100%;display:block;border-radius:18px">', `left:0;top:520px;width:${W}px;transform-origin:30% 50%`, 'abs');
-  fade(m, T.o(.05), .4); tw(m, T.o(0), T.len - .25, {s:[1.0,1.06]}, 'io');
-  const ring = (x, y, t) => { const r = el(sc, '', `left:${x - 34}px;top:${y - 34}px;width:68px;height:68px;border-radius:50%;border:7px solid var(--honey);box-sizing:border-box`, 'abs'); POP(r, t, .4); cue(t, 'pop'); };
-  const lab = (txt, x, y, t) => fade(el(sc, txt, `left:${x}px;top:${y}px;background:#fff;color:var(--navy);font-size:40px;font-weight:900;padding:8px 22px;border:3px solid var(--navy)`, 'pill'), t, .3);
-  ring(744, 832, T.p('고린도의') - .1); lab('고린도', 700, 880, T.p('고린도의') - .05);
-  ring(508, 717, T.p('로마에') - .1); lab('로마', 450, 600, T.p('로마에') - .05);
-  lab('서바나', 40, 770, T.p('서바나로') - .1);
-  POP(el(sc, S('mp_plan'), 'left:200px;top:640px;background:var(--honey);color:#fff;font-size:40px', 'pill'), T.p('계획') - .2, .4);
-  up(el(sc, S('mp_a').replace('<em>', '<em style="color:var(--honey)">'), 'top:1150px;font-size:60px;line-height:1.4;font-weight:900;color:var(--navy)', 'c'), T.p('서바나로') - .2);
-  POP(el(sc, S('mp_b').replace('<em>', '<em style="color:var(--honey)">'), 'top:1400px;font-size:72px;font-weight:900;color:var(--navy)', 'c serif'), T.p('그래서') - .1, .4);
- }},
- what: { min: 3.6, tin: 'cut', build(sc, T) {
-  BG(sc, 'var(--cream)'); BADGE(sc, S('wt_t'), 560, T.o(0), 320);
-  fade(el(sc, S('wt_a'), 'top:690px;font-size:60px;font-weight:700;color:var(--mute)', 'c'), T.o(.1));
-  POP(el(sc, S('wt_b').replace('<em>', '<em style="color:var(--honey)">'), 'top:800px;font-size:70px;line-height:1.4;font-weight:900;color:var(--navy)', 'c serif'), T.p('기독교란') - .2, .45);
  }},
  ask: { min: 4, tin: 'cut', build(sc, T) {
   BG(sc, 'var(--cream)'); const rows = QCARD(sc, T, 0);
@@ -95,4 +104,4 @@ const SCENES = {
   fade(el(sc, S('e_url'), 'top:1640px;font-size:46px;color:var(--honey2);font-weight:700;letter-spacing:1px', 'c'), t2 + .7);
  }}
 };
-const ORDER = ['hook','soldier','map','what','ask','ans','person','v116','concl','end'];
+const ORDER = ['hook','never','map','soldier','ask','ans','person','v116','concl','end'];
