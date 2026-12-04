@@ -9,7 +9,8 @@ NAME=$1 LANG_=$2 FMT=$3 OUT=${4:-/tmp/motion-out}
 mkdir -p "$OUT"
 BASE="$OUT/$NAME-$LANG_-$FMT"
 node tools/render-motion.cjs "motion/$NAME.html" "$BASE.silent.mp4" --q "lang=$LANG_&fmt=$FMT"
-python3 tools/soundtrack.py "$BASE.silent.mp4.json" "motion/audio/$NAME/$LANG_" "$BASE.wav"
+# 수학 라이브러리 스레드 1개(12/4): VM 이 바쁘면 여러 스레드가 서로 기다리며 헛돌아 37분+ → 1개로 56초
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/soundtrack.py "$BASE.silent.mp4.json" "motion/audio/$NAME/$LANG_" "$BASE.wav"
 ffmpeg -loglevel error -y -i "$BASE.silent.mp4" -i "$BASE.wav" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$BASE.mp4"
 ffmpeg -loglevel error -y -i "$BASE.wav" -b:a 128k "motion/audio/$NAME/mix-$LANG_-$FMT.mp3"
 rm -f "$BASE.silent.mp4" "$BASE.wav"
