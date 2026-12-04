@@ -15,3 +15,5 @@ motion/rom-shorts/plan/figures
 motion/rom-shorts/**/*.err
 motion/rom-shorts/**/*.done
 motion/rom-shorts/**/pids.txt
+motion/rom-shorts/img/
+motion/rom-shorts/out/
