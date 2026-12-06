@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로마서 — 복음의 진수 5</title>
+<meta name="description" content="로마서 — 복음의 진수 5편 「교회에, 나랑 정말 안 맞는 사람 있나요?」 — 화면 글 rom-shorts/n5/scenes.js · 장면 n5/build.js · 기획 rom-shorts/round5/추천안.md (bee-intro 엔진)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=block" rel="stylesheet">
+<!--
+  한 소스 → 4가지 영상:  ?lang=ko|en  &fmt=wide|short   (render=1 은 MP4 렌더용)
+  - 장면 길이 = 그 장면 내레이션 길이 + 여유. 길이표 = rom-n5.narr-<lang>.js (tools/narrate.py 가 만든다)
+  - 장면 안의 움직임은 T.p('낱말') = 내레이션에서 그 낱말이 나올 무렵에 맞춘다 (글자 위치 비례)
+  - MP4: tools/make-motion.sh rom-n5 ko short   ·  문구 출처 = ~/scripts/docs/BEE-IDENTITY.md
+-->
+<script>
+  const P = new URLSearchParams(location.search);
+  const LANG = P.get('lang') === 'en' ? 'en' : 'ko', FMT = 'short';
+  document.write('<script src="rom-n5.narr-' + LANG + '.js"><\/script>');
+</script>
+<style>
+:root{--cream:#f9f7f4;--cream2:#f0ece4;--navy:#1e3a5f;--blue:#2d5fb0;--honey:#e8963e;--honey2:#f0a854;--ink:#2a2622;--mute:#8a8178;--line:#e3ddd4;--frame:#15130f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--frame:#0c0b09}}
+:root[data-theme="dark"]{--frame:#0c0b09}
+html,body{margin:0;height:100%;background:var(--frame);overflow:hidden;font-family:'Noto Sans KR',sans-serif}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--cream);overflow:hidden;color:var(--ink)}
+#bg{position:absolute;inset:-300px;background-image:radial-gradient(circle,#e3ddd4 2px,transparent 2.5px);background-size:48px 48px;opacity:.55}
+.scene{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.ch{display:inline-block}
+.h1{font-size:78px;font-weight:900;color:var(--navy);letter-spacing:-1.5px}
+.h2{font-size:52px;font-weight:700;color:var(--navy);letter-spacing:-1px}
+.sub{font-size:34px;color:var(--mute);font-weight:500}
+em{font-style:normal;color:var(--honey)}
+.chip{position:absolute;left:110px;top:86px;padding:10px 24px;border-radius:999px;background:#fff;border:2px solid var(--line);font-size:26px;font-weight:700;color:var(--navy);white-space:nowrap}
+.chip b{color:var(--honey);margin-right:10px}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 22px 50px rgba(30,58,95,.12);border:1px solid var(--line);box-sizing:border-box}
+.num{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--honey);color:#fff;font-weight:900;font-size:30px}
+.pill{position:absolute;padding:14px 30px;border-radius:999px;font-size:32px;font-weight:700;white-space:nowrap;box-sizing:border-box;text-align:center}
+.dot{position:absolute;border-radius:50%;background:#cfc7bc}
+.dot i{position:absolute;inset:0;border-radius:50%;background:var(--honey);opacity:0}
+.node{position:absolute;border-radius:50%;background:var(--navy)}
+.serif{font-family:'Noto Serif KR',serif}
+.strike{position:absolute;left:-14px;right:-14px;top:54%;height:8px;border-radius:4px;background:var(--honey);transform-origin:left;opacity:0}
+.track{position:absolute;height:12px;border-radius:6px;background:var(--cream2)}
+.track i{display:block;height:100%;width:0;border-radius:6px;background:var(--honey)}
+#ctl{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font:500 14px 'Noto Sans KR',sans-serif;opacity:0;transition:opacity .3s}
+body:hover #ctl,#ctl.show{opacity:1}
+#ctl button,#ctl a{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;min-width:44px;min-height:36px;box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#ctl a.on{background:var(--honey)}
+#ctl input{flex:1;min-width:60px;accent-color:var(--honey)}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#start span{background:rgba(30,58,95,.92);color:#fff;font:700 22px 'Noto Sans KR',sans-serif;padding:18px 34px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.render #ctl,.render #start{display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="bg"></div></div>
+<div id="start"><span>▶ 소리와 함께 재생</span></div>
+<div id="ctl"><button id="bPlay" aria-label="재생/멈춤">▶</button><button id="bRe" aria-label="처음부터">↺</button><input id="seek" type="range" min="0" step="0.01" aria-label="재생 위치"><span id="tm">0:00</span><span id="pick"></span></div>
+<audio id="snd" preload="auto"></audio>
+
+<script>
+/* ═════════ 화면 글 (STR) ═════════ */
+/* ═════════ 로마서 — 복음의 진수 5편(마지막) 「교회에, 나랑 정말 안 맞는 사람 있나요?」 — 로마서가 스스로 던지는 질문 ⑤(함께 사는 교회 12–16장)
+   12/6 관리자 「계속 만들자」 → 학습서 8과 먼저 읽고 초안 → agy 학습서 대조(오류 0) → 관리자 「예시를 좀 더 자극적인걸로」 → agy 상의 → C′ → 「추천대로 가조바」
+   뼈대: 주일 예배당 찢어진 청바지·노란 머리·피어싱 vs 정장(학습서 「옷, 장신구, 머리 길이」 · 찬양팀은 뺌 — 「봉사자는 단정해야」로 새지 않게) → 로마 교회 14:2·14:5 → 「단, 성경이 분명히 죄라고 한 일은 다르다」(학습서 8과) → 14:3 양쪽 모두(누가 연약한지 딱지 안 붙임) → 14:10 「형제」(질문 8) → 1–11장 복음 → 15:7 그러므로(질문 18·19·21) · 지도 다섯 칸
+   기각: 맥주(14:21 은 절제 문맥 · 음주 논쟁) · 주일 영업(주일성수 = 계명으로 보는 교단) · 문신(레 19:28) · 「우리 모두 죄인이니까」(학습서 문제 7 오답) ═════════ */
+const STR = { ko: {
+  h_t:'로마서 — 복음의 진수 · 5', h_a:'교회에,', h_b:'나랑 <em>정말 안 맞는</em> 사람', h_c:'있나요?',
+  d_t:'주일 예배당', d_l:'“예배에 저 차림이 뭐야?”', d_r:'“아직도 겉모습만 따지시네.”',
+  r_t:'2,000년 전 로마 교회', r_ref:'로마서 14:2 · 14:5 (발췌)',
+  r_a:'고기를 먹는 사람', r_b:'채소만 먹는 사람', r_c:'날을 지키는 사람', r_d:'안 지키는 사람',
+  l_a:'단,', l_b:'성경이 <em>분명히 죄</em>라고<br>한 일은 다르다',
+  l_n:'학습서 8과 · “여기에서 바울이 다루는 행위들은<br>성경에 죄가 되는지 아닌지 확실하게 정해져 있지 않은<br>유형의 행위들에 한정되었음을 반드시 알아야 합니다”',
+  b_a:'바울은 <em>양쪽 모두</em>에게', b_ref:'로마서 14:3',
+  b_v:'먹는 자는 먹지 않는 자를<br><u>업신여기지 말고</u><br>먹지 않는 자는 먹는 자를<br><u2>비판하지 말라</u2>', b_g:'이는 하나님이 그를 받으셨음이라',
+  b_x1:'업신여김 ✗', b_x2:'비판 ✗',
+  q_ref:'로마서 14:10', q_v:'네가 어찌하여<br>네 <u>형제</u>를 비판하느냐<br>어찌하여 네 형제를<br>업신여기느냐',
+  q_j:'우리가 다 하나님의 심판대 앞에 서리라', q_s:'안 맞는 사람이 아니라,<br><em>형제</em>', q_n:'학습서 8과 질문 8 · 10절의 한 단어 = “형제”',
+  a_a:'1–11장 · 하나님이 나를 받아 주신 복음', a_so:'그러므로', a_ref:'로마서 15:7',
+  a_v:'그리스도께서 우리를 받아<br>하나님께 영광을 돌리심과 같이<br><u>너희도 서로 받으라</u>',
+  g_t:'소그룹에서 나눌 질문', g_q:'나와 안 맞는 그 사람을<br>15장 7절처럼 받으려면<br><em>무엇부터</em> 해야 할까?',
+  g_g:'8과를 마치면 — 여러분과 문화적인 배경이나 믿음의 깊이가 다른 신자들에 대하여<br>가져야 할 올바른 태도를 설명하고 그런 자세를 갖도록 노력한다',
+  m:[['정죄','1–3장'],['칭의','3–5장'],['성화','6–8장'],['신실하심','9–11장'],['교회','12–16장']],
+  e_s:'로마서 지도 · 다섯 편을 마칩니다', e_a:'로마서 — 복음의 진수', e_c:'학습서로 먼저 → 소그룹에서 함께', e_url:'lms.beekorea.org'
+}};
+const S = k => STR[LANG][k];
+
+/* ═════════ 엔진: 시간 t(초) → 화면 ═════════ */
+const $ = s => document.querySelector(s);
+const E = {lin:t=>t, out:t=>1-Math.pow(1-t,3), in:t=>t*t*t, io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  back:t=>{const a=1.70158,b=a+1;return 1+b*Math.pow(t-1,3)+a*Math.pow(t-1,2)}};
+const D = {o:1,x:0,y:0,s:1,sx:1,r:0,bl:0};
+const TR = new Map(), CUES = [];
+function tw(el,s,d,props,e='out'){const m=TR.get(el)||{};for(const k in props)(m[k]=m[k]||[]).push({s,d,a:props[k][0],b:props[k][1],e});TR.set(el,m);}
+function val(list,t){let v=list[0].a;for(const w of list){if(t<w.s)break;const p=w.d?Math.min(1,(t-w.s)/w.d):1;v=w.a+(w.b-w.a)*E[w.e](p);}return v;}
+function seek(t){for(const [el,m] of TR){const g=k=>m[k]?val(m[k],t):D[k];
+  el.style.opacity=g('o');
+  if(m.x||m.y||m.s||m.sx||m.r)el.style.transform=`translate(${g('x')}px,${g('y')}px) rotate(${g('r')}deg) scale(${g('s')}) scaleX(${g('sx')})`;
+  if(m.bl)el.style.filter=g('bl')>.05?`blur(${g('bl')}px)`:'none';
+  if(m.w)el.style.width=g('w')+'%';
+  if(m.dash)el.style.strokeDashoffset=g('dash');
+  if(m.num)el.textContent=Math.round(g('num')).toLocaleString('en');}}
+const cue=(t,k)=>CUES.push({t:+t.toFixed(3),k});
+function split(el){const out=[];(function walk(n){[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){
+    if(ch===' '||ch==='\n'){f.append(' ');continue}const s=document.createElement('span');s.className='ch';s.textContent=ch;f.append(s);out.push(s);}
+    c.replaceWith(f);}else if(c.nodeName!=='BR')walk(c);});})(el);return out;}
+function el(parent,html,css,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html||'';if(css)d.style.cssText=css;parent.append(d);return d;}
+
+/* 움직임 묶음 (소리 표지도 같이 남긴다) */
+const pop=(e,s,d=.6,snd=true)=>{tw(e,s,d,{s:[.6,1]},'back');tw(e,s,d*.6,{o:[0,1]});if(snd)cue(s,'pop');};
+const up=(e,s,d=.7,dy=40)=>tw(e,s,d,{o:[0,1],y:[dy,0]});
+const fade=(e,s,d=.5)=>tw(e,s,d,{o:[0,1]});
+const chars=(e,s,st=.035)=>{split(e).forEach((c,i)=>tw(c,s+i*st,.5,{o:[0,1],y:[34,0],bl:[8,0]}));cue(s,'type');};
+const chip=(e,s)=>{tw(e,s,.6,{o:[0,1],x:[-40,0]});};
+const wipe=(e,s,d=.5)=>{tw(e,s,d,{sx:[0,1]},'io');tw(e,s,.01,{o:[0,1]});cue(s,'swipe');};
+
+/* ═════════ 장면 ═════════ */
+const SHORT = FMT === 'short', W = SHORT ? 1080 : 1920, H = SHORT ? 1920 : 1080;
+const stage = $('#stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+const svgLine = (parent, css) => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('width', W); s.setAttribute('height', H); s.style.cssText = 'position:absolute;left:0;top:0;' + (css || ''); parent.append(s); return s; };
+const line = (svg, x1, y1, x2, y2, sw = 3, col = '#c8bfb4') => { const L = document.createElementNS('http://www.w3.org/2000/svg','line');
+  Object.entries({x1,y1,x2,y2,stroke:col,'stroke-width':sw,'stroke-dasharray':1,pathLength:1,'stroke-linecap':'round'}).forEach(([k,v])=>L.setAttribute(k,v));
+  L.style.opacity = 0; svg.append(L); return L; };
+const drawLine = (L, s, d = .5) => { tw(L, s, d, {dash:[1,0]}, 'io'); tw(L, s, .01, {o:[0,1]}); };
+const ICON_SCHOOL = '<svg width="200" height="130" viewBox="0 0 200 130"><path d="M100 6 186 52H14z" fill="#e8963e"/><rect x="28" y="52" width="144" height="74" fill="#1e3a5f"/><rect x="86" y="80" width="28" height="46" fill="#f9f7f4"/><rect x="44" y="68" width="26" height="22" fill="#f9f7f4"/><rect x="130" y="68" width="26" height="22" fill="#f9f7f4"/></svg>';
+const ICON_PEOPLE = '<svg width="300" height="130" viewBox="0 0 300 130" fill="#1e3a5f"><circle cx="60" cy="34" r="22"/><path d="M22 128c0-34 17-56 38-56s38 22 38 56z"/><circle cx="150" cy="30" r="25"/><path d="M107 128c0-38 19-62 43-62s43 24 43 62z"/><circle cx="240" cy="34" r="22"/><path d="M202 128c0-34 17-56 38-56s38 22 38 56z"/></svg>';
+const chipEl = (sc, n, k) => el(sc, `<b>${n}</b>${S(k)}`, SHORT ? 'left:70px;top:90px' : '', 'chip');
+
+const BG = (sc, col) => el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:${col}`, 'abs');
+const POP = (e, t, d = .35) => tw(e, t, d, {o:[0,1], s:[1.25,1]}, 'out');
+const FULL = (sc, src, dx = -100) => el(sc, `<img src="${src}" alt="" style="width:1280px;height:1920px;display:block">`, `left:${dx}px;top:0;width:1280px;height:1920px;transform-origin:${540 - dx}px 30%`, 'abs');
+const BADGE = (sc, txt, top, t, w = 500) => fade(el(sc, txt, `left:${(W - w) / 2}px;top:${top}px;width:${w}px;background:var(--navy);color:#fff;font-size:36px`, 'pill'), t);
+const HON = s => s.replace(/<em>/g, '<em style="color:var(--honey2)">');
+const HY = s => s.replace(/<em>/g, '<em style="color:var(--honey)">');
+const UL = s => s.replace('<u>', '<span style="position:relative;color:var(--honey2)">').replace('</u>', '<i data-ul style="position:absolute;left:0;right:0;bottom:-4px;height:10px;background:var(--honey2);border-radius:5px;transform-origin:left;opacity:0"></i></span>');
+const ULN = s => UL(s).replace('color:var(--honey2)">', 'color:var(--honey)">').replace('background:var(--honey2)', 'background:var(--honey)');
+/* 답 적는 손(옛 1편 그림) — 문제 장면 위쪽 띠 */
+const DESK = (sc, T) => { const b = el(sc, '<img src="rom-shorts/img/workbook-full.jpg" alt="" style="width:1080px;display:block;margin-top:-400px">', `left:0;top:0;width:${W}px;height:600px;overflow:hidden`, 'abs');
+  tw(b.firstChild, T.o(0), T.len - .25, {s:[1.0,1.05]}, 'io');
+  el(sc, '', `left:0;top:440px;width:${W}px;height:170px;background:linear-gradient(180deg,rgba(249,247,244,0),var(--cream))`, 'abs');
+  return b; };
+/* 로마서 지도 띠 — 다섯 칸(정죄·칭의·성화·신실하심·교회). 편마다 한 칸씩 켜진다. dark = 남색 바탕 위 */
+const MAPX = i => 60 + i * 194;
+const MAP = (sc, top, dark = false) => S('m').map(([nm, r], i) => el(sc, `<b style="display:block;font-size:44px">${nm}</b><span style="font-size:28px;opacity:.75">${r}</span>`,
+  `left:${MAPX(i)}px;top:${top}px;width:184px;height:150px;box-sizing:border-box;padding-top:26px;border-radius:24px;text-align:center;font-weight:900;white-space:nowrap;background:${dark ? 'rgba(255,255,255,.1)' : '#fff'};color:${dark ? 'rgba(255,255,255,.85)' : 'var(--navy)'};box-shadow:${dark ? 'none' : '0 8px 24px rgba(30,58,95,.12)'}`, 'abs serif'));
+const HOT = (sc, top, i) => { const [nm, r] = S('m')[i];
+  return el(sc, `<b style="display:block;font-size:44px">${nm}</b><span style="font-size:28px;opacity:.9">${r}</span>`,
+    `left:${MAPX(i)}px;top:${top}px;width:184px;height:150px;box-sizing:border-box;padding-top:26px;border-radius:24px;text-align:center;font-weight:900;white-space:nowrap;background:var(--honey);color:#fff`, 'abs serif'); };
+const UL2 = s => UL(s).replace('<u2>', '<span style="position:relative;color:var(--honey2)">').replace('</u2>', '<i data-ul2 style="position:absolute;left:0;right:0;bottom:-4px;height:10px;background:var(--honey2);border-radius:5px;transform-origin:left;opacity:0"></i></span>');
+const REF = (sc, txt, top, t, w = 420) => fade(el(sc, txt, `left:${(W - w) / 2}px;top:${top}px;width:${w}px;background:var(--honey);color:#fff;font-size:38px`, 'pill'), t);
+/* 「그럴 수 없느니라」 도장 — 비스듬한 꿀색 테두리 */
+const STAMP = (sc, txt, css, t, size = 40) => { const e = el(sc, txt, `${css};border:5px solid var(--honey);color:var(--honey);border-radius:16px;padding:8px 0;text-align:center;font-size:${size}px;font-weight:900;background:rgba(255,255,255,.92)`, 'abs serif');
+  tw(e, t, .3, {o:[0,1], s:[1.7,1], r:[-8,-8]}, 'out'); cue(t, 'pop'); return e; };
+const DIM = (sc, a, t, d = .4) => fade(el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:rgba(30,58,95,${a})`, 'abs'), t, d);
+/* 속마음 말풍선 — 흰 둥근 상자 + 아래 꼬리 */
+const BUB2 = (sc, txt, x, top, w) => el(sc, `${txt}<i style="position:absolute;left:50%;bottom:-22px;margin-left:-16px;border:16px solid transparent;border-top:22px solid #fff;border-bottom:0"></i>`,
+  `left:${x}px;top:${top}px;width:${w}px;padding:26px 0;border-radius:36px;background:#fff;text-align:center;font-size:44px;line-height:1.3;font-weight:900;color:var(--navy);box-shadow:0 10px 28px rgba(30,58,95,.18)`, 'abs serif');
+const SCENES = {
+ hook: { min: 2.6, tin: 'fade', lead: 1.0, build(sc, T) {
+  BG(sc, 'var(--cream)'); const f = FULL(sc, 'rom-shorts/img/pew2-full.jpg'); f.style.transformOrigin = '640px 1300px';
+  tw(f, T.o(0), T.len - .25, {s:[1.12,1.0]}, 'out'); cue(T.o(0), 'whoosh');
+  BADGE(sc, S('h_t'), 170, T.o(0), 560);
+  POP(el(sc, S('h_a'), 'top:290px;font-size:84px;font-weight:900;color:var(--navy)', 'c serif'), T.p('교회에') - .3, .45);
+  POP(el(sc, HY(S('h_b')), 'top:400px;font-size:84px;font-weight:900;color:var(--navy)', 'c serif'), T.p('나랑') - .3, .45);
+  POP(el(sc, S('h_c'), 'top:520px;font-size:84px;font-weight:900;color:var(--navy)', 'c serif'), T.p('있나요') - .3, .45);
+ }},
+ door: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)'); const f = FULL(sc, 'rom-shorts/img/pew2-full.jpg'); f.style.transformOrigin = '640px 1300px'; tw(f, T.o(0), T.len - .25, {s:[1.0,1.08]}, 'io');
+  fade(el(sc, S('d_t'), 'left:340px;top:200px;width:400px;background:var(--navy);color:#fff;font-size:40px', 'pill'), T.o(0));
+  const tl = T.p('예배에') - .3, tr = T.p('아직도') - .3;
+  POP(BUB2(sc, S('d_l'), 300, 330, 660), tl, .4); cue(tl, 'pop');
+  POP(BUB2(sc, S('d_r'), 40, 530, 700), tr, .4); cue(tr, 'pop');
+ }},
+ rome: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)'); const f = FULL(sc, 'rom-shorts/img/scroll-full.jpg'); f.style.transformOrigin = '640px 1300px'; tw(f, T.o(0), T.len - .25, {s:[1.0,1.06]}, 'io');
+  up(el(sc, S('r_t'), 'top:200px;font-size:66px;font-weight:900;color:var(--navy)', 'c serif'), T.o(.05));
+  fade(el(sc, S('r_ref'), 'top:300px;font-size:32px;font-weight:700;color:var(--mute)', 'c'), T.o(.3));
+  const P = (k, x, y, t) => { const e = el(sc, S(k), `left:${x}px;top:${y}px;width:420px;background:#fff;color:var(--navy);font-size:44px;padding:24px 0;box-shadow:0 8px 24px rgba(30,58,95,.12)`, 'pill'); POP(e, t, .35); cue(t, 'pop'); };
+  P('r_a', 90, 400, T.p('고기') - .2); P('r_b', 570, 400, T.p('채소') - .2);
+  P('r_c', 90, 540, T.p('날을') - .2); P('r_d', 570, 540, T.p('안 지키') - .2);
+ }},
+ line: { min: 4, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)');
+  POP(el(sc, S('l_a'), 'top:330px;font-size:110px;font-weight:900;color:var(--honey2)', 'c serif'), T.o(.02), .4);
+  up(el(sc, HON(S('l_b')), 'top:500px;font-size:66px;line-height:1.35;font-weight:900;color:#fff', 'c serif'), T.p('성경이') - .2);
+  const n = el(sc, S('l_n'), 'left:90px;top:760px;width:900px;padding:34px 0;border-radius:30px;background:rgba(255,255,255,.1);text-align:center;font-size:36px;line-height:1.5;font-weight:700;color:rgba(255,255,255,.9)', 'abs');
+  tw(n, T.p('바울이') - .2, .4, {o:[0,1], y:[30,0]}, 'out');
+ }},
+ both: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  up(el(sc, HY(S('b_a')), 'top:180px;font-size:64px;font-weight:900;color:var(--navy)', 'c serif'), T.o(.05));
+  REF(sc, S('b_ref'), 300, T.p('먹는 자는') - .3, 320);
+  const v = el(sc, UL2(S('b_v')), 'top:410px;font-size:72px;line-height:1.38;font-weight:900;color:var(--navy)', 'c serif'); chars(v, T.p('먹는 자는') - .1, .03);
+  const t1 = T.p('업신여기지') + .1, t2 = T.p('비판하지') + .1;
+  wipe(v.querySelector('[data-ul]'), t1, .5); wipe(v.querySelector('[data-ul2]'), t2, .5);
+  const tg = T.p('이는') - .2;
+  up(el(sc, S('b_g'), 'top:880px;font-size:52px;font-weight:900;color:var(--honey)', 'c serif'), tg);
+  const px = (x, k, t) => { POP(el(sc, S(k), `left:${x}px;top:1060px;width:360px;background:#d9d3cb;color:var(--navy);font-size:56px;padding:20px 0`, 'pill'), t, .35); cue(t, 'pop'); };
+  px(150, 'b_x1', tg + .5); px(570, 'b_x2', tg + .8);
+ }},
+ q: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  REF(sc, S('q_ref'), 190, T.o(0), 340);
+  const v = el(sc, ULN(S('q_v')), 'top:300px;font-size:80px;line-height:1.35;font-weight:900;color:var(--navy)', 'c serif'); chars(v, T.o(.1), .035);
+  wipe(v.querySelector('[data-ul]'), T.p('형제') + .1, .5);
+  fade(el(sc, S('q_j'), 'top:760px;font-size:44px;font-weight:700;color:var(--navy)', 'c'), T.p('우리가') - .2);
+  const ts = T.p('안 맞는') - .2;
+  POP(el(sc, HY(S('q_s')), 'top:900px;font-size:92px;line-height:1.3;font-weight:900;color:var(--navy)', 'c serif'), ts, .45); cue(ts, 'pop');
+  fade(el(sc, S('q_n'), 'top:1180px;font-size:32px;font-weight:700;color:var(--mute)', 'c'), ts + .6);
+  cue(T.o(T.len - XF), 'break');
+ }},
+ accept: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)');
+  fade(el(sc, S('a_a'), 'top:200px;font-size:40px;font-weight:700;color:rgba(255,255,255,.85)', 'c'), T.o(.05));
+  MAP(sc, 290, true).forEach(c => fade(c, T.o(0), .2));
+  for (let i = 0; i < 4; i++) { const t = T.o(.3) + i * .35; tw(HOT(sc, 290, i), t, .3, {o:[0,1], s:[1.15,1]}, 'back'); cue(t, 'tick'); }
+  const tso = T.p('그러므로') - .25;
+  const g = FULL(sc, 'rom-shorts/img/together-full.jpg'); g.style.transformOrigin = '640px 1300px'; tw(g, tso, .4, {o:[0,1]}, 'out'); tw(g, tso, T.o(T.len) - tso - .3, {s:[1.08,1.0]}, 'out'); cue(tso, 'boom');
+  MAP(sc, 200).forEach(c => fade(c, tso, .2)); [0,1,2,3].forEach(i => fade(HOT(sc, 200, i), tso, .2));
+  tw(HOT(sc, 200, 4), tso + .3, .4, {o:[0,1], s:[1.3,1]}, 'back');
+  POP(el(sc, S('a_so'), 'top:370px;font-size:90px;font-weight:900;color:var(--honey)', 'c serif'), tso + .1, .45);
+  REF(sc, S('a_ref'), 495, tso + .3, 340);
+  const v = el(sc, ULN(S('a_v')), 'top:585px;font-size:64px;line-height:1.36;font-weight:900;color:var(--navy)', 'c serif'); chars(v, T.p('그리스도께서') - .1, .03);
+  wipe(v.querySelector('[data-ul]'), T.p('서로') + .1, .5);
+ }},
+ end: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  fade(el(sc, S('g_t'), 'left:290px;top:200px;width:500px;background:var(--navy);color:#fff;font-size:40px', 'pill'), T.o(0), .2);
+  POP(el(sc, HY(S('g_q')), 'top:300px;font-size:62px;line-height:1.35', 'c h1'), T.o(.15));
+  fade(el(sc, S('g_g'), 'top:600px;font-size:27px;line-height:1.45;font-weight:700;color:var(--mute)', 'c'), T.o(.6));
+  const t2 = T.p('복음의') - .4;
+  const box = el(sc, '', `left:0;top:780px;width:${W}px;height:${H - 780}px;background:var(--navy)`, 'abs'); tw(box, t2, .4, {o:[0,1], y:[120,0]}, 'out');
+  fade(el(sc, S('e_s'), 'top:840px;font-size:34px;color:rgba(255,255,255,.7)', 'c'), t2 + .1);
+  [0,1,2,3,4].forEach(i => up(HOT(sc, 910, i), t2 + .15 + i * .12));
+  up(el(sc, S('e_a'), 'top:1200px;font-size:66px;font-weight:900;color:#fff', 'c serif'), t2 + .35);
+  up(el(sc, S('e_c'), 'top:1300px;font-size:44px;color:var(--honey2);font-weight:700', 'c'), t2 + .5);
+  up(el(sc, '<img src="bee-logo.png" alt="" style="width:100%;filter:brightness(0) invert(1)">', `left:${W/2-200}px;top:1420px;width:400px`, 'abs'), t2 + .6, .5);
+  fade(el(sc, S('e_url'), 'top:1580px;font-size:46px;color:var(--honey2);font-weight:700;letter-spacing:1px', 'c'), t2 + .7);
+ }}
+};
+const ORDER = ['hook','door','rome','line','both','q','accept','end'];
+
+/* ═════════ 타임라인: 장면 길이 = 내레이션 + 여유 ═════════ */
+const LEAD = .12, TAIL = .55, XF = .2,  /* 3편: 말끝 여유 0.55초 · 사라짐 0.2초 (12/2 밤 「너무 빡빡 잘린다」) */ N = window.NARR || {};
+let t0 = 0; const PLAN = [];
+for (const id of ORDER) {
+  const sc = el(stage, '', '', 'scene'); const spec = SCENES[id];
+  const nd = N[id] ? N[id].dur : 0, text = N[id] ? N[id].text : '';
+  const LD = spec.lead ?? LEAD;  // 장면별 앞 여유(3편: 첫 화면 1초 보여 주고 말 시작)
+  const len = Math.max(spec.min, LD + nd + TAIL);
+  const T = { len, o: s => t0 + s,   // len = 이 장면 길이 — 움직임이 장면 안에서 끝나게
+    // 내레이션에서 그 낱말이 나올 무렵 (글자 위치 비례). from = 그 낱말 뒤에서 찾기
+    p: (w, from) => { if (!text) return t0 + LD + 1; const i0 = from ? Math.max(0, text.indexOf(from)) : 0; const i = text.indexOf(w, i0);
+      return t0 + LD + nd * (i < 0 ? .5 : i / text.length); } };
+  PLAN.push({ id, start: t0, len, narr: t0 + LD, ndur: nd });
+  // 들어오기 / 나가기
+  tw(sc, t0, .001, {o:[0,1]}, 'lin');
+  if (spec.tin === 'slide') { tw(sc, t0, .7, {x:[SHORT ? 0 : 140, 0], y:[SHORT ? 140 : 0, 0]}); tw(sc, t0, .5, {o:[0,1]}); cue(t0, 'whoosh'); }
+  if (spec.tin === 'zoom') { tw(sc, t0, .7, {s:[.94, 1]}); tw(sc, t0, .5, {o:[0,1]}); cue(t0, 'whoosh'); }
+  if (spec.tin === 'fade') tw(sc, t0, .6, {o:[0,1]});
+  if (spec.tin === 'wipe') { tw(sc, t0, .45, {x:[W, 0]}, 'out'); cue(t0, 'whoosh'); }
+  if (spec.tin === 'cut') { tw(sc, t0, .3, {s:[1.06, 1]}, 'out'); cue(t0, 'swipe'); }
+  spec.build(sc, T);
+  const last = id === ORDER[ORDER.length - 1];
+  if (!last) { const nx = SCENES[ORDER[ORDER.indexOf(id) + 1]].tin;
+    if (nx === 'cut') tw(sc, t0 + len - XF, .2, {o:[1,0]}, 'lin');
+    else if (nx === 'slide') tw(sc, t0 + len - XF, .5, {o:[1,0], x:[0, SHORT ? 0 : -140], y:[0, SHORT ? -140 : 0]}, 'in');
+    else tw(sc, t0 + len - XF, .5, {o:[1,0], s:[1, 1.03]}, 'in');
+    t0 += len - XF; } else t0 += len;
+}
+const DURATION = +t0.toFixed(2);
+tw($('#bg'), 0, DURATION, {x:[0,-140], y:[0,-60]}, 'lin');
+{ const pb = el($('#stage'), '', `left:0;top:0;width:${W}px;height:10px;background:var(--honey);transform-origin:left;z-index:5`, 'abs'); tw(pb, 0, DURATION, {sx:[0,1]}, 'lin'); }  // 진행 막대
+CUES.sort((a, b) => a.t - b.t);
+
+/* ═════════ 재생 ═════════ */
+const R = P.has('render');
+function fit(){const k=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(${(innerWidth-W*k)/2}px,${(innerHeight-H*k)/2}px) scale(${k})`;}
+addEventListener('resize', fit); fit();
+// 검사(12/2 「도형이 끝까지 안 간다」): 장면이 사라지기 전에 끝나지 않는 움직임 목록
+function overruns(){const out=[];const scenes=[...document.querySelectorAll('.scene')];
+  for(const [el,m] of TR){const sc=el.classList&&el.classList.contains('scene')?null:el.closest&&el.closest('.scene');if(!sc)continue;const P=PLAN[scenes.indexOf(sc)];if(!P)continue;const end=P.start+P.len-XF;
+    for(const k in m){if(k==='o'&&m[k].some(w=>w.b===0))continue;for(const w of m[k]){if(w.s+w.d>end+.01)out.push({scene:P.id,prop:k,over:+(w.s+w.d-end).toFixed(2),text:(el.textContent||el.tagName).slice(0,20)});}}}
+  return out;}
+window.MOTION = { overruns, seek, duration: DURATION, meta: () => ({ duration: DURATION, lang: LANG, fmt: FMT, w: W, h: H, voice: N._voice || null, scenes: PLAN, cues: CUES }) };
+if (R) { document.documentElement.classList.add('render'); seek(0); }
+else {
+  const sk = $('#seek'), tm = $('#tm'), bp = $('#bPlay'), snd = $('#snd');
+  snd.src = `audio/rom-n5/mix-${LANG}-${FMT}.mp3`;
+  let hasSnd = true; snd.onerror = () => { hasSnd = false; };
+  sk.max = DURATION; let playing = false, t = 0, last = 0;
+  const mmss = x => `${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+  const show = () => { sk.value = t; tm.textContent = `${mmss(t)} / ${mmss(DURATION)}`; bp.textContent = playing ? '❚❚' : '▶'; };
+  function loop(now) {
+    if (playing) { if (hasSnd && !snd.paused) t = snd.currentTime; else t += (now - last) / 1000;
+      if (t >= DURATION) { t = DURATION; playing = false; snd.pause(); } }
+    last = now; seek(t); show(); requestAnimationFrame(loop); }
+  const play = () => { if (t >= DURATION) t = 0; playing = true; $('#start').style.display = 'none';
+    if (hasSnd) { snd.currentTime = t; snd.play().catch(() => {}); } };
+  const pause = () => { playing = false; snd.pause(); };
+  const toggle = () => playing ? pause() : play();
+  bp.onclick = toggle; stage.onclick = toggle; $('#start').onclick = play;
+  $('#bRe').onclick = () => { t = 0; play(); };
+  sk.oninput = () => { t = +sk.value; if (hasSnd) snd.currentTime = t; };
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); toggle(); } });
+  // 판 고르기 (한국어/영어 · 가로/숏츠)
+  const opt = (l, f, label) => `<a href="?lang=${l}&fmt=${f}" class="${l===LANG&&f===FMT?'on':''}">${label}</a>`;
+  $('#pick').innerHTML = opt('ko','short','쇼츠');
+  $('#pick').style.cssText = 'display:flex;gap:6px';
+  if (matchMedia('(hover:none)').matches) $('#ctl').classList.add('show');
+  seek(0); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
