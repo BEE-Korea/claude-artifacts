@@ -12,7 +12,7 @@ MOTION = HERE.parent
 ENGINE = MOTION / "gal-q7.html"   # 엔진 조각: 1-65 머리 · 97-141 도우미 · 219-끝 타임라인·재생 (rom-n5 와 같은 조립)
 SCENES = ["hook", "verse", "book", "reflect", "step", "end"]
 TEMPO = {"verse": 1.02}            # 나머지 1.1 — 묵상이라 과목 소개(1.16)보다 천천히
-def main(n, imgdir="agy/", suffix=""):
+def main(n, imgdir="paint/", suffix=""):
     d = json.loads((HERE / f"days/{n:03d}.json").read_text())
     name = f"g365-{n:03d}{suffix}"
     # 말씀 글자 대조 — 개역개정 구절 파일(공개 저장소 밖 material/)에 화면 글이 그대로 있어야 한다. 없으면 멈춘다
@@ -55,6 +55,6 @@ def main(n, imgdir="agy/", suffix=""):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument("day", type=int)
-    ap.add_argument("--img", default="agy/", help="그림 묶음 폴더 (예: agy/ → gal365/img/agy/*.jpg)")
+    ap.add_argument("--img", default="paint/", help="그림 묶음 폴더 (12/9~ paint/ = 그삶과 같은 유화 화풍 · 옛 agy/ 수채화)")
     ap.add_argument("--suffix", default="", help="시험판 이름 꼬리 (예: b → g365-001b)")
     a = ap.parse_args(); main(a.day, a.img, a.suffix)
