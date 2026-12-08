@@ -15,14 +15,24 @@ TEMPO = {"verse": 1.02}            # 나머지 1.1 — 묵상이라 과목 소�
 def main(n, imgdir="agy/", suffix=""):
     d = json.loads((HERE / f"days/{n:03d}.json").read_text())
     name = f"g365-{n:03d}{suffix}"
+    # 말씀 글자 대조 — 개역개정 구절 파일(공개 저장소 밖 material/)에 화면 글이 그대로 있어야 한다. 없으면 멈춘다
+    src = HERE / "material/개역개정-구절.txt"
+    if src.exists():
+        flat = re.sub(r"\[[^\]]*\]|\s\d+(?=\S)", " ", src.read_text()); flat = re.sub(r"\s+", " ", flat)
+        v = re.sub(r"\s+", " ", d["verse"].replace("<br>", " ")).strip()
+        if v not in flat: sys.exit(f"⛔ 말씀이 개역개정 원문과 다르다: {d['ref']} — {v[:40]}…")
+    else:
+        print("⚠️ 개역개정 구절 파일이 없어 말씀 대조를 못 했다 (material/)")
     say = {"hook": d["title_say"], "verse": f'{d["ref_say"]}. {d["verse_say"]}', "book": d["book_say"],
-           "reflect": d["reflect_say"], "step": d["step_say"], "end": d["end_say"]}
+           "reflect": d["reflect_say"], "step": d["step_say"], "end": d["end_say"] + (" " + d["group_say"] if d.get("group_say") else "")}
     for k, v in say.items():
         if re.search(r"[<>]", v): sys.exit(f"소리 글에 태그: {k}")
     script = {"ko": {k: {"text": say[k], "tempo": TEMPO.get(k, 1.1)} for k in SCENES}}
     (MOTION / f"{name}.script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1) + "\n")
     s = {k: d[k] for k in ("title", "ref", "verse", "key", "points", "book_src", "reflect", "reflect_src", "reflect_at",
                           "step", "step_src", "step_at", "img", "next")}
+    for k in ("reflect_label", "group"):   # 없어도 되는 칸
+        if d.get(k): s[k] = d[k]
     s["day"] = d["day"]
     s["imgdir"] = imgdir
     s["chip"] = f'복음과 365일 · <b style="color:var(--honey2)">{d["day"]}일</b>'

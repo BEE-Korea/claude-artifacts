@@ -51,7 +51,8 @@ const SCENES = {
  }},
  reflect: { min: 5, tin: 'cut', build(sc, T) {
   BG(sc, 'var(--navy)');
-  fade(el(sc, '학습서가 묻습니다', 'top:240px;font-size:44px;font-weight:700;color:var(--honey2)', 'c'), T.o(.05));
+  /* 학습서 물음을 그대로 쓰면 「학습서가 묻습니다」 · 학습서 풀이에서 뽑아 내가 쓴 물음이면 reflect_label=「오늘의 물음」(학습서 물음인 척하지 않는다) */
+  fade(el(sc, S('reflect_label') || '학습서가 묻습니다', 'top:240px;font-size:44px;font-weight:700;color:var(--honey2)', 'c'), T.o(.05));
   const n = LINES(S('reflect')), fs = n <= 3 ? 76 : n <= 4 ? 70 : 62;
   const q = el(sc, HON(S('reflect')), `top:360px;font-size:${fs}px;line-height:1.4;font-weight:900;color:#fff`, 'c serif');
   tw(q, Math.max(T.o(.4), T.p(S('reflect_at')) - .2), .6, {o:[0,1], y:[30,0]}, 'out');
@@ -76,6 +77,8 @@ const SCENES = {
   fade(el(sc, S('book_line'), 'top:600px;font-size:38px;font-weight:700;color:var(--mute)', 'c'), T.o(.6));
   up(el(sc, S('next'), `left:${(W - 560) / 2}px;top:700px;width:560px;background:#fff;color:var(--navy);font-size:40px;box-shadow:0 8px 24px rgba(30,58,95,.12)`, 'pill'), T.o(.9));
   up(el(sc, '<img src="bee-logo.png" alt="" style="width:100%">', `left:${W / 2 - 150}px;top:850px;width:300px`, 'abs'), T.o(1.1), .5);
+  /* 주 1회(7일째마다) 소그룹 안내 — group 이 있는 날만 */
+  if (S('group')) up(el(sc, HY(S('group')), 'top:1010px;font-size:36px;line-height:1.45;font-weight:700;color:var(--navy)', 'c'), T.o(1.4));
  }}
 };
 const ORDER = ['hook', 'verse', 'book', 'reflect', 'step', 'end'];

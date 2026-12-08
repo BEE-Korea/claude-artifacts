@@ -31,3 +31,7 @@ motion/gal365/plan/
 motion/gal365/out/
 
 motion/gal365/img/
+# 광고 쇼츠: 발표 전 비공개 (12/15 뒤 커밋)
+motion/gal365/promo/
+motion/g365-promo.*
+motion/audio/g365-promo/
