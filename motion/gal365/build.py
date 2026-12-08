@@ -31,7 +31,7 @@ def main(n, imgdir="agy/", suffix=""):
     (MOTION / f"{name}.script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1) + "\n")
     s = {k: d[k] for k in ("title", "ref", "verse", "key", "points", "book_src", "reflect", "reflect_src", "reflect_at",
                           "step", "step_src", "step_at", "img", "next")}
-    for k in ("reflect_label", "group"):   # 없어도 되는 칸
+    for k in ("reflect_label", "group", "sep"):   # 없어도 되는 칸
         if d.get(k): s[k] = d[k]
     s["day"] = d["day"]
     s["imgdir"] = imgdir

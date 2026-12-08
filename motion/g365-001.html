@@ -181,10 +181,10 @@ const SCENES = {
   el(sc, '', `left:0;top:400px;width:${W}px;height:170px;background:linear-gradient(180deg,rgba(249,247,244,0),var(--cream))`, 'abs');
   fade(PILL(sc, '학습서 한 줄', 120, 300, 'var(--navy)', 32), T.o(0));
   POP(el(sc, HY(S('key')), 'top:590px;font-size:74px;font-weight:900;color:var(--navy)', 'c serif'), T.o(.1), .45); cue(T.o(.1), 'pop');
-  let top = 760;
+  let top = 760 + (LINES(S('key')) - 1) * 96;   // 핵심 문장이 두 줄이면 상자를 내린다
   S('points').forEach((p, i) => {
    const t = Math.max(T.o(.6), T.p(p.at) - .2);
-   if (i) { const a = el(sc, '↓', `top:${top - 6}px;font-size:46px;font-weight:900;color:var(--honey)`, 'c'); fade(a, t - .1, .3); top += 62; }
+   if (i) { const a = el(sc, S('sep') || '↓', `top:${top - 6}px;font-size:46px;font-weight:900;color:var(--honey)`, 'c'); fade(a, t - .1, .3); top += 62; }
    const n = LINES(p.text);
    const e = el(sc, HY(p.text), `left:120px;top:${top}px;width:840px;padding:22px 0;background:#fff;color:var(--navy);font-size:46px;line-height:1.3;white-space:nowrap`, 'pill serif');
    e.style.borderRadius = '32px'; e.style.boxShadow = '0 8px 24px rgba(30,58,95,.12)';
