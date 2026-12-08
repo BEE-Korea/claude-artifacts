@@ -1,0 +1,81 @@
+/* ═════════ 복음과 365일 — 매일 같은 틀 (2026-12-08) ═════════
+   여섯 장면: hook(여는 물음) → verse(오늘의 말씀) → book(학습서 한 줄) → reflect(학습서가 묻습니다) → step(오늘 한 걸음) → end
+   글은 STR(그날 days/NNN.json 에서 build.py 가 넣는다)만 바뀌고, 이 파일은 365일 같다.
+   틀을 고치면 모든 날이 같이 바뀐다 — 고친 뒤 이미 만든 날을 다시 렌더할지 먼저 정한다. */
+const IMG = f => 'gal365/img/' + (S('imgdir') || '') + f;   /* imgdir = 그림 묶음 폴더(예: 'agy/') — build.py --img */
+const BG = (sc, col) => el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:${col}`, 'abs');
+const POP = (e, t, d = .4) => tw(e, t, d, {o:[0,1], s:[1.15,1]}, 'out');
+const FULL = (sc, src, dx = -100) => el(sc, `<img src="${src}" alt="" style="width:1280px;height:1920px;display:block">`, `left:${dx}px;top:0;width:1280px;height:1920px;transform-origin:640px 1300px`, 'abs');
+const HY = s => s.replace(/<em>/g, '<em style="color:var(--honey)">');
+const HON = s => s.replace(/<em>/g, '<em style="color:var(--honey2)">');
+const PILL = (sc, txt, top, w, bg = 'var(--navy)', fs = 36) => el(sc, txt, `left:${(W - w) / 2}px;top:${top}px;width:${w}px;background:${bg};color:#fff;font-size:${fs}px`, 'pill');
+const LINES = s => s.split('<br>').length;
+/* 학습서 띠는 그림 아래쪽(-980px 부터 560px)을 보인다 — gal365/STYLE.md 「위 40% 비움 · 물건은 아래 절반」과 짝 */
+/* 말씀 글자 크기: 줄 수에 맞춘다(가로 잘림은 tools/check-clip.cjs 로 확인) */
+const VSIZE = n => n <= 3 ? 76 : n <= 4 ? 70 : n <= 5 ? 64 : n <= 6 ? 60 : 54;
+const SCENES = {
+ hook: { min: 3, tin: 'fade', lead: 1.0, build(sc, T) {
+  BG(sc, 'var(--cream)'); const f = FULL(sc, IMG('sky-full.jpg'));
+  tw(f, T.o(0), T.len - .25, {s:[1.1,1.0]}, 'out'); cue(T.o(0), 'whoosh');
+  fade(PILL(sc, S('chip'), 170, 520), T.o(0));
+  const n = LINES(S('title')), fs = n <= 2 ? 92 : 80;
+  POP(el(sc, HY(S('title')), `top:300px;font-size:${fs}px;line-height:1.3;font-weight:900;color:var(--navy)`, 'c serif'), T.o(.25), .5); cue(T.o(.25), 'pop');
+  fade(el(sc, S('ref'), `top:${300 + n * fs * 1.3 + 40}px;font-size:40px;font-weight:700;color:var(--mute)`, 'c'), T.o(.6));
+ }},
+ verse: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  fade(PILL(sc, S('ref'), 190, 420, 'var(--honey)', 38), T.o(0));
+  const n = LINES(S('verse')), fs = VSIZE(n);
+  const v = el(sc, S('verse'), `top:310px;font-size:${fs}px;line-height:1.42;font-weight:900;color:var(--navy)`, 'c serif');
+  chars(v, T.o(.15), Math.min(.035, (T.len - 1.6) / Math.max(1, S('verse').replace(/<br>/g, '').length)));
+  fade(el(sc, '성경전서 개역개정판 ⓒ 대한성서공회', `top:${310 + n * fs * 1.42 + 50}px;font-size:26px;font-weight:500;color:var(--mute)`, 'c'), T.o(.4));
+ }},
+ book: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--cream)');
+  const b = el(sc, `<img src="${IMG(S('img'))}" alt="" style="width:1080px;display:block;margin-top:-980px">`, `left:0;top:0;width:${W}px;height:560px;overflow:hidden`, 'abs');
+  tw(b.firstChild, T.o(0), T.len - .25, {s:[1.0,1.05]}, 'io');
+  el(sc, '', `left:0;top:400px;width:${W}px;height:170px;background:linear-gradient(180deg,rgba(249,247,244,0),var(--cream))`, 'abs');
+  fade(PILL(sc, '학습서 한 줄', 120, 300, 'var(--navy)', 32), T.o(0));
+  POP(el(sc, HY(S('key')), 'top:590px;font-size:74px;font-weight:900;color:var(--navy)', 'c serif'), T.o(.1), .45); cue(T.o(.1), 'pop');
+  let top = 760;
+  S('points').forEach((p, i) => {
+   const t = Math.max(T.o(.6), T.p(p.at) - .2);
+   if (i) { const a = el(sc, '↓', `top:${top - 6}px;font-size:46px;font-weight:900;color:var(--honey)`, 'c'); fade(a, t - .1, .3); top += 62; }
+   const n = LINES(p.text);
+   const e = el(sc, HY(p.text), `left:120px;top:${top}px;width:840px;padding:22px 0;background:#fff;color:var(--navy);font-size:46px;line-height:1.3;white-space:nowrap`, 'pill serif');
+   e.style.borderRadius = '32px'; e.style.boxShadow = '0 8px 24px rgba(30,58,95,.12)';
+   tw(e, t, .4, {o:[0,1], y:[24,0]}, 'out'); cue(t, 'tick');
+   top += n * 60 + 44 + 18;
+  });
+  fade(el(sc, S('book_src'), `top:${top + 30}px;font-size:28px;font-weight:700;color:var(--mute)`, 'c'), T.o(.8));
+ }},
+ reflect: { min: 5, tin: 'cut', build(sc, T) {
+  BG(sc, 'var(--navy)');
+  fade(el(sc, '학습서가 묻습니다', 'top:240px;font-size:44px;font-weight:700;color:var(--honey2)', 'c'), T.o(.05));
+  const n = LINES(S('reflect')), fs = n <= 3 ? 76 : n <= 4 ? 70 : 62;
+  const q = el(sc, HON(S('reflect')), `top:360px;font-size:${fs}px;line-height:1.4;font-weight:900;color:#fff`, 'c serif');
+  tw(q, Math.max(T.o(.4), T.p(S('reflect_at')) - .2), .6, {o:[0,1], y:[30,0]}, 'out');
+  fade(el(sc, S('reflect_src'), `top:${360 + n * fs * 1.4 + 50}px;font-size:28px;font-weight:700;color:rgba(255,255,255,.6)`, 'c'), T.o(1));
+ }},
+ step: { min: 5, tin: 'fade', build(sc, T) {
+  BG(sc, 'var(--cream)'); const f = FULL(sc, IMG(S('img'))); tw(f, T.o(0), T.len - .25, {s:[1.0,1.06]}, 'io');
+  el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:linear-gradient(180deg,rgba(249,247,244,.92) 0%,rgba(249,247,244,.82) 45%,rgba(249,247,244,0) 75%)`, 'abs');
+  fade(PILL(sc, '오늘 한 걸음', 200, 360, 'var(--honey)', 40), T.o(0));
+  const n = LINES(S('step'));
+  up(el(sc, HY(S('step')), 'top:330px;font-size:64px;line-height:1.42;font-weight:900;color:var(--navy)', 'c serif'), Math.max(T.o(.4), T.p(S('step_at')) - .3));
+  fade(el(sc, S('step_src'), `top:${330 + n * 64 * 1.42 + 40}px;left:90px;right:90px;white-space:normal;font-size:26px;line-height:1.5;font-weight:700;color:var(--mute)`, 'c'), T.o(1));
+ }},
+ end: { min: 4.5, tin: 'fade', build(sc, T) {
+  BG(sc, 'var(--cream)'); const f = FULL(sc, IMG('sky-full.jpg')); tw(f, T.o(0), T.len - .25, {s:[1.0,1.05]}, 'io');
+  up(el(sc, '복음과 365일', 'top:300px;font-size:104px;font-weight:900;color:var(--navy)', 'c serif'), T.o(.1));
+  const d = S('day'), x0 = 140, w = 800;
+  fade(el(sc, `<b style="color:var(--honey)">${d}</b> / 365일`, 'top:460px;font-size:44px;font-weight:900;color:var(--navy)', 'c'), T.o(.35));
+  const tr = el(sc, '<i></i>', `left:${x0}px;top:540px;width:${w}px`, 'track'); fade(tr, T.o(.35), .3);
+  tr.firstChild.style.width = Math.max(1.2, d / 365 * 100) + '%';
+  tw(tr.firstChild, T.o(.5), .8, {sx:[0,1]}, 'out'); tr.firstChild.style.transformOrigin = 'left';
+  fade(el(sc, S('book_line'), 'top:600px;font-size:38px;font-weight:700;color:var(--mute)', 'c'), T.o(.6));
+  up(el(sc, S('next'), `left:${(W - 560) / 2}px;top:700px;width:560px;background:#fff;color:var(--navy);font-size:40px;box-shadow:0 8px 24px rgba(30,58,95,.12)`, 'pill'), T.o(.9));
+  up(el(sc, '<img src="bee-logo.png" alt="" style="width:100%">', `left:${W / 2 - 150}px;top:850px;width:300px`, 'abs'), T.o(1.1), .5);
+ }}
+};
+const ORDER = ['hook', 'verse', 'book', 'reflect', 'step', 'end'];
