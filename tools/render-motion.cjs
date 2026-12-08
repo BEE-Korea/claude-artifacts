@@ -19,6 +19,8 @@ const fs = require('fs');
   const q = process.argv.includes('--q') ? '&' + process.argv[process.argv.indexOf('--q') + 1] : '';
   await page.goto('file://' + path.resolve(src) + '?render=1' + q);
   await page.evaluate(() => document.fonts.ready);
+  // 그림이 다 불러와지고 풀릴 때까지 기다린다 (12/7 은퇴식 영상: 사진 75장 — 안 기다리면 큰 사진이 검게 찍혔다)
+  await page.evaluate(() => Promise.all([...document.images].map(i => (i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode && i.decode().catch(() => {})))));
   const meta = await page.evaluate(() => window.MOTION.meta());
   await page.setViewportSize({ width: meta.w, height: meta.h });
   await page.waitForTimeout(800);
