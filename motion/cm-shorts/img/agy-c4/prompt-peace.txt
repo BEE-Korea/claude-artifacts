@@ -1,0 +1,6 @@
+Generate exactly 1 illustration (use your image generation tool once). Portrait 2:3 (1024x1536). NO text, letters, numbers, logos or speech bubbles.
+⚠️ MOST IMPORTANT — BODY PROPORTIONS: normal adult proportions like the people in style-ref.jpg: head about 1/7 to 1/8 of total body height, long legs, slim realistic adult bodies, normal-sized heads. NOT chibi, NOT cartoon, NOT big heads, NOT short stubby bodies.
+STYLE: look at style-ref.jpg in this folder and follow its illustration style exactly — soft hand-painted storybook look, warm ochre / sage green / cream palette, gentle shading, no thick black outlines, no webtoon or anime faces, no photorealism. People = the SAME two people as in style-ref.jpg (same faces, hair and clothes).
+COMPOSITION: the people fill the lower two-thirds; the top third is calm plain background (empty space for captions).
+SCENE: Same simple stone house, soft warm lamplight in the evening. One spouse gently reaches out a hand first, the other turns and takes it, eyes softening — a quiet, humble moment of forgiveness and reconciliation. Natural light only, no glowing halos, no mystical rays.
+Save into this folder named exactly peace.jpg

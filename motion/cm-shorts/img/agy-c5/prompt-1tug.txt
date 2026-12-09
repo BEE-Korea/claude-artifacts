@@ -1,0 +1,6 @@
+Generate exactly 1 illustration (use your image generation tool once). Portrait 2:3 (1024x1536). NO text, letters, numbers, logos or speech bubbles.
+⚠️ MOST IMPORTANT — BODY PROPORTIONS: normal adult proportions like the people in style-ref.jpg: head about 1/7 to 1/8 of total body height, long legs, slim realistic adult bodies, normal-sized heads. NOT chibi, NOT cartoon, NOT big heads, NOT short stubby bodies.
+STYLE: look at style-ref.jpg in this folder and follow its illustration style exactly — soft hand-painted storybook look, warm ochre / sage green / cream palette, gentle shading, no thick black outlines, no webtoon or anime faces, no photorealism. People = the SAME two people as in style-ref.jpg (same faces, hair and clothes: wife in terracotta long dress, husband in cream shirt and navy trousers).
+COMPOSITION: the people fill the lower two-thirds; the top third is calm plain background (empty space for captions).
+SCENE: Inside a simple home. Husband and wife each pull hard on opposite ends of one rope (tug of war) between them, leaning back, both determined to win, both equally strong. Equal posture — neither is threatening or frightened, no violence. Mood: a stubborn power struggle between equals, slightly humorous, not scary.
+Save into this folder named exactly 1tug.jpg
