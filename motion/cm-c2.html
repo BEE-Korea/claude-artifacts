@@ -178,7 +178,7 @@ const TENT = (svg, x, y, w, col) => { const h = w * .72;
 const HUT = (svg, x, y, s, col) => [PATH(svg, `M${x - 60 * s} ${y} L${x - 60 * s} ${y - 70 * s} L${x} ${y - 120 * s} L${x + 60 * s} ${y - 70 * s} L${x + 60 * s} ${y} Z`, 7, col), PATH(svg, `M${x - 14 * s} ${y} L${x - 14 * s} ${y - 40 * s} L${x + 14 * s} ${y - 40 * s} L${x + 14 * s} ${y}`, 5, col)];
 const SCENES = {
  hook: { min: 13.3, tin: 'fade', lead: 1.0, build(sc, T) {
-  PIC(sc, T, 'bee-cm-title02_ko.jpg', 1.14, 1.0, '540px 1400px'); TOPFADE(sc, 820);
+  PIC(sc, T, 'bee-cm-title02_ko.jpg', 1.1, 1.0, '540px 1500px').style.top = '430px'; TOPFADE(sc, 820);  // 12/9 관리자 「잘리는 부분이 머리라서」
   BADGE(sc, S('h_t'), 170, T.o(0), 480);
   REF(sc, S('h_ref'), 270, T.o(.3), 360);
   const q = el(sc, HY(S('h_q')), 'top:360px;font-size:88px;font-weight:900;color:var(--navy)', 'c serif'); POP(q, T.p('부모를') - .3, .45);
@@ -250,7 +250,7 @@ const SCENES = {
   const tf = TOPFADE(sc, 640); tw(tf, th, .6, {o:[0,1]}, 'lin');
   up(el(sc, HY(S('p_end')), 'top:190px;font-size:76px;line-height:1.3;font-weight:900;color:var(--navy)', 'c serif'), th + .3);
  }},
- end: ENDSC('bee-cm-title02_ko.jpg', 46, -560)
+ end: ENDSC('bee-cm-title02_ko.jpg', 46, -230)
 };
 const ORDER = ['hook','meaning','story','honor','gospel','end'];
 

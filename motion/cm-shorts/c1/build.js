@@ -24,7 +24,8 @@ const HOUSE1 = (sc, x, y, col) => { const s = document.createElementNS(NS, 'svg'
   return [s, [PATH(s, 'M60 400 L60 190 L200 60 L340 190 L340 400 Z', 9, col), PATH(s, 'M170 400 L170 300 L230 300 L230 400', 7, col), PATH(s, 'M95 230 L145 230 L145 280 L95 280 Z', 6, col), PATH(s, 'M255 230 L305 230 L305 280 L255 280 Z', 6, col)]]; };
 const SCENES = {
  hook: { min: 14.6, tin: 'fade', lead: 1.0, build(sc, T) {
-  PIC(sc, T, 'bee-cm-title01_ko.jpg', 1.14, 1.0, '640px 1500px'); TOPFADE(sc, 860);
+  PIC(sc, T, 'bee-cm-title01_ko.jpg', 1.1, 1.0, '640px 1500px').style.top = '380px';
+  el(sc, '', `left:0;top:0;width:${W}px;height:560px;background:linear-gradient(180deg,var(--cream) 68%,rgba(249,247,244,0))`, 'abs'); TOPFADE(sc, 860);  // 그림 윗선이 흐림 속에 비치지 않게  // 12/9 관리자 「잘리는 부분이 머리라서」
   BADGE(sc, S('h_t'), 170, T.o(0), 480);
   const a = el(sc, HY(S('h_a')), 'top:290px;font-size:96px;line-height:1.25;font-weight:900;color:var(--navy)', 'c serif'); POP(a, T.p('결혼에도') - .3, .45);
   const t1 = T.p('설계도 없이') - .3, t2 = T.p('무너집니다') - .1, t3 = T.p('그런데') - .3;
@@ -87,6 +88,6 @@ const SCENES = {
   fade(el(sc, S('g_t'), 'left:370px;top:1365px;width:340px;background:var(--honey);color:#fff;font-size:34px', 'pill'), tg + .1, .3);
   QN(sc, 'g_q', 1450, 56, tg + .25);
  }},
- end: ENDSC('bee-cm-title01_ko.jpg', 54, -480)
+ end: ENDSC('bee-cm-title01_ko.jpg', 54, -330)
 };
 const ORDER = ['hook','red','lines','name','gospel','end'];
