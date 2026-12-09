@@ -10,6 +10,13 @@ const HY = s => s.replace(/<em>/g, '<em style="color:var(--honey)">');
 const HON = s => s.replace(/<em>/g, '<em style="color:var(--honey2)">');
 const PILL = (sc, txt, top, w, bg = 'var(--navy)', fs = 36) => el(sc, txt, `left:${(W - w) / 2}px;top:${top}px;width:${w}px;background:${bg};color:#fff;font-size:${fs}px`, 'pill');
 const LINES = s => s.split('<br>').length;
+/* 출처 두 줄 = 위에 어디서(학습서·성경 자리) · 아래에 무슨 말(“인용”·(풀이)). 데이터는 한 줄 그대로, 나누기는 여기서(12/9 관리자) */
+const SRC = s => {
+  const i = s.search(/[“(]/);
+  if (i <= 0) return `<span style="display:block">${s}</span>`;
+  const head = s.slice(0, i).replace(/\s*·\s*$/, '').trim();
+  return `<span style="display:block;font-size:24px">${head}</span><span style="display:block;margin-top:6px;color:var(--navy)">${s.slice(i)}</span>`;
+};
 /* 학습서 띠는 그림 아래쪽(-980px 부터 560px)을 보인다 — gal365/STYLE.md 「위 40% 비움 · 물건은 아래 절반」과 짝 */
 /* 말씀 글자 크기: 줄 수에 맞춘다(가로 잘림은 tools/check-clip.cjs 로 확인) */
 const VSIZE = n => n <= 3 ? 76 : n <= 4 ? 70 : n <= 5 ? 64 : n <= 6 ? 60 : 54;
@@ -64,8 +71,8 @@ const SCENES = {
   fade(PILL(sc, '오늘 한 걸음', 200, 360, 'var(--honey)', 40), T.o(0));
   const n = LINES(S('step'));
   up(el(sc, HY(S('step')), 'top:330px;font-size:64px;line-height:1.42;font-weight:900;color:var(--navy)', 'c serif'), Math.max(T.o(.4), T.p(S('step_at')) - .3));
-  /* 출처는 길면 저절로 두 줄 — 줄을 고르게(balance)·낱말 단위로(keep-all). 외톨이 줄은 check-stills 가 잡는다(12/9) */
-  fade(el(sc, S('step_src'), `top:${330 + n * 64 * 1.42 + 40}px;left:90px;right:90px;white-space:normal;text-wrap:balance;word-break:keep-all;font-size:26px;line-height:1.5;font-weight:700;color:var(--mute)`, 'c'), T.o(1));
+  /* 출처는 SRC 가 두 줄로(어디서/무슨 말). 인용이 길어 또 꺾이면 고르게(balance)·낱말 단위로(keep-all). 외톨이 줄은 check-stills 가 잡는다(12/9) */
+  fade(el(sc, SRC(S('step_src')), `top:${330 + n * 64 * 1.42 + 40}px;left:90px;right:90px;white-space:normal;text-wrap:balance;word-break:keep-all;font-size:26px;line-height:1.5;font-weight:700;color:var(--mute)`, 'c'), T.o(1));
  }},
  end: { min: 4.5, tin: 'fade', build(sc, T) {
   BG(sc, 'var(--cream)'); const f = FULL(sc, IMG('sky-full.jpg')); tw(f, T.o(0), T.len - .25, {s:[1.0,1.05]}, 'io');

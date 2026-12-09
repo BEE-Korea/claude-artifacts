@@ -2,6 +2,7 @@
 //   node motion/gal365/check-stills.cjs motion/g365-008.html /tmp/d8   → /tmp/d8-<장면>.png + JSON 한 줄
 //   JSON: over = 시간 넘침(엔진 overruns) · clip = 화면 옆/아래로 나간 글자 · 다른 것에 가려진 글자 · 외톨이 줄 (둘 다 [] 이어야 통과)
 // 반증(2026-12-09): 6일차 step_src 「…구원을 줄 수 없기에 복음이 / 아니다”」가 「외톨이 줄」로 잡힘(틀에 text-wrap:balance 넣기 전 판)
+//   출처를 두 블록(어디서/인용)으로 나눈 뒤: 부모는 건너뛰고 블록마다 잰다 — balance 를 잠깐 뺀 판에서 4일차 「…주인입니다”」가 잡힘
 // 반증(2026-12-08): 8일차 key 「누구를 기쁘게 하나 — 하나님인가, 사람인가」 한 줄(74px)이 옆으로 넘쳐
 //   「사람인가」가 잘린 판에서 clip 에 잡힘. <br> 로 나누자 아랫줄이 첫 상자에 가려짐 → 「가려짐」으로 잡힘
 //   (틀이 상자 위치를 760px 고정) → 틀이 핵심 문장 줄 수만큼 내린 판에서 [] . 엔진 overruns 는 이것을 못 본다(시간만 본다).
@@ -47,6 +48,7 @@ const [,, html, out] = process.argv;
       for (const e of document.querySelectorAll('#stage *')) {
         if (seen.has(e) || !e.textContent.trim() || getComputedStyle(e).whiteSpace.startsWith('nowrap')) continue;
         if ([...e.children].some(c => !['EM', 'B', 'I', 'SPAN', 'BR'].includes(c.tagName))) continue;
+    if ([...e.children].some(c => getComputedStyle(c).display === 'block')) continue; // 줄마다 블록이면 그 블록을 따로 잰다
         if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
         seen.add(e);
         const r = document.createRange(); r.selectNodeContents(e); const lines = {};
