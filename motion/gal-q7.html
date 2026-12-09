@@ -236,10 +236,12 @@ for (const id of ORDER) {
   if (spec.tin === 'fade') tw(sc, t0, .6, {o:[0,1]});
   if (spec.tin === 'wipe') { tw(sc, t0, .45, {x:[W, 0]}, 'out'); cue(t0, 'whoosh'); }
   if (spec.tin === 'cut') { tw(sc, t0, .3, {s:[1.06, 1]}, 'out'); cue(t0, 'swipe'); }
+  if (spec.tin === 'dip') { tw(sc, t0 + .001, .25, {o:[0, 0]}, 'lin'); tw(sc, t0 + .25, .45, {o:[0, 1]}); }  // 앞 장면이 먼저 사라지고 들어옴(글이 겹치지 않게 · 그삶 4편~ 12/9)
   spec.build(sc, T);
   const last = id === ORDER[ORDER.length - 1];
   if (!last) { const nx = SCENES[ORDER[ORDER.indexOf(id) + 1]].tin;
     if (nx === 'cut') tw(sc, t0 + len - XF, .2, {o:[1,0]}, 'lin');
+    else if (nx === 'dip') tw(sc, t0 + len - XF, .3, {o:[1,0]}, 'out');
     else if (nx === 'slide') tw(sc, t0 + len - XF, .5, {o:[1,0], x:[0, SHORT ? 0 : -140], y:[0, SHORT ? -140 : 0]}, 'in');
     else tw(sc, t0 + len - XF, .5, {o:[1,0], s:[1, 1.03]}, 'in');
     t0 += len - XF; } else t0 += len;
