@@ -209,7 +209,8 @@ const SCENES = {
   fade(PILL(sc, '오늘 한 걸음', 200, 360, 'var(--honey)', 40), T.o(0));
   const n = LINES(S('step'));
   up(el(sc, HY(S('step')), 'top:330px;font-size:64px;line-height:1.42;font-weight:900;color:var(--navy)', 'c serif'), Math.max(T.o(.4), T.p(S('step_at')) - .3));
-  fade(el(sc, S('step_src'), `top:${330 + n * 64 * 1.42 + 40}px;left:90px;right:90px;white-space:normal;font-size:26px;line-height:1.5;font-weight:700;color:var(--mute)`, 'c'), T.o(1));
+  /* 출처는 길면 저절로 두 줄 — 줄을 고르게(balance)·낱말 단위로(keep-all). 외톨이 줄은 check-stills 가 잡는다(12/9) */
+  fade(el(sc, S('step_src'), `top:${330 + n * 64 * 1.42 + 40}px;left:90px;right:90px;white-space:normal;text-wrap:balance;word-break:keep-all;font-size:26px;line-height:1.5;font-weight:700;color:var(--mute)`, 'c'), T.o(1));
  }},
  end: { min: 4.5, tin: 'fade', build(sc, T) {
   BG(sc, 'var(--cream)'); const f = FULL(sc, IMG('sky-full.jpg')); tw(f, T.o(0), T.len - .25, {s:[1.0,1.05]}, 'io');
@@ -222,8 +223,8 @@ const SCENES = {
   fade(el(sc, S('book_line'), 'top:600px;font-size:38px;font-weight:700;color:var(--mute)', 'c'), T.o(.6));
   up(el(sc, S('next'), `left:${(W - 560) / 2}px;top:700px;width:560px;background:#fff;color:var(--navy);font-size:40px;box-shadow:0 8px 24px rgba(30,58,95,.12)`, 'pill'), T.o(.9));
   up(el(sc, '<img src="bee-logo.png" alt="" style="width:100%">', `left:${W / 2 - 150}px;top:850px;width:300px`, 'abs'), T.o(1.1), .5);
-  /* 주 1회(7일째마다) 소그룹 안내 — group 이 있는 날만 */
-  if (S('group')) up(el(sc, HY(S('group')), 'top:1010px;font-size:36px;line-height:1.45;font-weight:700;color:var(--navy)', 'c'), T.o(1.4));
+  /* 주 1회(7일째마다) 소그룹 안내 — group 이 있는 날만 · 밝은 하늘 위라 흰 상자(12/9 — 주황 글자가 안 읽힘) */
+  if (S('group')) up(el(sc, HY(S('group')), 'left:110px;top:1000px;width:860px;padding:22px 24px;background:rgba(255,255,255,.92);border-radius:28px;box-shadow:0 8px 24px rgba(30,58,95,.12);font-size:36px;line-height:1.45;font-weight:700;color:var(--navy)', 'c'), T.o(1.4));
  }}
 };
 const ORDER = ['hook', 'verse', 'book', 'reflect', 'step', 'end'];

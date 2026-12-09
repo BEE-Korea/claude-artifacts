@@ -1,6 +1,7 @@
 // 복음과 365일 — 장면마다 끝 무렵 정지 화면을 찍고, 글자가 화면 밖으로 나갔는지 검사한다.
 //   node motion/gal365/check-stills.cjs motion/g365-008.html /tmp/d8   → /tmp/d8-<장면>.png + JSON 한 줄
-//   JSON: over = 시간 넘침(엔진 overruns) · clip = 화면 옆/아래로 나간 글자 · 다른 것에 가려진 글자 (둘 다 [] 이어야 통과)
+//   JSON: over = 시간 넘침(엔진 overruns) · clip = 화면 옆/아래로 나간 글자 · 다른 것에 가려진 글자 · 외톨이 줄 (둘 다 [] 이어야 통과)
+// 반증(2026-12-09): 6일차 step_src 「…구원을 줄 수 없기에 복음이 / 아니다”」가 「외톨이 줄」로 잡힘(틀에 text-wrap:balance 넣기 전 판)
 // 반증(2026-12-08): 8일차 key 「누구를 기쁘게 하나 — 하나님인가, 사람인가」 한 줄(74px)이 옆으로 넘쳐
 //   「사람인가」가 잘린 판에서 clip 에 잡힘. <br> 로 나누자 아랫줄이 첫 상자에 가려짐 → 「가려짐」으로 잡힘
 //   (틀이 상자 위치를 760px 고정) → 틀이 핵심 문장 줄 수만큼 내린 판에서 [] . 엔진 overruns 는 이것을 못 본다(시간만 본다).
@@ -39,6 +40,19 @@ const [,, html, out] = process.argv;
             if (!hit && covered(q.left + q.width * fx, q.top + q.height * fy)) hit = true;
           if (hit) { res.push('가려짐 ' + txt.slice(0, 20)); break; }
         }
+      }
+      // 외톨이 줄: 저절로 줄바꿈되는 글(white-space 가 nowrap 이 아닌 것)에서 마지막 줄이 가장 긴 줄의 40% 밑이면
+      // 낱말 한두 개만 다음 줄로 넘어간 것 — 「…복음이 / 아니다”」(12/9 관리자 스크린샷). <br> 로 나눈 줄은 nowrap 이라 보지 않는다.
+      const seen = new Set();
+      for (const e of document.querySelectorAll('#stage *')) {
+        if (seen.has(e) || !e.textContent.trim() || getComputedStyle(e).whiteSpace.startsWith('nowrap')) continue;
+        if ([...e.children].some(c => !['EM', 'B', 'I', 'SPAN', 'BR'].includes(c.tagName))) continue;
+        if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        seen.add(e);
+        const r = document.createRange(); r.selectNodeContents(e); const lines = {};
+        for (const q of r.getClientRects()) if (q.width >= 1) { const k = Math.round(q.top / 8); lines[k] = (lines[k] || 0) + q.width; }
+        const ws = Object.keys(lines).sort((a, b) => a - b).map(k => lines[k]);
+        if (ws.length >= 2 && ws[ws.length - 1] < 0.4 * Math.max(...ws)) res.push('외톨이 줄 ' + e.textContent.trim().slice(-16));
       }
       return res;
     });

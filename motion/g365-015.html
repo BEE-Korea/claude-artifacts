@@ -205,7 +205,8 @@ const SCENES = {
   fade(PILL(sc, '오늘 한 걸음', 200, 360, 'var(--honey)', 40), T.o(0));
   const n = LINES(S('step'));
   up(el(sc, HY(S('step')), 'top:330px;font-size:64px;line-height:1.42;font-weight:900;color:var(--navy)', 'c serif'), Math.max(T.o(.4), T.p(S('step_at')) - .3));
-  fade(el(sc, S('step_src'), `top:${330 + n * 64 * 1.42 + 40}px;left:90px;right:90px;white-space:normal;font-size:26px;line-height:1.5;font-weight:700;color:var(--mute)`, 'c'), T.o(1));
+  /* 출처는 길면 저절로 두 줄 — 줄을 고르게(balance)·낱말 단위로(keep-all). 외톨이 줄은 check-stills 가 잡는다(12/9) */
+  fade(el(sc, S('step_src'), `top:${330 + n * 64 * 1.42 + 40}px;left:90px;right:90px;white-space:normal;text-wrap:balance;word-break:keep-all;font-size:26px;line-height:1.5;font-weight:700;color:var(--mute)`, 'c'), T.o(1));
  }},
  end: { min: 4.5, tin: 'fade', build(sc, T) {
   BG(sc, 'var(--cream)'); const f = FULL(sc, IMG('sky-full.jpg')); tw(f, T.o(0), T.len - .25, {s:[1.0,1.05]}, 'io');
