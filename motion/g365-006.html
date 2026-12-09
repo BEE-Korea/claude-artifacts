@@ -90,7 +90,7 @@ const STR = { ko: {
  "step": "“이것까지 해야 받아 주신다”<br>붙들던 조건 하나를<br><em>십자가 앞에</em> 내려놓기",
  "step_src": "학습서 갈라디아서 3과 질문 21 · “이 잘못된 가르침은 구원을 줄 수 없기에 복음이 아니다”",
  "step_at": "이것까지",
- "img": "fork-full.jpg",
+ "img": "stream-full.jpg",
  "next": "내일 · 갈라디아서 1:8-9",
  "reflect_label": "오늘의 물음",
  "day": 6,
@@ -222,8 +222,8 @@ const SCENES = {
   fade(el(sc, S('book_line'), 'top:600px;font-size:38px;font-weight:700;color:var(--mute)', 'c'), T.o(.6));
   up(el(sc, S('next'), `left:${(W - 560) / 2}px;top:700px;width:560px;background:#fff;color:var(--navy);font-size:40px;box-shadow:0 8px 24px rgba(30,58,95,.12)`, 'pill'), T.o(.9));
   up(el(sc, '<img src="bee-logo.png" alt="" style="width:100%">', `left:${W / 2 - 150}px;top:850px;width:300px`, 'abs'), T.o(1.1), .5);
-  /* 주 1회(7일째마다) 소그룹 안내 — group 이 있는 날만 */
-  if (S('group')) up(el(sc, HY(S('group')), 'top:1010px;font-size:36px;line-height:1.45;font-weight:700;color:var(--navy)', 'c'), T.o(1.4));
+  /* 주 1회(7일째마다) 소그룹 안내 — group 이 있는 날만 · 밝은 하늘 위라 흰 상자(12/9 — 주황 글자가 안 읽힘) */
+  if (S('group')) up(el(sc, HY(S('group')), 'left:110px;top:1000px;width:860px;padding:22px 24px;background:rgba(255,255,255,.92);border-radius:28px;box-shadow:0 8px 24px rgba(30,58,95,.12);font-size:36px;line-height:1.45;font-weight:700;color:var(--navy)', 'c'), T.o(1.4));
  }}
 };
 const ORDER = ['hook', 'verse', 'book', 'reflect', 'step', 'end'];
