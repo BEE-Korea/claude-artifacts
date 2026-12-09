@@ -58,9 +58,11 @@ def main():
                         tts.gemini(voice, text, wav, "")
                         break
                     except urllib.error.HTTPError as e:
+                        body = e.read()[:400].decode("utf-8", "replace") if hasattr(e, "read") else ""
                         if e.code != 429 or n == 5:
+                            print(f"  {sid}: {e.code} {body}", flush=True)  # 하루 한도(PerDay)인지 분당 한도인지 알게 (12/9)
                             raise
-                        print(f"  {sid}: 429 — 45초 뒤 다시 ({n + 1}/5)", flush=True)
+                        print(f"  {sid}: 429 — 45초 뒤 다시 ({n + 1}/5) {body[:160]}", flush=True)
                         time.sleep(45)
             else:
                 tts.edge(voice, text, wav, "+0%")
