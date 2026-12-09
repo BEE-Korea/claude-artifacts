@@ -42,7 +42,7 @@ const SCENES = {
   [0, 1, 2].forEach(i => { tw(bp.tb, tq + .6 + i * .5, .25, {o:[1, .25]}, 'lin'); tw(bp.tb, tq + .85 + i * .5, .25, {o:[.25, 1]}, 'lin'); });
   OUT(e, T.p('누구') - .25, .2);
   const f = el(sc, HY('<em>' + S('h_f') + '</em>'), 'top:1360px;font-size:96px;font-weight:900', 'c serif'); POP(f, T.p('누구') - .2, .45);
-  cue(T.o(T.len - XF), 'break');
+  // 12/9 관리자 「배경이 사라졌다가 다시 나타나니 끊어지는 것처럼」 → 답 직전 정적(break) 뺌
  }},
  red: { min: 7, tin: 'cut', build(sc, T) {
   BG(sc, 'var(--cream)');
