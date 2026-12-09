@@ -6,7 +6,7 @@ SEND=/home/beekorea/scripts/telegram-send.py
 LOG=/home/beekorea/claude-artifacts/motion/cm-shorts/draw-queue.log
 while :; do
   left=0
-  for p in agy-c[4-9]/prompt-*.txt agy-c3/prompt-*.txt; do  # 3편 clear 는 덤이라 맨 뒤
+  for p in agy-c5/prompt-*.txt agy-c4/prompt-*.txt agy-c3/prompt-*.txt agy-c2/prompt-*.txt; do  # 12/10 관리자 「그림들 비율좀 맞춰라」 → 8등신으로 다시
     d=$(dirname "$p"); n=$(basename "$p" .txt); n=${n#prompt-}
     [ -f "$d/$n.jpg" ] && continue
     left=$((left+1))
@@ -17,6 +17,7 @@ while :; do
     echo "$(date '+%F %T') ⚠️ $d/$n 실패(한도 아님)" >> $LOG
   done
   [ $left -eq 0 ] && { python3 $SEND --alert ok 결혼쇼츠 "agy 그림 줄 끝" --detail "$(tail -5 $LOG)"; exit 0; }
-  if [ "$(date +%H%M)" -ge 0730 ] && [ "$(date +%H%M)" -lt 2300 ]; then python3 $SEND --alert yellow 결혼쇼츠 "agy 그림 $left 장 남음 — 한도" --todo "관리자 확인 뒤 다시" --detail "$(tail -5 $LOG)"; exit 1; fi
+  # 12/10 관리자 「추천대로 가는데」 — 낮에도 멈추지 않고 한도가 풀릴 때까지 20분마다 다시(처음 막힐 때 한 번만 알림)
+  [ -z "$TOLD" ] && { python3 $SEND --alert yellow 결혼쇼츠 "agy 그림 한도 — $left 장 남음, 20분마다 다시 시도" --detail "$(tail -3 $LOG)"; TOLD=1; }
   sleep 1200
 done

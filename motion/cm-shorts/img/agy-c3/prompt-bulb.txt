@@ -1,0 +1,4 @@
+Generate exactly 1 illustration (use your image generation tool once). Square 1:1 (1024x1024). NO text, letters, numbers or logos.
+STYLE: a realistic PAINTED still life (traditional oil / gouache, soft brushwork, natural side light and real shadow, NO ink outlines, NO flat colors, NOT cartoon, NOT clip art), warm cream background, palette like style-ref.jpg in this folder.
+SCENE: A single round clear incandescent light bulb with a brass screw base, lying on a warm cream surface, centered, filling about 60% of the frame.
+Save into this folder named exactly bulb.jpg

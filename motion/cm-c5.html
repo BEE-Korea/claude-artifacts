@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>그리스도인의 결혼 — 하나님의 설계도대로 5</title>
-<meta name="description" content="그리스도인의 결혼 — 하나님의 설계도대로 5편 「부부 싸움, 결국 누가 이기느냐의 싸움일까요?」 — 화면 글 cm-shorts/c5/scenes.js · 장면 c5/build.js + common.js · 기획 cm-shorts/round1/추천안-2차.md (bee-intro 엔진)">
+<meta name="description" content="그리스도인의 결혼 — 하나님의 설계도대로 5편 「부부 싸움, 결국 누가 이기느냐의 싸움일까요?」 2판 — 회화풍 그림 · 「이제 지배는」 다시 녹음 — 화면 글 cm-shorts/c5/scenes.js · 장면 c5/build.js + common.js · 기획 cm-shorts/round1/추천안-2차.md (bee-intro 엔진)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=block" rel="stylesheet">
@@ -170,7 +170,7 @@ const PIC = (sc, T, src, s0 = 1.12, s1 = 1.0, org = '540px 1300px') => { BG(sc, 
 /* 남색 인용 장면 한 줄 */
 const QN = (sc, k, top, fs, t) => { const e = el(sc, HON(S(k)), `top:${top}px;font-size:${fs}px;line-height:1.45;font-weight:900;color:#fff`, 'c serif'); tw(e, t, .5, {o:[0,1], s:[1.06,1]}, 'out'); cue(t, 'pop'); return e; };
 const QC = (sc, k, top, fs, t) => { const e = el(sc, HY(S(k)), `top:${top}px;font-size:${fs}px;line-height:1.45;font-weight:900;color:var(--navy)`, 'c serif'); up(e, t); return e; };
-/* 5편 장면 — 공통 도구는 cm-shorts/common.js · 새 그림은 img/agy-c5/(1tug · 2talk · 3pray — 어른 몸 비율 · 표지 부부) */
+/* 5편 장면 — 공통 도구는 cm-shorts/common.js · 새 그림은 img/agy-c5/(1tug · 2talk — 어른 몸 비율 · 표지 부부) */
 const SCENES = {
  hook: { min: 10, tin: 'fade', lead: 1.0, build(sc, T) {
   const pc = PIC(sc, T, 'bee-cm-title7-8_ko.jpg', 1.1, 1.0, '540px 1500px'); pc.style.top = '560px'; TOPFADE(sc, 860);
@@ -218,9 +218,9 @@ const SCENES = {
  }},
  gospel: { min: 10, tin: 'cut', build(sc, T) {
   BG(sc, 'var(--cream)');
-  const f = FULL(sc, IMG + 'agy-c5/3pray.jpg'); tw(f, T.o(0), T.len - .25, {s:[1.08,1]}, 'out');
+  const f = FULL(sc, IMG + 'bee-cm-title7-8_ko.jpg'); f.style.top = '420px'; f.style.transformOrigin = '640px 1300px'; tw(f, T.o(0), T.len - .25, {s:[1.08,1]}, 'out');  // agy 그림 한도 아끼려 표지 다시 씀
   TOPFADE(sc, 660);
-  const a = el(sc, HY(S('g_a')), 'top:200px;font-size:60px;line-height:1.4;font-weight:900;color:var(--navy)', 'c serif'); POP(a, T.o(.05), .4);
+  const a = el(sc, HY(S('g_a')), 'top:200px;font-size:54px;line-height:1.4;font-weight:900;color:var(--navy)', 'c serif'); POP(a, T.o(.05), .4);
   const tb = T.p('그 사랑을') - .3;
   OUT(a, tb, .25);
   fade(el(sc, S('g_b'), 'left:340px;top:190px;width:400px;background:var(--honey);color:#fff;font-size:40px', 'pill'), tb + .1, .3);
