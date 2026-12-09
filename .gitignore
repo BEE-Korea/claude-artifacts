@@ -25,6 +25,11 @@ motion/cl-shorts/plan/
 motion/cl-shorts/round*/
 motion/cl-shorts/img/
 motion/cl-shorts/out/
+motion/cm-shorts/material/
+motion/cm-shorts/plan/
+motion/cm-shorts/round*/
+motion/cm-shorts/img/
+motion/cm-shorts/out/
 # 복음과 365일 묵상 쇼츠(12/8): 학습서 본문·개역개정·의논 글·완성 영상은 공개 저장소에 올리지 않는다(VM 에만)
 motion/gal365/material/
 motion/gal365/plan/
