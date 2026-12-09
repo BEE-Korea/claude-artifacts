@@ -45,7 +45,7 @@ const SCENES = {
   POP(el(sc, HY(S('w_t')), 'top:200px;font-size:80px;line-height:1.3;font-weight:900;color:var(--navy)', 'c serif'), tw1, .45); cue(tw1, 'whoosh');
   fade(el(sc, S('w_src'), 'top:1600px;font-size:32px;font-weight:700;color:var(--mute)', 'c'), tw1 + .4);
  }},
- define: { min: 8, tin: 'cut', build(sc, T) {
+ define: { min: 14.8, tin: 'cut', build(sc, T) {
   BG(sc, 'var(--cream)');
   BADGE(sc, S('d_t'), 170, T.o(.1), 560);
   const card = el(sc, HY(S('d_q')), 'left:60px;top:270px;width:960px;padding:40px 0;border-radius:30px;background:#fff;font-size:60px;line-height:1.45;font-weight:900;color:var(--navy);text-align:center;box-shadow:0 8px 24px rgba(30,58,95,.15)', 'abs serif');
@@ -57,14 +57,13 @@ const SCENES = {
   const tu = el(sc, `<img src="${IMG}agy-c3/tubeonly.jpg" alt="" style="width:100%;display:block">`, 'left:90px;top:840px;width:240px;height:240px;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 6px 18px rgba(30,58,95,.14)', 'abs');
   tw(tu, ty, .35, {o:[0,1], s:[.7,1]}, 'back');
   POP(el(sc, S('d_4'), 'left:350px;top:905px;width:640px;font-size:74px;font-weight:900;color:#c0392b;text-align:left', 'abs serif'), ty + .1); cue(ty + .1, 'pop');
-  // 5. 자각 · 6. 다시 말함 — 백열전구(agy 그림) · 웃는 두 사람 그림(clear.jpg)은 그림 한도가 풀리면(12/10 새벽) 다시
+  // 5. 자각 · 6. 다시 말함 — 웃는 두 사람(agy clear.jpg · 12/10 새벽 그림 한도 풀린 뒤 그림)
   const tx = T.p('아,') - .2;
-  const bu = el(sc, `<img src="${IMG}agy-c3/bulb.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`, 'left:290px;top:1130px;width:500px;height:500px;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 10px 28px rgba(30,58,95,.16)', 'abs');
-  tw(bu, tx, .45, {o:[0,1], s:[.6,1]}, 'back'); cue(tx, 'whoosh');
-  POP(el(sc, S('d_5'), 'left:150px;top:1180px;width:140px;font-size:170px;font-weight:900;color:#c0392b;text-align:center', 'abs serif'), tx + .15, .4);
-  const tz = T.p('백열전구요') - .2;
-  POP(el(sc, S('d_6'), 'left:290px;top:1680px;width:500px;background:var(--navy);color:#fff;font-size:56px;padding:20px 0', 'pill'), tz); cue(tz, 'pop');
-  fade(el(sc, S('d_src'), 'top:1830px;font-size:28px;font-weight:700;color:var(--mute)', 'c'), tz + .4);
+  const fc = FULL(sc, IMG + 'agy-c3/clear.jpg'); fc.style.opacity = 0; tw(fc, tx, .45, {o:[0,1], s:[1.08,1]}, 'out'); cue(tx, 'whoosh');
+  const tf = TOPFADE(sc, 760); tf.style.opacity = 0; tw(tf, tx, .45, {o:[0,1]}, 'lin');
+  const tz = T.p('백열전구요') - .3;
+  POP(el(sc, HY(S('d_6')), 'top:300px;font-size:96px;font-weight:900;color:var(--navy)', 'c serif'), tz, .45); cue(tz, 'pop');
+  fade(el(sc, S('d_src'), 'top:460px;font-size:30px;font-weight:700;color:var(--mute)', 'c'), tz + .4);
  }},
  heart: { min: 7, tin: 'cut', build(sc, T) {
   BG(sc, 'var(--cream)');

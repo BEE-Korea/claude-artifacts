@@ -8,7 +8,7 @@ const SCENES = {
   // 묻어두기 — 학습서 그림 왼쪽 절반(돌아선 두 사람)
   const t1 = T.p('학습서에') - .3;
   const cov = el(sc, '', `left:0;top:0;width:${W}px;height:${H}px;background:var(--cream)`, 'abs'); tw(cov, t1, .3, {o:[0,1]}, 'lin'); OUT(q, t1, .2);
-  const bx = el(sc, `<img src="${IMG}bee-cm-stuffdump_ko.png" alt="" style="width:200%;display:block">`, 'left:160px;top:640px;width:760px;height:960px;overflow:hidden;border-radius:30px;background:#fff;box-shadow:0 8px 24px rgba(30,58,95,.12)', 'abs');
+  const bx = el(sc, `<img src="${IMG}bee-cm-stuffdump_ko.png" alt="" style="width:215%;display:block">`, 'left:160px;top:640px;width:760px;height:960px;overflow:hidden;border-radius:30px;background:#fff;box-shadow:0 8px 24px rgba(30,58,95,.12)', 'abs');
   tw(bx, t1 + .1, .45, {o:[0,1], y:[50,0]}, 'out'); cue(t1 + .1, 'whoosh');
   POP(el(sc, S('h_bury'), 'left:390px;top:560px;width:300px;background:var(--navy);color:#fff;font-size:44px', 'pill'), t1 + .3);
   const ts = T.p('영적') - .2;
@@ -56,7 +56,7 @@ const SCENES = {
   const tc = T.p('먼저 값없이') - .3; [rf, q1].forEach(e => OUT(e, tc, .25));
   fade(el(sc, S('g_c'), 'left:290px;top:1180px;width:500px;background:var(--honey);color:#fff;font-size:36px', 'pill'), tc + .2, .3);
   QN(sc, 'g_q2', 1280, 60, tc + .3);
-  fade(el(sc, S('g_t'), 'top:1530px;font-size:32px;font-weight:700;color:rgba(255,255,255,.7)', 'c'), tc + .7);
+  fade(el(sc, S('g_t'), 'top:1600px;font-size:32px;font-weight:700;color:rgba(255,255,255,.7)', 'c'), tc + .7);
  }},
  end: (() => { const e = ENDSC('bee-cm-title06_v3.jpg', 62, -120); const b0 = e.build;
    e.build = (sc, T) => { b0(sc, T); fade(el(sc, S('q_s'), 'top:560px;font-size:32px;line-height:1.4;font-weight:700;color:var(--mute)', 'c'), T.o(1.0)); }; return e; })()
