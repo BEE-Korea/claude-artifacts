@@ -32,7 +32,7 @@ const SCENES = {
   OUT(a, t1, .2);
   const b = el(sc, S('h_b'), 'top:300px;font-size:70px;font-weight:900;color:var(--navy)', 'c serif'); up(b, t1 + .1, .4);
   const [hs, hp] = HOUSE1(sc, 340, 700, 'var(--navy)'); hp.forEach((p, i) => DRAW(p, t1 + .1 + i * .08, .5));
-  tw(hs, t2, .6, {r:[0, -28], y:[0, 160]}, 'in'); tw(hs, t2 + .35, .35, {o:[1, 0]}, 'lin'); cue(t2, 'break');
+  tw(hs, t2, .6, {r:[0, -28], y:[0, 160]}, 'in'); tw(hs, t2 + .35, .35, {o:[1, 0]}, 'lin'); cue(t2, 'whoosh');
   const c = el(sc, HY(S('h_c')), 'top:400px;font-size:96px;font-weight:900;color:var(--navy)', 'c serif'); POP(c, t2, .4);
   [b, c].forEach(e => OUT(e, t3, .25));
   const d = el(sc, S('h_d'), 'top:150px;font-size:54px;font-weight:900;color:var(--mute)', 'c serif'); tw(d, t3 + .1, .4, {o:[0,1], y:[40,0]});

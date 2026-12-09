@@ -151,7 +151,8 @@ def sfx(kind):
         return np.sin(2 * np.pi * 2200 * t) * np.exp(-t / .006) * .10
     if kind == 'boom':
         n = int(2.2 * SR); t = np.arange(n) / SR
-        return (np.sin(2 * np.pi * 55 * t) * np.exp(-t / .7) * .35 + bp_noise(n, 80, 900) * np.exp(-t / .35) * .05) * np.minimum(1, t / .01)
+        # 12/9 관리자 「중간에 갑자기 소리가 커지거나」 → .35 → .2 · 꼬리 .7 → .5초 · 시작을 .03초로 부드럽게
+        return (np.sin(2 * np.pi * 55 * t) * np.exp(-t / .5) * .2 + bp_noise(n, 80, 900) * np.exp(-t / .3) * .03) * np.minimum(1, t / .03)
     return np.zeros(1)
 
 
@@ -175,8 +176,10 @@ def main():
     win = int(.4 * SR)  # 낱말 사이 짧은 쉼은 이어 본다
     act = np.convolve(act, np.ones(win) / win, 'same') > .05
     duck = np.where(act, .32, 1.0)
-    duck = lfilter([1 - .99998], [1, -.99998], duck - 1) + 1  # 약 1초에 걸쳐 다시 올라온다
-    duck = np.minimum(duck, np.where(act, .32, 1.0))  # 말 시작 때는 바로 줄인다
+    # 말 사이 짧은 쉼에 음악이 확 올라와 「갑자기 커진다」(12/9 관리자) → 다시 올라오는 데 약 3초 · 쉼에서도 .7 까지만
+    duck = np.where(act, .32, .7)
+    duck = lfilter([1 - .999992], [1, -.999992], duck - .7) + .7
+    duck = np.minimum(duck, np.where(act, .32, .7))  # 말 시작 때는 바로 줄인다
     mL, mR = music(total)
     fade_in = np.minimum(1, np.arange(n) / (1.5 * SR))
     fade_out = np.clip((total - np.arange(n) / SR) / 3.0, 0, 1)
@@ -185,6 +188,8 @@ def main():
         if c['k'] == 'break':
             a0, a1 = int(max(0, c['t'] - .35) * SR), int(c['t'] * SR)
             g[a0:a1] *= np.linspace(1, 0, a1 - a0) ** 4 if a1 > a0 else 1
+            b1 = min(n, a1 + int(1.2 * SR))  # 뚝 끊겼다 바로 돌아오지 않게 1.2초에 걸쳐 다시 올린다(12/9 「끊어지는 것」)
+            g[a1:b1] *= np.linspace(0, 1, b1 - a1) ** 2
     L = mL[:n] * g + voice
     R = mR[:n] * g + voice
     # 효과음
