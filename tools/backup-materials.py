@@ -8,6 +8,7 @@ COMMON = ["tools/**", "motion/gal-q7.html", "motion/bee-logo.png"]
 SERIES = {
  "rom": ("로마서 쇼츠", "motion/rom-shorts/assemble.sh 또는 각 편 폴더의 assemble.sh", ["motion/rom-shorts/**", "motion/rom-*.*", "motion/audio/rom-*/**", "motion/subtitles/rom-*"]),
  "cl":  ("그리스도인의 삶 쇼츠", "bash motion/cl-shorts/assemble.sh N 「질문」 (1~3편은 각 편 폴더)", ["motion/cl-shorts/**", "motion/cl-*.*", "motion/audio/cl-*/**", "motion/subtitles/cl-*"]),
+ "cm":  ("그리스도인의 결혼 쇼츠", "bash motion/cm-shorts/assemble.sh N 「질문」 (한 편 통째로는 motion/cm-shorts/make.sh N 「질문」)", ["motion/cm-shorts/**", "motion/cm-*.*", "motion/audio/cm-*/**", "motion/subtitles/cm-*"]),
  "gal": ("갈라디아서 쇼츠", "motion/gal-qN.html 이 그대로 소스", ["motion/gal-shorts/**", "motion/gal-q*.*", "motion/audio/gal-*/**", "motion/subtitles/gal-*"]),
  "bee": ("BEE 소개 쇼츠", "motion/bee-intro.html 이 그대로 소스", ["motion/bee-intro.*", "motion/audio/bee-intro/**", "motion/subtitles/bee-intro*"]),
  "g365": ("복음과 365일 묵상 쇼츠", "motion/gal365 의 CLAUDE.md·plan 참고 (12/9 진행 중인 판)", ["motion/gal365/**", "motion/g365-*.*", "motion/audio/g365-*/**", "motion/subtitles/g365-*"]),
