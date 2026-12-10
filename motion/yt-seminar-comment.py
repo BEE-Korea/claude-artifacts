@@ -62,6 +62,16 @@ def main():
             stat["달았음"].append(vid); print(("(할 일) " if dry else "✅ ") + vid, t, flush=True)
     print(" · ".join(f"{k} {len(v)}" for k, v in stat.items()), f"/ 대상 {len(ids)}")
     if stat["공개 전"]: print("공개 전:", " ".join(stat["공개 전"]))
+    if "--timer" in sys.argv and not dry:  # 타이머로 돌 때: 새로 단 것은 「고정해 주세요」 알림 · 다 끝나면 타이머를 멈춘다
+        import subprocess
+        send = os.path.expanduser("~/scripts/telegram-send.py")
+        if stat["달았음"]:
+            subprocess.run(["python3", send, "--alert", "yellow", "유튜브", f"세미나 신청 댓글 {len(stat['달았음'])}편 달았음 — 고정해 주세요",
+                            "--todo", "유튜브 앱에서 영상 → 댓글 ⋮ → 고정",
+                            "--detail", "\n".join(f"https://youtube.com/shorts/{v}" for v in stat["달았음"])])
+        if not stat["공개 전"]:
+            subprocess.run(["systemctl", "--user", "stop", "yt-seminar-comment.timer"])
+            print("공개 전 0 — 타이머 멈춤")
 
 
 main()
