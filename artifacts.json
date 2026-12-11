@@ -147,6 +147,17 @@
       "date": "2026-08-30"
     },
     {
+      "icon": "🎓",
+      "group": "노하우 · How-to",
+      "title": "수료증 인쇄",
+      "kicker": "온누리 BEE Academy 수료증을 필요할 때 한 장씩",
+      "desc": "이름·과정·날짜를 넣으면 A4 가로 양면으로 뽑아 반으로 접는 수료증이 사람 수만큼 나옵니다. 복합기 여백·양면 설정 안내 포함.",
+      "path": "howto/certificate.html",
+      "visibility": "private",
+      "status": "current",
+      "date": "2026-12-11"
+    },
+    {
       "icon": "☁️",
       "group": "내부 · Internal",
       "title": "AWS 정리 작업 기록",
