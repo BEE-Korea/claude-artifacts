@@ -1,0 +1,1 @@
+{"permissions": {"allow": ["read_file", "list_dir", "list_directory", "grep_search", "find_by_name", "view_file", "codebase_search", "command"]}}

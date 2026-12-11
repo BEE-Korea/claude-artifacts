@@ -1,0 +1,105 @@
+start 2026. 12. 09. (수) 17:05:27 KST
+  hook       8.26초  말씀은 아는데, 막상 이 결정이 하나님의 뜻인지는, 알쏭달쏭합니다. 이 
+  sign      12.17초  그래서 표시를 찾습니다. 길이 열렸으니까, 마음도 편하니까. 그런데 바울
+  answer    11.73초  학습서의 답입니다. 열린 문은 하나님의 주권 안에서 온 기회이지만, 그 
+  steps     13.74초  그럼 어떻게 분별할까요? 먼저, 순종할 마음으로 성경이 말하는 바를 봅니
+  wisdom    14.55초  지혜가 부족하다면, 야고보서 일 장 오 절. 후히 주시고 꾸짖지 아니하시
+  end       11.13초  지금 내 갈림길에서, 표시 말고, 주님께 무엇부터 여쭤 볼까요? 그리스도
+→ /home/beekorea/claude-artifacts/motion/cl-c3.narr-ko.js · 합계 71.6초
+✅ hook 1.00 |  말씀은 아는데 막상 이 결정이 하나님의 뜻인지는 알쏭달쏭합니다. 이 길일까요? 저 길일까요?
+✅ sign 1.00 |  그래서 표시를 찾습니다. 길이 열렸으니까, 마음도 편하니까. 그런데 바울은 드로아에서 주 안에서 문이 열렸는데도 디도를 만나지 못해 마게도냐로 떠났습니다.
+✅ answer 1.00 |  학습서의 답입니다. 열린 문은 하나님의 주권 안에서 온 기회이지만 그 자체가 가라는 표시는 아닙니다. 또 그릇된 결정을 할 때도 내적인 평안을 가질 수 있습니다.
+✅ steps 1.00 |  그럼 어떻게 분별할까요? 먼저 순종할 마음으로 성경이 말하는 바를 봅니다. 그리고 기도하며 지혜로운 조언과 섭리, 상식, 성령님의 내적 증거에 귀 기울이고 믿음으로 내딛습니다.
+✅ wisdom 0.97 |  지혜가 부족하다면 야고보서 1장 5절 후히 주시고 꾸짖지 아니하시는 하나님께 구하라. 그리하면 주시리라. 그리고 우리는 성숙해질수록 하나님의 뜻을 분별하기 쉬워집니다.
+✅ end 1.00 |  지금 내 갈림길에서 표시 말고 주님께 무엇부터 여쭤볼까요? 그리스도인의 삶 영적 성숙을 향한 여행 학습서로 먼저 소그룹에서 함께
+→ motion/cl-c3.html
+  0/2264 장 (0초)
+  240/2264 장 (36초)
+  480/2264 장 (63초)
+  720/2264 장 (88초)
+  960/2264 장 (102초)
+  1200/2264 장 (115초)
+  1440/2264 장 (134초)
+  1680/2264 장 (147초)
+  1920/2264 장 (160초)
+  2160/2264 장 (174초)
+완료: /home/beekorea/claude-artifacts/motion/cl-shorts/out/cl-c3-ko-short.silent.mp4 (2265장, 75.47초, 182초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cl-shorts/out/cl-c3-ko-short.wav (75.8초 · 내레이션 6장면 · 효과음 30개)
+→ /home/beekorea/claude-artifacts/motion/cl-shorts/out/cl-c3-ko-short.mp4 (21M)
+✅ 텔레그램 전송 완료 — cl-c3-ko-short.mp4 (20589.5KB)
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 468, in _make_request
+    self._validate_conn(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1109, in _validate_conn
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 642, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 783, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/ssl_.py", line 471, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/ssl_.py", line 515, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1055, in _create
+    self.do_handshake()
+  File "/usr/lib/python3.12/ssl.py", line 1333, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:984: The handshake operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 845, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 472, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 791, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 492, in _make_request
+    raise new_e
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=conn.timeout)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 371, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=30)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/beekorea/scripts/telegram-send.py", line 180, in <module>
+    send(" ".join(args))
+  File "/home/beekorea/scripts/telegram-send.py", line 101, in send
+    resp = requests.post(
+           ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 532, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=30)
+✅ 텔레그램 전송 완료
+done 2026. 12. 09. (수) 17:10:44 KST

@@ -1,0 +1,887 @@
+== 1 20:48:20
+  hook       3.03초  결혼에도, 설계도가 있을까요?
+  build      6.95초  건축가는 설계도를 그립니다. 그대로 지으면 제 기능을 다하지만, 제멋대로
+  plan       9.13초  학습서는 말합니다. 결혼에도, 한 분의 완벽한 건축가가 계획하신 설계도가
+  ask        7.35초  그 설계도가 한 절에 담겨 있습니다. 창세기 이 장 이십사 절. 빈칸을 
+  answer     3.45초  떠나, 합하여, 한 몸.
+  three      9.45초  부모와의 관계를 바로 하고, 배우자에게 헌신하고, 하나 되는 목표로 함께
+  god       10.15초  그래서 부부가 관계하는 방식은, 두 사람만의 선택이 아니라 하나님과의 문
+  end       10.24초  우리 결혼에서, 또 내가 맺는 관계에서, 하나님의 계획과 같은 점, 다른
+→ /home/beekorea/claude-artifacts/motion/cm-c1.narr-ko.js · 합계 59.7초
+✅ hook 1.00 |  결혼에도 설계도가 있을까요?
+✅ build 1.00 |  건축가는 설계도를 그립니다. 그대로 지으면 제 기능을 다하지만 제멋대로 지으면 큰 재난이 됩니다.
+✅ plan 0.98 |  학습서는 말합니다. 결혼해도 한 분의 완벽한 건축가가 계획하신 설계도가 있다고. 그런데 그리스도인까지도 자기 뜻대로 짓곤 합니다.
+✅ ask 0.89 |  그 설계도가 한 절에 담겨 있습니다. 창세기 2장 24절, 빈칸을 채워보세요.
+✅ answer 1.00 |  떠나 합하여 한 몸.
+✅ three 1.00 |  부모와의 관계를 바로하고 배우자에게 헌신하고 하나되는 목표로 함께 나아가는 것. 학습서는 이것을 풍성한 결혼의 조건이라고 풉니다.
+✅ god 1.00 |  그래서 부부가 관계하는 방식은 두 사람만의 선택이 아니라 하나님과의 문제입니다. 그분의 선하신 뜻을 따를수록 결혼은 더 풍성해집니다.
+✅ end 1.00 |  우리 결혼에서 또 내가 맺는 관계에서 하나님의 계획과 같은 점, 다른 점은 무엇일까요? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께
+→ motion/cm-c1.html
+  0/1951 장 (0초)
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at /home/beekorea/claude-artifacts/tools/render-motion.cjs:47:28
+
+Node.js v22.23.4
+[in#0/image2pipe @ 0x5b085cf0ee40] Error during demuxing: Immediate exit requested
+[vost#0:0/libx264 @ 0x5b085cf1b7c0] Error submitting a packet to the muxer: Immediate exit requested
+[out#0/mp4 @ 0x5b085cf10f80] Error muxing a packet
+[out#0/mp4 @ 0x5b085cf10f80] Error writing trailer: Immediate exit requested
+[out#0/mp4 @ 0x5b085cf10f80] Error closing file: Immediate exit requested
+== 1 20:49:49
+  hook       3.03초  결혼에도, 설계도가 있을까요?
+  build      6.95초  건축가는 설계도를 그립니다. 그대로 지으면 제 기능을 다하지만, 제멋대로
+  plan       9.13초  학습서는 말합니다. 결혼에도, 한 분의 완벽한 건축가가 계획하신 설계도가
+  ask        7.35초  그 설계도가 한 절에 담겨 있습니다. 창세기 이 장 이십사 절. 빈칸을 
+  answer     3.45초  떠나, 합하여, 한 몸.
+  three      9.45초  부모와의 관계를 바로 하고, 배우자에게 헌신하고, 하나 되는 목표로 함께
+  god       10.15초  그래서 부부가 관계하는 방식은, 두 사람만의 선택이 아니라 하나님과의 문
+  end       10.24초  우리 결혼에서, 또 내가 맺는 관계에서, 하나님의 계획과 같은 점, 다른
+→ /home/beekorea/claude-artifacts/motion/cm-c1.narr-ko.js · 합계 59.7초
+✅ hook 1.00 |  결혼에도 설계도가 있을까요?
+✅ build 1.00 |  건축가는 설계도를 그립니다. 그대로 지으면 제 기능을 다하지만 제멋대로 지으면 큰 재난이 됩니다.
+✅ plan 0.98 |  학습서는 말합니다. 결혼해도 한 분의 완벽한 건축가가 계획하신 설계도가 있다고. 그런데 그리스도인까지도 자기 뜻대로 짓곤 합니다.
+✅ ask 0.89 |  그 설계도가 한 절에 담겨 있습니다. 창세기 2장 24절, 빈칸을 채워보세요.
+✅ answer 1.00 |  떠나 합하여 한 몸.
+✅ three 1.00 |  부모와의 관계를 바로하고 배우자에게 헌신하고 하나되는 목표로 함께 나아가는 것. 학습서는 이것을 풍성한 결혼의 조건이라고 풉니다.
+✅ god 1.00 |  그래서 부부가 관계하는 방식은 두 사람만의 선택이 아니라 하나님과의 문제입니다. 그분의 선하신 뜻을 따를수록 결혼은 더 풍성해집니다.
+✅ end 1.00 |  우리 결혼에서 또 내가 맺는 관계에서 하나님의 계획과 같은 점, 다른 점은 무엇일까요? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께
+→ motion/cm-c1.html
+  0/1993 장 (0초)
+  240/1993 장 (20초)
+  480/1993 장 (36초)
+  720/1993 장 (55초)
+  960/1993 장 (68초)
+  1200/1993 장 (86초)
+  1440/1993 장 (105초)
+  1680/1993 장 (117초)
+  1920/1993 장 (134초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.silent.mp4 (1994장, 66.44초, 140초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.wav (66.7초 · 내레이션 8장면 · 효과음 25개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.mp4 (14M)
+✅ 텔레그램 전송 완료 — cm-c1-ko-short.mp4 (14128.9KB)
+✅ 텔레그램 전송 완료
+done 1 20:53:24
+== 1 21:26:38
+  hook      11.40초  결혼에도 설계도가 있다고요? 설계도 없이 지은 건물은 무너집니다. 그런데
+  red        8.62초  한 분의 완벽한 건축가가 계획하신 원래의 설계도. 그런데 그리스도인까지도
+  lines      9.07초  원래 도면의 선은 셋입니다. 부모를 떠나고, 아내와 합하여, 둘이 한 몸
+  name      10.01초  이제 그 이름을 봅니다. 바울은 이 한 절을 두고 말합니다. 이 비밀이 
+  gospel     9.47초  결혼은, 교회를 위해 자신을 주신 그리스도의 사랑을 비추는 설계도입니다.
+  end       10.34초  내 결혼에서, 또 믿음의 관계에서, 하나님의 설계도와 닮은 점, 다시 그
+→ /home/beekorea/claude-artifacts/motion/cm-c1.narr-ko.js · 합계 58.9초
+✅ hook 0.98 |  결혼해도 설계도가 있다고요? 설계도 없이 지은 건물은 무너집니다. 그런데 이 설계도에는 부부 말고 다른 이름이 적혀 있습니다. 누구일까요?
+✅ red 1.00 |  한 분의 완벽한 건축가가 계획하신 원래의 설계도. 그런데 그리스도인까지도 그 설계도를 몰라 빨간 펜으로 고쳐짓곤 합니다.
+✅ lines 0.94 |  원래 도면에서는 셋입니다. 부모를 떠나고 아내와 합하여 둘이 한 몸을 이루는 것. 물론 결혼만이 의미 있는 관계는 아닙니다.
+✅ name 1.00 |  이제 그 이름을 봅니다. 바울은 이 한절을 두고 말합니다. 이 비밀이 크도다. 나는 그리스도와 교회에 대하여 말하노라.
+✅ gospel 0.98 |  결혼은 교회를 위해 자신을 주신 그리스도의 사랑을 비추는 설계도입니다. 그리고 우리 마음에 가장 깊은 갈망을 채우시는 분은 그리스도이십니다.
+✅ end 1.00 |  내 결혼에서 또 믿음의 관계에서 하나님의 설계도와 닮은 점, 다시 그려볼 점은 무엇일까요? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께
+→ motion/cm-c1.html
+  0/1934 장 (0초)
+  240/1934 장 (20초)
+  480/1934 장 (36초)
+  720/1934 장 (52초)
+  960/1934 장 (66초)
+  1200/1934 장 (83초)
+  1440/1934 장 (102초)
+  1680/1934 장 (122초)
+  1920/1934 장 (140초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.silent.mp4 (1935장, 64.45초, 141초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.wav (64.8초 · 내레이션 6장면 · 효과음 17개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c1-ko-short.mp4 (11601.3KB)
+✅ 텔레그램 전송 완료
+done 1 21:30:04
+== 1 21:32:45
+  hook      11.40초  결혼에도 설계도가 있다고요? 설계도 없이 지은 건물은 무너집니다. 그런데
+  red        8.62초  한 분의 완벽한 건축가가 계획하신 원래의 설계도. 그런데 그리스도인까지도
+  lines      9.07초  원래 도면의 선은 셋입니다. 부모를 떠나고, 아내와 합하여, 둘이 한 몸
+  name      10.01초  이제 그 이름을 봅니다. 바울은 이 한 절을 두고 말합니다. 이 비밀이 
+  gospel     9.47초  결혼은, 교회를 위해 자신을 주신 그리스도의 사랑을 비추는 설계도입니다.
+  end       10.34초  내 결혼에서, 또 믿음의 관계에서, 하나님의 설계도와 닮은 점, 다시 그
+→ /home/beekorea/claude-artifacts/motion/cm-c1.narr-ko.js · 합계 58.9초
+✅ hook 0.98 |  결혼해도 설계도가 있다고요? 설계도 없이 지은 건물은 무너집니다. 그런데 이 설계도에는 부부 말고 다른 이름이 적혀 있습니다. 누구일까요?
+✅ red 1.00 |  한 분의 완벽한 건축가가 계획하신 원래의 설계도. 그런데 그리스도인까지도 그 설계도를 몰라 빨간 펜으로 고쳐짓곤 합니다.
+✅ lines 0.94 |  원래 도면에서는 셋입니다. 부모를 떠나고 아내와 합하여 둘이 한 몸을 이루는 것. 물론 결혼만이 의미 있는 관계는 아닙니다.
+✅ name 1.00 |  이제 그 이름을 봅니다. 바울은 이 한절을 두고 말합니다. 이 비밀이 크도다. 나는 그리스도와 교회에 대하여 말하노라.
+✅ gospel 0.98 |  결혼은 교회를 위해 자신을 주신 그리스도의 사랑을 비추는 설계도입니다. 그리고 우리 마음에 가장 깊은 갈망을 채우시는 분은 그리스도이십니다.
+✅ end 1.00 |  내 결혼에서 또 믿음의 관계에서 하나님의 설계도와 닮은 점, 다시 그려볼 점은 무엇일까요? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께
+→ motion/cm-c1.html
+  0/1934 장 (0초)
+  240/1934 장 (20초)
+  480/1934 장 (36초)
+  720/1934 장 (51초)
+  960/1934 장 (65초)
+  1200/1934 장 (82초)
+  1440/1934 장 (101초)
+  1680/1934 장 (122초)
+  1920/1934 장 (139초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.silent.mp4 (1935장, 64.45초, 141초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.wav (64.8초 · 내레이션 6장면 · 효과음 17개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c1-ko-short.mp4 (11599.5KB)
+✅ 텔레그램 전송 완료
+done 1 21:36:11
+== 2 21:46:45
+  hook      10.38초  성경이 부모를 떠나라고 쓴 그때, 결혼한 아들은 아버지 집 바로 곁에 장
+  meaning    8.49초  학습서는 말합니다. 떠남은 이사만이 아닙니다. 사랑과 충성의 첫 자리가,
+  story      9.30초  그래서 따로 살아도 못 떠날 수 있고, 함께 살아도 떠날 수 있습니다. 
+  honor      9.03초  그럼 부모님 말씀은 이제 안 들어도 될까요? 성경은 말합니다. 네 부모를
+  gospel    14.86초  그래도 떠나기는 어렵습니다. 부모님 마음을 다칠까, 사랑을 잃을까 두렵습
+  end       13.09초  부모님께 이렇게 여쭤 보세요. 아버지, 어머니, 제가 두 분을 존경하고 
+→ /home/beekorea/claude-artifacts/motion/cm-c2.narr-ko.js · 합계 65.2초
+✅ hook 1.00 |  성경이 부모를 떠나라고 쓴 그때 결혼한 아들은 아버지 집 바로 곁에 장막을 치고 살았습니다. 그런데 왜 떠나라고 했을까요?
+✅ meaning 1.00 |  학습서는 말합니다. 떠남은 이사만이 아닙니다. 사랑과 충성의 첫자리가 부모에게서 배우자로 옮겨가는 것입니다.
+✅ story 1.00 |  그래서 따로 살아도 못 떠날 수 있고 함께 살아도 떠날 수 있습니다. 학습서의 한 부부는 집은 따로였지만 아직 떠나지 못했습니다.
+✅ honor 0.97 |  그럼 부모님 말씀은 이제 안 들어도 될까요? 성경은 말합니다. 내 부모를 공경하라. 떠남은 공경도 돌봄도 끝내지 않았습니다.
+✅ gospel 1.00 |  그래도 떠나기는 어렵습니다. 부모님 마음을 다칠까 사랑을 잃을까 두렵습니다. 그러나 그리스도 안에서 우리는 얻어낼 수 없기에 잃을 수도 없는 사랑을 받았습니다. 그 사랑 안에서 떠나고 또 공경합니다.
+✅ end 0.97 |  부모님께 이렇게 여쭤보세요. 아버지, 어머니, 제가 두 분을 존경하고 공경한다는 것을 아시죠? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c2.html
+  0/2113 장 (0초)
+  240/2113 장 (20초)
+  480/2113 장 (35초)
+  720/2113 장 (50초)
+  960/2113 장 (62초)
+  1200/2113 장 (74초)
+  1440/2113 장 (88초)
+  1680/2113 장 (106초)
+  1920/2113 장 (124초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.silent.mp4 (2114장, 70.42초, 138초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.wav (70.7초 · 내레이션 6장면 · 효과음 13개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c2-ko-short.mp4 (11938.4KB)
+✅ 텔레그램 전송 완료
+done 2 21:50:09
+== 1 21:53:02
+  hook      11.40초  결혼에도 설계도가 있다고요? 설계도 없이 지은 건물은 무너집니다. 그런데
+  red        8.62초  한 분의 완벽한 건축가가 계획하신 원래의 설계도. 그런데 그리스도인까지도
+  lines      9.07초  원래 도면의 선은 셋입니다. 부모를 떠나고, 아내와 합하여, 둘이 한 몸
+  name      10.01초  이제 그 이름을 봅니다. 바울은 이 한 절을 두고 말합니다. 이 비밀이 
+  gospel     9.47초  결혼은, 교회를 위해 자신을 주신 그리스도의 사랑을 비추는 설계도입니다.
+  end       10.34초  내 결혼에서, 또 믿음의 관계에서, 하나님의 설계도와 닮은 점, 다시 그
+→ /home/beekorea/claude-artifacts/motion/cm-c1.narr-ko.js · 합계 58.9초
+✅ hook 0.98 |  결혼해도 설계도가 있다고요? 설계도 없이 지은 건물은 무너집니다. 그런데 이 설계도에는 부부 말고 다른 이름이 적혀 있습니다. 누구일까요?
+✅ red 1.00 |  한 분의 완벽한 건축가가 계획하신 원래의 설계도. 그런데 그리스도인까지도 그 설계도를 몰라 빨간 펜으로 고쳐짓곤 합니다.
+✅ lines 0.94 |  원래 도면에서는 셋입니다. 부모를 떠나고 아내와 합하여 둘이 한 몸을 이루는 것. 물론 결혼만이 의미 있는 관계는 아닙니다.
+✅ name 1.00 |  이제 그 이름을 봅니다. 바울은 이 한절을 두고 말합니다. 이 비밀이 크도다. 나는 그리스도와 교회에 대하여 말하노라.
+✅ gospel 0.98 |  결혼은 교회를 위해 자신을 주신 그리스도의 사랑을 비추는 설계도입니다. 그리고 우리 마음에 가장 깊은 갈망을 채우시는 분은 그리스도이십니다.
+✅ end 1.00 |  내 결혼에서 또 믿음의 관계에서 하나님의 설계도와 닮은 점, 다시 그려볼 점은 무엇일까요? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께
+→ motion/cm-c1.html
+  0/1934 장 (0초)
+  240/1934 장 (19초)
+  480/1934 장 (35초)
+  720/1934 장 (50초)
+  960/1934 장 (64초)
+  1200/1934 장 (81초)
+  1440/1934 장 (100초)
+  1680/1934 장 (120초)
+  1920/1934 장 (137초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.silent.mp4 (1935장, 64.45초, 139초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.wav (64.8초 · 내레이션 6장면 · 효과음 16개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c1-ko-short.mp4 (11598.9KB)
+✅ 텔레그램 전송 완료
+done 1 21:56:23
+== 2 21:56:23
+  hook      10.38초  성경이 부모를 떠나라고 쓴 그때, 결혼한 아들은 아버지 집 바로 곁에 장
+  meaning    8.49초  학습서는 말합니다. 떠남은 이사만이 아닙니다. 사랑과 충성의 첫 자리가,
+  story      9.30초  그래서 따로 살아도 못 떠날 수 있고, 함께 살아도 떠날 수 있습니다. 
+  honor      9.03초  그럼 부모님 말씀은 이제 안 들어도 될까요? 성경은 말합니다. 네 부모를
+  gospel    14.86초  그래도 떠나기는 어렵습니다. 부모님 마음을 다칠까, 사랑을 잃을까 두렵습
+  end       13.09초  부모님께 이렇게 여쭤 보세요. 아버지, 어머니, 제가 두 분을 존경하고 
+→ /home/beekorea/claude-artifacts/motion/cm-c2.narr-ko.js · 합계 65.2초
+✅ hook 1.00 |  성경이 부모를 떠나라고 쓴 그때 결혼한 아들은 아버지 집 바로 곁에 장막을 치고 살았습니다. 그런데 왜 떠나라고 했을까요?
+✅ meaning 1.00 |  학습서는 말합니다. 떠남은 이사만이 아닙니다. 사랑과 충성의 첫자리가 부모에게서 배우자로 옮겨가는 것입니다.
+✅ story 1.00 |  그래서 따로 살아도 못 떠날 수 있고 함께 살아도 떠날 수 있습니다. 학습서의 한 부부는 집은 따로였지만 아직 떠나지 못했습니다.
+✅ honor 0.97 |  그럼 부모님 말씀은 이제 안 들어도 될까요? 성경은 말합니다. 내 부모를 공경하라. 떠남은 공경도 돌봄도 끝내지 않았습니다.
+✅ gospel 1.00 |  그래도 떠나기는 어렵습니다. 부모님 마음을 다칠까 사랑을 잃을까 두렵습니다. 그러나 그리스도 안에서 우리는 얻어낼 수 없기에 잃을 수도 없는 사랑을 받았습니다. 그 사랑 안에서 떠나고 또 공경합니다.
+✅ end 0.97 |  부모님께 이렇게 여쭤보세요. 아버지, 어머니, 제가 두 분을 존경하고 공경한다는 것을 아시죠? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c2.html
+  0/2113 장 (0초)
+  240/2113 장 (20초)
+  480/2113 장 (35초)
+  720/2113 장 (49초)
+  960/2113 장 (61초)
+  1200/2113 장 (73초)
+  1440/2113 장 (88초)
+  1680/2113 장 (105초)
+  1920/2113 장 (123초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.silent.mp4 (2114장, 70.42초, 136초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.wav (70.7초 · 내레이션 6장면 · 효과음 12개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c2-ko-short.mp4 (11934.1KB)
+✅ 텔레그램 전송 완료
+done 2 21:59:44
+== 3 22:10:37
+  hook      11.02초  말한 대로 사 왔는데, 왜 틀렸을까요? 진오의 부탁대로, 보람이는 전등을
+  words      7.35초  진오가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다.
+  define    13.02초  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이, 말하는 사람의 의도
+  heart      9.86초  전등도 이렇게 엇갈린다면, 마음은 어떨까요? 고개를 숙인 채 하는 말, 
+  gospel    15.29초  우리가 잘 듣지 못하는 것은, 이미 나의 세계로 가득 차 있기 때문입니다
+  end        8.89초  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아?
+→ /home/beekorea/claude-artifacts/motion/cm-c3.narr-ko.js · 합계 65.4초
+✅ hook 0.96 |  말한 대로 사왔는데 왜 틀렸을까요? 진호의 부탁대로 보람이는 전등을 사왔습니다. 그런데 진호는 만족스럽지 않았습니다.
+✅ words 0.98 |  진호가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다. 말은 같았지만 뜻은 달랐습니다.
+✅ define 0.98 |  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이 말하는 사람의 의도를 이해하도록 하는 것. 그래서 확인하는 질문이 필요합니다. 형광등이요? 아, 백열전고요?
+✅ heart 1.00 |  전등도 이렇게 엇갈린다면 마음은 어떨까요? 고개를 숙인 채 하는 말. 응, 잘 지내. 말만 듣고 지나치면 진짜 뜻을 놓칩니다.
+✅ gospel 1.00 |  우리가 잘 듣지 못하는 것은 이미 나의 세계로 가득 차 있기 때문입니다. 그러나 그리스도는 부인하고 떠난 제자들까지 끝까지 사랑하셨습니다. 그 조건 없는 사랑을 받은 우리는 귀 기울여 들음으로 그 사랑을 나타냅니다.
+✅ end 1.00 |  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c3.html
+  0/2080 장 (0초)
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at /home/beekorea/claude-artifacts/tools/render-motion.cjs:47:28
+
+Node.js v22.23.4
+[in#0/image2pipe @ 0x6310dc384e40] Error during demuxing: Immediate exit requested
+[vost#0:0/libx264 @ 0x6310dc38e0c0] Error submitting a packet to the muxer: Immediate exit requested
+[out#0/mp4 @ 0x6310dc386f80] Error muxing a packet
+[out#0/mp4 @ 0x6310dc386f80] Error writing trailer: Immediate exit requested
+[out#0/mp4 @ 0x6310dc386f80] Error closing file: Immediate exit requested
+== 3 22:16:25
+  hook      11.02초  말한 대로 사 왔는데, 왜 틀렸을까요? 진오의 부탁대로, 보람이는 전등을
+  words      7.35초  진오가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다.
+  define    13.02초  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이, 말하는 사람의 의도
+  heart      9.86초  전등도 이렇게 엇갈린다면, 마음은 어떨까요? 고개를 숙인 채 하는 말, 
+  gospel    15.29초  우리가 잘 듣지 못하는 것은, 이미 나의 세계로 가득 차 있기 때문입니다
+  end        8.89초  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아?
+→ /home/beekorea/claude-artifacts/motion/cm-c3.narr-ko.js · 합계 65.4초
+✅ hook 0.96 |  말한 대로 사왔는데 왜 틀렸을까요? 진호의 부탁대로 보람이는 전등을 사왔습니다. 그런데 진호는 만족스럽지 않았습니다.
+✅ words 0.98 |  진호가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다. 말은 같았지만 뜻은 달랐습니다.
+✅ define 0.98 |  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이 말하는 사람의 의도를 이해하도록 하는 것. 그래서 확인하는 질문이 필요합니다. 형광등이요? 아, 백열전고요?
+✅ heart 1.00 |  전등도 이렇게 엇갈린다면 마음은 어떨까요? 고개를 숙인 채 하는 말. 응, 잘 지내. 말만 듣고 지나치면 진짜 뜻을 놓칩니다.
+✅ gospel 1.00 |  우리가 잘 듣지 못하는 것은 이미 나의 세계로 가득 차 있기 때문입니다. 그러나 그리스도는 부인하고 떠난 제자들까지 끝까지 사랑하셨습니다. 그 조건 없는 사랑을 받은 우리는 귀 기울여 들음으로 그 사랑을 나타냅니다.
+✅ end 1.00 |  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c3.html
+  0/2080 장 (0초)
+  240/2080 장 (23초)
+  480/2080 장 (42초)
+  720/2080 장 (55초)
+  960/2080 장 (67초)
+  1200/2080 장 (88초)
+  1440/2080 장 (106초)
+  1680/2080 장 (118초)
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at /home/beekorea/claude-artifacts/tools/render-motion.cjs:47:28
+
+Node.js v22.23.4
+[in#0/image2pipe @ 0x57c55b61ce40] Error during demuxing: Immediate exit requested
+[vost#0:0/libx264 @ 0x57c55b6260c0] Error submitting a packet to the muxer: Immediate exit requested
+[out#0/mp4 @ 0x57c55b61ef80] Error muxing a packet
+[out#0/mp4 @ 0x57c55b61ef80] Error writing trailer: Immediate exit requested
+[out#0/mp4 @ 0x57c55b61ef80] Error closing file: Immediate exit requested
+== 3 22:25:10
+  hook      11.02초  말한 대로 사 왔는데, 왜 틀렸을까요? 진오의 부탁대로, 보람이는 전등을
+  words      7.35초  진오가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다.
+  define    13.02초  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이, 말하는 사람의 의도
+  heart      9.86초  전등도 이렇게 엇갈린다면, 마음은 어떨까요? 고개를 숙인 채 하는 말, 
+  gospel    15.29초  우리가 잘 듣지 못하는 것은, 이미 나의 세계로 가득 차 있기 때문입니다
+  end        8.89초  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아?
+→ /home/beekorea/claude-artifacts/motion/cm-c3.narr-ko.js · 합계 65.4초
+✅ hook 0.96 |  말한 대로 사왔는데 왜 틀렸을까요? 진호의 부탁대로 보람이는 전등을 사왔습니다. 그런데 진호는 만족스럽지 않았습니다.
+✅ words 0.98 |  진호가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다. 말은 같았지만 뜻은 달랐습니다.
+✅ define 0.98 |  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이 말하는 사람의 의도를 이해하도록 하는 것. 그래서 확인하는 질문이 필요합니다. 형광등이요? 아, 백열전고요?
+✅ heart 1.00 |  전등도 이렇게 엇갈린다면 마음은 어떨까요? 고개를 숙인 채 하는 말. 응, 잘 지내. 말만 듣고 지나치면 진짜 뜻을 놓칩니다.
+✅ gospel 1.00 |  우리가 잘 듣지 못하는 것은 이미 나의 세계로 가득 차 있기 때문입니다. 그러나 그리스도는 부인하고 떠난 제자들까지 끝까지 사랑하셨습니다. 그 조건 없는 사랑을 받은 우리는 귀 기울여 들음으로 그 사랑을 나타냅니다.
+✅ end 1.00 |  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c3.html
+  0/2080 장 (0초)
+  240/2080 장 (23초)
+  480/2080 장 (42초)
+  720/2080 장 (55초)
+  960/2080 장 (67초)
+  1200/2080 장 (87초)
+  1440/2080 장 (105초)
+  1680/2080 장 (118초)
+  1920/2080 장 (132초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.silent.mp4 (2081장, 69.33초, 143초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.wav (69.6초 · 내레이션 6장면 · 효과음 19개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.mp4 (18M)
+✅ 텔레그램 전송 완료 — cm-c3-ko-short.mp4 (18049.4KB)
+✅ 텔레그램 전송 완료
+done 3 22:28:42
+== 1 22:32:47
+  hook      11.40초  결혼에도 설계도가 있다고요? 설계도 없이 지은 건물은 무너집니다. 그런데
+  red        8.62초  한 분의 완벽한 건축가가 계획하신 원래의 설계도. 그런데 그리스도인까지도
+  lines      9.07초  원래 도면의 선은 셋입니다. 부모를 떠나고, 아내와 합하여, 둘이 한 몸
+  name      10.01초  이제 그 이름을 봅니다. 바울은 이 한 절을 두고 말합니다. 이 비밀이 
+  gospel     9.47초  결혼은, 교회를 위해 자신을 주신 그리스도의 사랑을 비추는 설계도입니다.
+  end       10.34초  내 결혼에서, 또 믿음의 관계에서, 하나님의 설계도와 닮은 점, 다시 그
+→ /home/beekorea/claude-artifacts/motion/cm-c1.narr-ko.js · 합계 58.9초
+✅ hook 0.98 |  결혼해도 설계도가 있다고요? 설계도 없이 지은 건물은 무너집니다. 그런데 이 설계도에는 부부 말고 다른 이름이 적혀 있습니다. 누구일까요?
+✅ red 1.00 |  한 분의 완벽한 건축가가 계획하신 원래의 설계도. 그런데 그리스도인까지도 그 설계도를 몰라 빨간 펜으로 고쳐짓곤 합니다.
+✅ lines 0.94 |  원래 도면에서는 셋입니다. 부모를 떠나고 아내와 합하여 둘이 한 몸을 이루는 것. 물론 결혼만이 의미 있는 관계는 아닙니다.
+✅ name 1.00 |  이제 그 이름을 봅니다. 바울은 이 한절을 두고 말합니다. 이 비밀이 크도다. 나는 그리스도와 교회에 대하여 말하노라.
+✅ gospel 0.98 |  결혼은 교회를 위해 자신을 주신 그리스도의 사랑을 비추는 설계도입니다. 그리고 우리 마음에 가장 깊은 갈망을 채우시는 분은 그리스도이십니다.
+✅ end 1.00 |  내 결혼에서 또 믿음의 관계에서 하나님의 설계도와 닮은 점, 다시 그려볼 점은 무엇일까요? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께
+→ motion/cm-c1.html
+  0/1934 장 (0초)
+  240/1934 장 (20초)
+  480/1934 장 (35초)
+  720/1934 장 (50초)
+  960/1934 장 (65초)
+  1200/1934 장 (84초)
+  1440/1934 장 (106초)
+  1680/1934 장 (128초)
+  1920/1934 장 (148초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.silent.mp4 (1935장, 64.45초, 150초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.wav (64.8초 · 내레이션 6장면 · 효과음 16개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c1-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c1-ko-short.mp4 (11564.4KB)
+✅ 텔레그램 전송 완료
+done 1 22:36:19
+== 2 22:36:19
+  hook      10.38초  성경이 부모를 떠나라고 쓴 그때, 결혼한 아들은 아버지 집 바로 곁에 장
+  meaning    8.49초  학습서는 말합니다. 떠남은 이사만이 아닙니다. 사랑과 충성의 첫 자리가,
+  story      9.30초  그래서 따로 살아도 못 떠날 수 있고, 함께 살아도 떠날 수 있습니다. 
+  honor      9.03초  그럼 부모님 말씀은 이제 안 들어도 될까요? 성경은 말합니다. 네 부모를
+  gospel    14.86초  그래도 떠나기는 어렵습니다. 부모님 마음을 다칠까, 사랑을 잃을까 두렵습
+  end       13.09초  부모님께 이렇게 여쭤 보세요. 아버지, 어머니, 제가 두 분을 존경하고 
+→ /home/beekorea/claude-artifacts/motion/cm-c2.narr-ko.js · 합계 65.2초
+✅ hook 1.00 |  성경이 부모를 떠나라고 쓴 그때 결혼한 아들은 아버지 집 바로 곁에 장막을 치고 살았습니다. 그런데 왜 떠나라고 했을까요?
+✅ meaning 1.00 |  학습서는 말합니다. 떠남은 이사만이 아닙니다. 사랑과 충성의 첫자리가 부모에게서 배우자로 옮겨가는 것입니다.
+✅ story 1.00 |  그래서 따로 살아도 못 떠날 수 있고 함께 살아도 떠날 수 있습니다. 학습서의 한 부부는 집은 따로였지만 아직 떠나지 못했습니다.
+✅ honor 0.97 |  그럼 부모님 말씀은 이제 안 들어도 될까요? 성경은 말합니다. 내 부모를 공경하라. 떠남은 공경도 돌봄도 끝내지 않았습니다.
+✅ gospel 1.00 |  그래도 떠나기는 어렵습니다. 부모님 마음을 다칠까 사랑을 잃을까 두렵습니다. 그러나 그리스도 안에서 우리는 얻어낼 수 없기에 잃을 수도 없는 사랑을 받았습니다. 그 사랑 안에서 떠나고 또 공경합니다.
+✅ end 0.97 |  부모님께 이렇게 여쭤보세요. 아버지, 어머니, 제가 두 분을 존경하고 공경한다는 것을 아시죠? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c2.html
+  0/2113 장 (0초)
+  240/2113 장 (20초)
+  480/2113 장 (34초)
+  720/2113 장 (52초)
+  960/2113 장 (66초)
+  1200/2113 장 (80초)
+  1440/2113 장 (94초)
+  1680/2113 장 (113초)
+  1920/2113 장 (131초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.silent.mp4 (2114장, 70.42초, 144초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.wav (70.7초 · 내레이션 6장면 · 효과음 12개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c2-ko-short.mp4 (11832.2KB)
+✅ 텔레그램 전송 완료
+done 2 22:39:50
+== 3 22:39:50
+  hook      11.02초  말한 대로 사 왔는데, 왜 틀렸을까요? 진오의 부탁대로, 보람이는 전등을
+  words      7.35초  진오가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다.
+  define    13.02초  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이, 말하는 사람의 의도
+  heart      9.86초  전등도 이렇게 엇갈린다면, 마음은 어떨까요? 고개를 숙인 채 하는 말, 
+  gospel    15.29초  우리가 잘 듣지 못하는 것은, 이미 나의 세계로 가득 차 있기 때문입니다
+  end        8.89초  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아?
+→ /home/beekorea/claude-artifacts/motion/cm-c3.narr-ko.js · 합계 65.4초
+✅ hook 0.96 |  말한 대로 사왔는데 왜 틀렸을까요? 진호의 부탁대로 보람이는 전등을 사왔습니다. 그런데 진호는 만족스럽지 않았습니다.
+✅ words 0.98 |  진호가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다. 말은 같았지만 뜻은 달랐습니다.
+✅ define 0.98 |  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이 말하는 사람의 의도를 이해하도록 하는 것. 그래서 확인하는 질문이 필요합니다. 형광등이요? 아, 백열전고요?
+✅ heart 1.00 |  전등도 이렇게 엇갈린다면 마음은 어떨까요? 고개를 숙인 채 하는 말. 응, 잘 지내. 말만 듣고 지나치면 진짜 뜻을 놓칩니다.
+✅ gospel 1.00 |  우리가 잘 듣지 못하는 것은 이미 나의 세계로 가득 차 있기 때문입니다. 그러나 그리스도는 부인하고 떠난 제자들까지 끝까지 사랑하셨습니다. 그 조건 없는 사랑을 받은 우리는 귀 기울여 들음으로 그 사랑을 나타냅니다.
+✅ end 1.00 |  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c3.html
+  0/2080 장 (0초)
+  240/2080 장 (24초)
+  480/2080 장 (42초)
+  720/2080 장 (56초)
+  960/2080 장 (68초)
+  1200/2080 장 (89초)
+  1440/2080 장 (108초)
+  1680/2080 장 (121초)
+  1920/2080 장 (136초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.silent.mp4 (2081장, 69.33초, 148초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.wav (69.6초 · 내레이션 6장면 · 효과음 19개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.mp4 (18M)
+✅ 텔레그램 전송 완료 — cm-c3-ko-short.mp4 (17856.7KB)
+✅ 텔레그램 전송 완료
+done 3 22:43:25
+== 6 23:01:01
+  hook      10.75초  성경은 왜, 부부의 성을 이렇게 자주 말할까요? 학습서는 말합니다. 성은
+  scale     11.22초  세상은 아무 제약이 없다고 말하고, 어떤 이들은 불결한 것으로 여깁니다.
+  gift       7.42초  결혼 안에서, 서로 헌신하는 사랑 안에서 표현되는 성은, 놀랍고도 고귀한
+  care       9.64초  그래서 학습서는, 서로의 필요를 살피라고 말합니다. 사랑과 호감의 표현이
+  gospel    14.29초  그러나 이 선물은, 사람의 죄로 왜곡되고 오용되어 왔습니다. 그리스도께서
+  end       12.87초  부부라면 오늘 이야기해 보세요. 우리에게 더 필요한 것은, 시간일까, 둘
+→ /home/beekorea/claude-artifacts/motion/cm-c6.narr-ko.js · 합계 66.2초
+✅ hook 1.00 |  성경은 왜 부부의 성을 이렇게 자주 말할까요? 학습서는 말합니다. 성은 하나님이 천지창조 때 처음부터 계획하신 것 중 하나입니다.
+✅ scale 1.00 |  세상은 아무 제약이 없다고 말하고 어떤 이들은 불결한 것으로 여깁니다. 성경은 둘 다 아니라고 말합니다. 모든 사람은 결혼을 귀히 여기고 침소를 더럽히지 않게 하라.
+✅ gift 1.00 |  결혼 안에서 서로 헌신하는 사랑 안에서 표현되는 성은 놀랍고도 고귀한 것, 하나님이 주신 귀한 선물입니다.
+✅ care 1.00 |  그래서 학습서는 서로의 필요를 살피라고 말합니다. 사랑과 호감의 표현이 없으면 이용당한다고 느끼고 무관심은 결혼 전체를 다치게 합니다.
+✅ gospel 1.00 |  그러나 이 선물은 사람의 죄로 왜곡되고 오용되어 왔습니다. 그리스도께서는 교회를 사랑하여 자신을 주시고 말씀으로 깨끗하게 하셨습니다. 후회와 상처가 있는 사람도 그 은혜 앞에 나아올 수 있습니다.
+✅ end 1.00 |  부부라면 오늘 이야기해보세요. 우리에게 더 필요한 것은 시간일까? 둘만의 자리일까? 헌신일까? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c6.html
+  0/2103 장 (0초)
+  240/2103 장 (21초)
+  480/2103 장 (37초)
+  720/2103 장 (49초)
+  960/2103 장 (70초)
+  1200/2103 장 (91초)
+  1440/2103 장 (110초)
+  1680/2103 장 (127초)
+  1920/2103 장 (144초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c6-ko-short.silent.mp4 (2104장, 70.09초, 157초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c6-ko-short.wav (70.4초 · 내레이션 6장면 · 효과음 14개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c6-ko-short.mp4 (14M)
+✅ 텔레그램 전송 완료 — cm-c6-ko-short.mp4 (13723.9KB)
+✅ 텔레그램 전송 완료
+done 6 23:04:49
+== 7 23:04:55
+  hook       7.99초  결혼할 사이인데, 왜 기다려야 할까요? 학습서 연구과제에는, 한 약혼 커
+  claim      8.98초  경제적인 것 때문에 1, 2년을 기다려야 해요. 그런데 우리는 삶을 서로
+  answer    12.43초  학습서 부록에서, 존 화이트는 답합니다. 하나님이나 다른 어느 누가 보더
+  body      10.31초  성경은 말합니다. 너희는 너희 자신의 것이 아니라. 하나님은 성을 억누르
+  gospel    16.95초  과거 때문에 죄책감에 눌려 있나요? 하나님의 받아들이심은 우리의 성실함이
+  end       11.03초  예비 부부도, 기혼 부부도 나누어 보세요. 결혼의 목적을, 우리는 얼마나
+→ /home/beekorea/claude-artifacts/motion/cm-c7.narr-ko.js · 합계 67.7초
+✅ hook 1.00 |  결혼할 사이인데 왜 기다려야 할까요? 학습서 연구과제에는 한 약혼 커플의 고민이 실려있습니다.
+✅ claim 1.00 |  경제적인 것 때문에 1, 2년을 기다려야 해요. 그런데 우리는 삶을 서로에게 바치기로 했으니 하나님 앞에서 이미 결혼한 것 아닌가요?
+✅ answer 1.00 |  학습서 부록에서 존 화이트는 답합니다. 하나님이나 다른 어느 누가 보더라도 성적 관계가 결혼을 구성하지는 않는다. 결혼은 두 사람이 정식으로 결혼함으로써 시작됩니다.
+✅ body 1.00 |  성경은 말합니다. 너희는 너희 자신의 것이 아니라 하나님은 성을 억누르려 하시지 않고 결혼이라는 안전한 틀 안에서 참된 기쁨을 누리기를 원하십니다.
+✅ gospel 0.99 |  과거 때문에 죄책감에 눌려있나요? 하나님의 받아들이심은 우리의 성실함이 아니라 오로지 언제나 그리스도의 공로에 기초합니다. 그리스도의 죽음, 오직 그것만이 모든 죄를 갚아줍니다. 그 은혜 앞에 정직하게 고백하며 나와오세요.
+✅ end 1.00 |  예비 부부도 기혼 부부도 나누어 보세요. 결혼의 목적을 우리는 얼마나 분명하게 나누었나? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께!
+→ motion/cm-c7.html
+  0/2148 장 (0초)
+  240/2148 장 (21초)
+  480/2148 장 (39초)
+  720/2148 장 (54초)
+  960/2148 장 (66초)
+  1200/2148 장 (86초)
+  1440/2148 장 (100초)
+  1680/2148 장 (113초)
+  1920/2148 장 (128초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c7-ko-short.silent.mp4 (2149장, 71.59초, 144초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c7-ko-short.wav (71.9초 · 내레이션 6장면 · 효과음 13개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c7-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c7-ko-short.mp4 (11518.7KB)
+✅ 텔레그램 전송 완료
+done 7 23:08:28
+== 8 23:10:38
+  hook      11.93초  기혼자 대부분은, 어느 때 더는 희망이 없다고 느낀다. 학습서가 솔직하게
+  choice     4.33초  물론 부부 사랑의 핵심은, 자기를 주는 의지적 선택입니다.
+  grace      9.26초  하지만 선택할 힘조차 없을 때가 있습니다. 그때 그리스도 안에 있는 사람
+  blocks     8.84초  학습서에 실린 크랩은, 결혼을 세우는 세 블록을 말합니다. 바닥에 은혜,
+  gospel    14.26초  무조건 사랑받는 안전감, 삶의 의미를 아는 중요감. 부부든 미혼이든, 오
+  end       13.43초  내 결혼에서, 또 가까운 관계에서, 가장 변하기 힘든 곳은 어디인가요? 
+→ /home/beekorea/claude-artifacts/motion/cm-c8.narr-ko.js · 합계 62.0초
+✅ hook 1.00 |  기혼자 대부분은 어느 때 더는 희망이 없다고 느낀다. 학습서가 솔직하게 하는 말입니다. 그렇다면 다시 시작할 힘은 어디서 얻을까요?
+✅ choice 1.00 |  물론 부부 사랑의 핵심은 자기를 주는 의지적 선택입니다.
+✅ grace 0.95 |  하지만 선택할 힘조차 없을 때가 있습니다. 그때 그리스도 안에 있는 사람은 하나님의 무한한 은혜에 의존할 수 있습니다. 내 은혜가 내게 좋카도다.
+✅ blocks 0.98 |  학습서에 실린 크랩은 결혼을 세우는 세 블럭을 말합니다. 바닥에 은혜, 그 위에 하나님께 순종하는 헌신, 그리고 용서 위에 세우는 수용.
+✅ gospel 1.00 |  무조건 사랑받는 안전감, 삶의 의미를 아는 중요감. 부부든 미혼이든 오직 그리스도만이 이 필요를 채워주십니다. 우리가 얼마나 큰 용서를 받았는지 기억할 때 대가 없이 용서하고 섬길 수 있습니다.
+✅ end 0.98 |  내 결혼에서 또 가까운 관계에서 가장 변하기 힘든 곳은 어딘가요? 그곳을 하나님의 은혜에 맡겨봅시다. 그리스도인의 결혼, 하나님의 설계도대로. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c8.html
+  0/2053 장 (0초)
+  240/2053 장 (21초)
+  480/2053 장 (40초)
+  720/2053 장 (55초)
+  960/2053 장 (69초)
+  1200/2053 장 (82초)
+  1440/2053 장 (94초)
+  1680/2053 장 (108초)
+  1920/2053 장 (125초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c8-ko-short.silent.mp4 (2054장, 68.44초, 134초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c8-ko-short.wav (68.7초 · 내레이션 6장면 · 효과음 17개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c8-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c8-ko-short.mp4 (11710.4KB)
+✅ 텔레그램 전송 완료
+done 8 23:14:03
+== 4 05:23:29
+  hook       9.64초  화가 나도 꾹 참는 것, 그리스도인다운 걸까요? 학습서에 인용된 크랩은,
+  dump       6.21초  그렇다고 쏟아내는 것도 답이 아닙니다. 내 권리를 주장하며 쏟아낸 말은,
+  verse      9.61초  성경은 말합니다. 분을 내어도 죄를 짓지 말며, 해가 지도록 분을 품지 
+  way        8.92초  학습서는 두 걸음을 말합니다. 먼저 내 감정을 하나님 앞에서 인정하고, 
+  gospel    13.68초  그래도 내 힘으로는 용서가 안 될 때가 있습니다. 서로 용서하기를, 하나
+  end        9.64초  오늘 화가 날 때 이렇게 물어보세요. 지금 이 말이, 배우자를 섬기는 데
+→ /home/beekorea/claude-artifacts/motion/cm-c4.narr-ko.js · 합계 57.7초
+✅ hook 1.00 |  화가 나도 꾹 참는 것, 그리스도인다운 걸까요? 학습서에 인용된 크랩은 감정을 묻어두는 것을 영적 사기 행각이라고 말합니다.
+✅ dump 1.00 |  그렇다고 쏟아내는 것도 답이 아닙니다. 내 권리를 주장하며 쏟아낸 말은 배우자를 세우지 못합니다.
+✅ verse 1.00 |  성경은 말합니다. 분을 내어도 죄를 짓지 말며 해가 지도록 분을 품지 말고 화를 인정하되 죄로 번지기 전에 그날 안에 풀라는 뜻입니다.
+✅ way 1.00 |  학습서는 두 걸음을 말합니다. 먼저 내 감정을 하나님 앞에서 인정하고 그 표현이 배우자를 섬기는 데 도움이 되면 말하고 아니면 삼갑니다.
+✅ gospel 0.99 |  그래도 내 힘으로는 용서가 안 될 때가 있습니다. 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이하라. 먼저 갑없이 용서받은 우리에게 하나님은 구할 때 용서할 능력도 주십니다.
+✅ end 0.92 |  오늘 화가 날 때 이렇게 물어보세요. 지금 이 말이 배우자를 섬기는 데 도움이 될까? 그리스도인의 결혼. 학습서로 먼저 속으로 매서 함께.
+→ motion/cm-c4.html
+  0/1848 장 (0초)
+  240/1848 장 (21초)
+  480/1848 장 (40초)
+  720/1848 장 (61초)
+  960/1848 장 (78초)
+  1200/1848 장 (93초)
+  1440/1848 장 (112초)
+  1680/1848 장 (129초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c4-ko-short.silent.mp4 (1849장, 61.59초, 142초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c4-ko-short.wav (61.9초 · 내레이션 6장면 · 효과음 15개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c4-ko-short.mp4 (17M)
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 791, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 497, in _make_request
+    conn.request(
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 409, in request
+    self.send(chunk)
+  File "/usr/lib/python3.12/http/client.py", line 1084, in send
+    self.sock.sendall(data)
+  File "/usr/lib/python3.12/ssl.py", line 1224, in sendall
+    v = self.send(byte_view[count:])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1193, in send
+    return self._sslobj.write(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The write operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 845, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 472, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 791, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 497, in _make_request
+    conn.request(
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 409, in request
+    self.send(chunk)
+  File "/usr/lib/python3.12/http/client.py", line 1084, in send
+    self.sock.sendall(data)
+  File "/usr/lib/python3.12/ssl.py", line 1224, in sendall
+    v = self.send(byte_view[count:])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1193, in send
+    return self._sslobj.write(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', TimeoutError('The write operation timed out'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/beekorea/scripts/telegram-send.py", line 178, in <module>
+    send_file(args[1], " ".join(args[2:]), photo=args[0] == "--photo")
+  File "/home/beekorea/scripts/telegram-send.py", line 146, in send_file
+    resp = requests.post(
+           ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 501, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', TimeoutError('The write operation timed out'))
+✅ 텔레그램 전송 완료
+done 4 05:31:44
+== 5 05:31:54
+  hook      12.71초  부부 싸움, 결국 누가 이기느냐의 싸움일까요? 학습서는 말합니다. 남성과
+  restore   10.36초  그러나 그리스도 안에서, 저주의 줄은 사라졌습니다. 지배는, 상호 섬김으
+  roles     13.58초  남편은 제자들의 발을 씻기신 주님처럼, 아내와 의논하고 그 의견을 존중합
+  gospel    13.59초  그리스도께서는, 죄로 죽었고 배반한 우리를 위해 자신을 내어주셨습니다. 
+  end        9.56초  오늘 스스로에게 물어보세요. 나는 오늘, 이기려 했나, 섬기려 했나? 그
+→ /home/beekorea/claude-artifacts/motion/cm-c5.narr-ko.js · 합계 59.8초
+✅ hook 1.00 |  부부싸움. 결국 누가 이기느냐의 싸움일까요? 학습서는 말합니다. 남성과 여성의 권력투쟁은 창조때가 아니라 죄가 들어온 뒤에 시작되었습니다.
+✅ restore 0.97 |  그러나 그리스도 안에서 저주의 줄은 사라졌습니다. 집에는 상호 섬김으로 대치될 것입니다. 성경은 말합니다. 그리스도를 경외함으로 피차 복종하라.
+✅ roles 1.00 |  남편은 제자들의 발을 씻기신 주님처럼 아내와 의논하고 그 의견을 존중합니다. 바울은 이렇게 요약합니다. 각각 자기의 아내 사랑하기를 자신같이 하고 아내도 자기 남편을 존경하라.
+✅ gospel 1.00 |  그리스도께서는 죄로 죽었고 배반한 우리를 위해 자신을 내어주셨습니다. 그 사랑을 먼저 받은 우리는 이기려 하기보다 섬기고 그러지 못했을 때는 주님께 그리고 배우자에게 용서를 구합니다.
+✅ end 1.00 |  오늘 스스로에게 물어보세요. 나는 오늘 이기려 했나 섬기려 했나? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c5.html
+  0/1897 장 (0초)
+  240/1897 장 (21초)
+  480/1897 장 (38초)
+  720/1897 장 (51초)
+  960/1897 장 (70초)
+  1200/1897 장 (88초)
+  1440/1897 장 (108초)
+  1680/1897 장 (125초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c5-ko-short.silent.mp4 (1898장, 63.23초, 140초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c5-ko-short.wav (63.5초 · 내레이션 5장면 · 효과음 14개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c5-ko-short.mp4 (16M)
+✅ 텔레그램 전송 완료 — cm-c5-ko-short.mp4 (15559.0KB)
+✅ 텔레그램 전송 완료
+done 5 05:39:13
+== 3 05:39:13
+  hook      11.02초  말한 대로 사 왔는데, 왜 틀렸을까요? 진오의 부탁대로, 보람이는 전등을
+  words      7.35초  진오가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다.
+  define    13.02초  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이, 말하는 사람의 의도
+  heart      9.86초  전등도 이렇게 엇갈린다면, 마음은 어떨까요? 고개를 숙인 채 하는 말, 
+  gospel    15.29초  우리가 잘 듣지 못하는 것은, 이미 나의 세계로 가득 차 있기 때문입니다
+  end        8.89초  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아?
+→ /home/beekorea/claude-artifacts/motion/cm-c3.narr-ko.js · 합계 65.4초
+✅ hook 0.96 |  말한 대로 사왔는데 왜 틀렸을까요? 진호의 부탁대로 보람이는 전등을 사왔습니다. 그런데 진호는 만족스럽지 않았습니다.
+✅ words 0.98 |  진호가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다. 말은 같았지만 뜻은 달랐습니다.
+✅ define 0.98 |  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이 말하는 사람의 의도를 이해하도록 하는 것. 그래서 확인하는 질문이 필요합니다. 형광등이요? 아, 백열전고요?
+✅ heart 1.00 |  전등도 이렇게 엇갈린다면 마음은 어떨까요? 고개를 숙인 채 하는 말. 응, 잘 지내. 말만 듣고 지나치면 진짜 뜻을 놓칩니다.
+✅ gospel 1.00 |  우리가 잘 듣지 못하는 것은 이미 나의 세계로 가득 차 있기 때문입니다. 그러나 그리스도는 부인하고 떠난 제자들까지 끝까지 사랑하셨습니다. 그 조건 없는 사랑을 받은 우리는 귀 기울여 들음으로 그 사랑을 나타냅니다.
+✅ end 1.00 |  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c3.html
+  0/2113 장 (0초)
+  240/2113 장 (22초)
+  480/2113 장 (41초)
+  720/2113 장 (54초)
+  960/2113 장 (66초)
+  1200/2113 장 (87초)
+  1440/2113 장 (107초)
+  1680/2113 장 (120초)
+  1920/2113 장 (134초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.silent.mp4 (2114장, 70.44초, 148초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.wav (70.7초 · 내레이션 6장면 · 효과음 19개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.mp4 (19M)
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 791, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 497, in _make_request
+    conn.request(
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 409, in request
+    self.send(chunk)
+  File "/usr/lib/python3.12/http/client.py", line 1084, in send
+    self.sock.sendall(data)
+  File "/usr/lib/python3.12/ssl.py", line 1224, in sendall
+    v = self.send(byte_view[count:])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1193, in send
+    return self._sslobj.write(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The write operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 845, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 472, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 791, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 497, in _make_request
+    conn.request(
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 409, in request
+    self.send(chunk)
+  File "/usr/lib/python3.12/http/client.py", line 1084, in send
+    self.sock.sendall(data)
+  File "/usr/lib/python3.12/ssl.py", line 1224, in sendall
+    v = self.send(byte_view[count:])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1193, in send
+    return self._sslobj.write(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', TimeoutError('The write operation timed out'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/beekorea/scripts/telegram-send.py", line 178, in <module>
+    send_file(args[1], " ".join(args[2:]), photo=args[0] == "--photo")
+  File "/home/beekorea/scripts/telegram-send.py", line 146, in send_file
+    resp = requests.post(
+           ^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/adapters.py", line 501, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', TimeoutError('The write operation timed out'))
+✅ 텔레그램 전송 완료
+done 3 05:47:40
+== 5 05:48:19
+  hook      12.71초  부부 싸움, 결국 누가 이기느냐의 싸움일까요? 학습서는 말합니다. 남성과
+  restore   11.20초  그러나 그리스도 안에서, 저주의 줄은 사라졌습니다. 이제 지배는, 상호 
+  roles     13.58초  남편은 제자들의 발을 씻기신 주님처럼, 아내와 의논하고 그 의견을 존중합
+  gospel    13.59초  그리스도께서는, 죄로 죽었고 배반한 우리를 위해 자신을 내어주셨습니다. 
+  end        9.56초  오늘 스스로에게 물어보세요. 나는 오늘, 이기려 했나, 섬기려 했나? 그
+→ /home/beekorea/claude-artifacts/motion/cm-c5.narr-ko.js · 합계 60.6초
+✅ hook 1.00 |  부부싸움. 결국 누가 이기느냐의 싸움일까요? 학습서는 말합니다. 남성과 여성의 권력투쟁은 창조때가 아니라 죄가 들어온 뒤에 시작되었습니다.
+✅ restore 0.97 |  그러나 그리스도 안에서 저주의 줄은 사라졌습니다. 이제 집에는 상호 섬김으로 대치될 것입니다. 성경은 말합니다. 그리스도를 경외함으로 피차 복종하라.
+✅ roles 1.00 |  남편은 제자들의 발을 씻기신 주님처럼 아내와 의논하고 그 의견을 존중합니다. 바울은 이렇게 요약합니다. 각각 자기의 아내 사랑하기를 자신같이 하고 아내도 자기 남편을 존경하라.
+✅ gospel 1.00 |  그리스도께서는 죄로 죽었고 배반한 우리를 위해 자신을 내어주셨습니다. 그 사랑을 먼저 받은 우리는 이기려 하기보다 섬기고 그러지 못했을 때는 주님께 그리고 배우자에게 용서를 구합니다.
+✅ end 1.00 |  오늘 스스로에게 물어보세요. 나는 오늘 이기려 했나 섬기려 했나? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c5.html
+  0/1922 장 (0초)
+  240/1922 장 (21초)
+  480/1922 장 (38초)
+  720/1922 장 (50초)
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at /home/beekorea/claude-artifacts/tools/render-motion.cjs:47:28
+
+Node.js v22.23.4
+[in#0/image2pipe @ 0x5e63c8968e40] Error during demuxing: Immediate exit requested
+[vost#0:0/libx264 @ 0x5e63c89756c0] Error submitting a packet to the muxer: Immediate exit requested
+[out#0/mp4 @ 0x5e63c896af80] Error muxing a packet
+[out#0/mp4 @ 0x5e63c896af80] Error writing trailer: Immediate exit requested
+[out#0/mp4 @ 0x5e63c896af80] Error closing file: Immediate exit requested
+== 5 06:16:39
+  hook      12.71초  부부 싸움, 결국 누가 이기느냐의 싸움일까요? 학습서는 말합니다. 남성과
+  restore   11.20초  그러나 그리스도 안에서, 저주의 줄은 사라졌습니다. 이제 지배는, 상호 
+  roles     13.58초  남편은 제자들의 발을 씻기신 주님처럼, 아내와 의논하고 그 의견을 존중합
+  gospel    13.59초  그리스도께서는, 죄로 죽었고 배반한 우리를 위해 자신을 내어주셨습니다. 
+  end        9.56초  오늘 스스로에게 물어보세요. 나는 오늘, 이기려 했나, 섬기려 했나? 그
+→ /home/beekorea/claude-artifacts/motion/cm-c5.narr-ko.js · 합계 60.6초
+✅ hook 1.00 |  부부싸움. 결국 누가 이기느냐의 싸움일까요? 학습서는 말합니다. 남성과 여성의 권력투쟁은 창조때가 아니라 죄가 들어온 뒤에 시작되었습니다.
+✅ restore 0.97 |  그러나 그리스도 안에서 저주의 줄은 사라졌습니다. 이제 집에는 상호 섬김으로 대치될 것입니다. 성경은 말합니다. 그리스도를 경외함으로 피차 복종하라.
+✅ roles 1.00 |  남편은 제자들의 발을 씻기신 주님처럼 아내와 의논하고 그 의견을 존중합니다. 바울은 이렇게 요약합니다. 각각 자기의 아내 사랑하기를 자신같이 하고 아내도 자기 남편을 존경하라.
+✅ gospel 1.00 |  그리스도께서는 죄로 죽었고 배반한 우리를 위해 자신을 내어주셨습니다. 그 사랑을 먼저 받은 우리는 이기려 하기보다 섬기고 그러지 못했을 때는 주님께 그리고 배우자에게 용서를 구합니다.
+✅ end 1.00 |  오늘 스스로에게 물어보세요. 나는 오늘 이기려 했나 섬기려 했나? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c5.html
+  0/1922 장 (0초)
+  240/1922 장 (22초)
+  480/1922 장 (39초)
+  720/1922 장 (51초)
+  960/1922 장 (71초)
+  1200/1922 장 (89초)
+  1440/1922 장 (109초)
+  1680/1922 장 (126초)
+  1920/1922 장 (143초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c5-ko-short.silent.mp4 (1923장, 64.06초, 144초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c5-ko-short.wav (64.4초 · 내레이션 5장면 · 효과음 14개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c5-ko-short.mp4 (16M)
+✅ 텔레그램 전송 완료 — cm-c5-ko-short.mp4 (15852.2KB)
+✅ 텔레그램 전송 완료
+done 5 06:20:10
+== 4 07:04:46
+  hook       9.64초  화가 나도 꾹 참는 것, 그리스도인다운 걸까요? 학습서에 인용된 크랩은,
+  dump       6.21초  그렇다고 쏟아내는 것도 답이 아닙니다. 내 권리를 주장하며 쏟아낸 말은,
+  verse      9.61초  성경은 말합니다. 분을 내어도 죄를 짓지 말며, 해가 지도록 분을 품지 
+  way        8.92초  학습서는 두 걸음을 말합니다. 먼저 내 감정을 하나님 앞에서 인정하고, 
+  gospel    13.68초  그래도 내 힘으로는 용서가 안 될 때가 있습니다. 서로 용서하기를, 하나
+  end        9.64초  오늘 화가 날 때 이렇게 물어보세요. 지금 이 말이, 배우자를 섬기는 데
+→ /home/beekorea/claude-artifacts/motion/cm-c4.narr-ko.js · 합계 57.7초
+✅ hook 1.00 |  화가 나도 꾹 참는 것, 그리스도인다운 걸까요? 학습서에 인용된 크랩은 감정을 묻어두는 것을 영적 사기 행각이라고 말합니다.
+✅ dump 1.00 |  그렇다고 쏟아내는 것도 답이 아닙니다. 내 권리를 주장하며 쏟아낸 말은 배우자를 세우지 못합니다.
+✅ verse 1.00 |  성경은 말합니다. 분을 내어도 죄를 짓지 말며 해가 지도록 분을 품지 말고 화를 인정하되 죄로 번지기 전에 그날 안에 풀라는 뜻입니다.
+✅ way 1.00 |  학습서는 두 걸음을 말합니다. 먼저 내 감정을 하나님 앞에서 인정하고 그 표현이 배우자를 섬기는 데 도움이 되면 말하고 아니면 삼갑니다.
+✅ gospel 0.99 |  그래도 내 힘으로는 용서가 안 될 때가 있습니다. 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이하라. 먼저 갑없이 용서받은 우리에게 하나님은 구할 때 용서할 능력도 주십니다.
+✅ end 0.92 |  오늘 화가 날 때 이렇게 물어보세요. 지금 이 말이 배우자를 섬기는 데 도움이 될까? 그리스도인의 결혼. 학습서로 먼저 속으로 매서 함께.
+→ motion/cm-c4.html
+  0/1848 장 (0초)
+  240/1848 장 (22초)
+  480/1848 장 (42초)
+  720/1848 장 (63초)
+  960/1848 장 (79초)
+  1200/1848 장 (95초)
+  1440/1848 장 (114초)
+  1680/1848 장 (132초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c4-ko-short.silent.mp4 (1849장, 61.59초, 144초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c4-ko-short.wav (61.9초 · 내레이션 6장면 · 효과음 15개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c4-ko-short.mp4 (15M)
+✅ 텔레그램 전송 완료 — cm-c4-ko-short.mp4 (15147.4KB)
+✅ 텔레그램 전송 완료
+done 4 07:08:08
+== 3 07:35:06
+  hook      11.02초  말한 대로 사 왔는데, 왜 틀렸을까요? 진오의 부탁대로, 보람이는 전등을
+  words      7.35초  진오가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다.
+  define    13.02초  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이, 말하는 사람의 의도
+  heart      9.86초  전등도 이렇게 엇갈린다면, 마음은 어떨까요? 고개를 숙인 채 하는 말, 
+  gospel    15.29초  우리가 잘 듣지 못하는 것은, 이미 나의 세계로 가득 차 있기 때문입니다
+  end        8.89초  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아?
+→ /home/beekorea/claude-artifacts/motion/cm-c3.narr-ko.js · 합계 65.4초
+✅ hook 0.96 |  말한 대로 사왔는데 왜 틀렸을까요? 진호의 부탁대로 보람이는 전등을 사왔습니다. 그런데 진호는 만족스럽지 않았습니다.
+✅ words 0.98 |  진호가 생각한 전등은 백열전구, 보람이가 생각한 전등은 형광등이었습니다. 말은 같았지만 뜻은 달랐습니다.
+✅ define 0.98 |  학습서는 의사소통을 이렇게 정의합니다. 듣는 사람이 말하는 사람의 의도를 이해하도록 하는 것. 그래서 확인하는 질문이 필요합니다. 형광등이요? 아, 백열전고요?
+✅ heart 1.00 |  전등도 이렇게 엇갈린다면 마음은 어떨까요? 고개를 숙인 채 하는 말. 응, 잘 지내. 말만 듣고 지나치면 진짜 뜻을 놓칩니다.
+✅ gospel 1.00 |  우리가 잘 듣지 못하는 것은 이미 나의 세계로 가득 차 있기 때문입니다. 그러나 그리스도는 부인하고 떠난 제자들까지 끝까지 사랑하셨습니다. 그 조건 없는 사랑을 받은 우리는 귀 기울여 들음으로 그 사랑을 나타냅니다.
+✅ end 1.00 |  오늘 이렇게 물어보세요. 내가 당신의 세계를 잘 이해하고 있는 것 같아? 그리스도인의 결혼. 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c3.html
+  0/2113 장 (0초)
+  240/2113 장 (23초)
+  480/2113 장 (42초)
+  720/2113 장 (55초)
+  960/2113 장 (67초)
+  1200/2113 장 (88초)
+  1440/2113 장 (108초)
+  1680/2113 장 (121초)
+  1920/2113 장 (135초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.silent.mp4 (2114장, 70.44초, 149초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.wav (70.7초 · 내레이션 6장면 · 효과음 19개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c3-ko-short.mp4 (17M)
+✅ 텔레그램 전송 완료 — cm-c3-ko-short.mp4 (16566.1KB)
+✅ 텔레그램 전송 완료
+done 3 07:38:40
+== 2 07:38:46
+  hook      10.38초  성경이 부모를 떠나라고 쓴 그때, 결혼한 아들은 아버지 집 바로 곁에 장
+  meaning    8.49초  학습서는 말합니다. 떠남은 이사만이 아닙니다. 사랑과 충성의 첫 자리가,
+  story      9.30초  그래서 따로 살아도 못 떠날 수 있고, 함께 살아도 떠날 수 있습니다. 
+  honor      9.03초  그럼 부모님 말씀은 이제 안 들어도 될까요? 성경은 말합니다. 네 부모를
+  gospel    14.86초  그래도 떠나기는 어렵습니다. 부모님 마음을 다칠까, 사랑을 잃을까 두렵습
+  end       13.09초  부모님께 이렇게 여쭤 보세요. 아버지, 어머니, 제가 두 분을 존경하고 
+→ /home/beekorea/claude-artifacts/motion/cm-c2.narr-ko.js · 합계 65.2초
+✅ hook 1.00 |  성경이 부모를 떠나라고 쓴 그때 결혼한 아들은 아버지 집 바로 곁에 장막을 치고 살았습니다. 그런데 왜 떠나라고 했을까요?
+✅ meaning 1.00 |  학습서는 말합니다. 떠남은 이사만이 아닙니다. 사랑과 충성의 첫자리가 부모에게서 배우자로 옮겨가는 것입니다.
+✅ story 1.00 |  그래서 따로 살아도 못 떠날 수 있고 함께 살아도 떠날 수 있습니다. 학습서의 한 부부는 집은 따로였지만 아직 떠나지 못했습니다.
+✅ honor 0.97 |  그럼 부모님 말씀은 이제 안 들어도 될까요? 성경은 말합니다. 내 부모를 공경하라. 떠남은 공경도 돌봄도 끝내지 않았습니다.
+✅ gospel 1.00 |  그래도 떠나기는 어렵습니다. 부모님 마음을 다칠까 사랑을 잃을까 두렵습니다. 그러나 그리스도 안에서 우리는 얻어낼 수 없기에 잃을 수도 없는 사랑을 받았습니다. 그 사랑 안에서 떠나고 또 공경합니다.
+✅ end 0.97 |  부모님께 이렇게 여쭤보세요. 아버지, 어머니, 제가 두 분을 존경하고 공경한다는 것을 아시죠? 그리스도인의 결혼, 학습서로 먼저 소그룹에서 함께.
+→ motion/cm-c2.html
+  0/2113 장 (0초)
+  240/2113 장 (20초)
+  480/2113 장 (34초)
+  720/2113 장 (48초)
+  960/2113 장 (60초)
+  1200/2113 장 (72초)
+  1440/2113 장 (86초)
+  1680/2113 장 (104초)
+  1920/2113 장 (121초)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.silent.mp4 (2114장, 70.42초, 134초 걸림)
+완료: /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.wav (70.7초 · 내레이션 6장면 · 효과음 12개)
+→ /home/beekorea/claude-artifacts/motion/cm-shorts/out/cm-c2-ko-short.mp4 (12M)
+✅ 텔레그램 전송 완료 — cm-c2-ko-short.mp4 (11308.8KB)
+✅ 텔레그램 전송 완료
+done 2 07:42:03
