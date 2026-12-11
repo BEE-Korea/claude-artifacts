@@ -14,7 +14,8 @@
   @page { size: 297mm 210mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --ink:#1f2a3a; --navy:#22406e; --accent:#8a6d45; --line:#b9ad98; --soft:#6b7280; --bg:#f4f2ee; }
-  body { font-family: "Noto Sans KR", "Noto Sans CJK KR", sans-serif; color: var(--ink); background: var(--bg); }
+  body { font-family: "Noto Sans KR", "Noto Sans CJK KR", sans-serif; color: var(--ink); background: var(--bg); font-synthesis: none; }
+  /* 굵은 글은 굵은 서체 파일로만(관리자 2026-12-11 「기본 폰트에 볼드 하면 안되고 폰트 중에 볼드를 골라야」) — 파일이 없으면 흉내 내지 않는다 */
   .serif { font-family: "Noto Serif KR", "Noto Serif CJK KR", serif; }
 
   /* ── 화면: 입력판 ── */
