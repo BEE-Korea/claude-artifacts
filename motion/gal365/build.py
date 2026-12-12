@@ -7,6 +7,7 @@
 그다음: narrate.py → tools/make-motion.sh g365-NNN ko short <출력>
 """
 import quote_check
+import step_check
 import json, pathlib, sys, re
 HERE = pathlib.Path(__file__).resolve().parent
 MOTION = HERE.parent
@@ -24,7 +25,8 @@ def main(n, imgdir="paint/", suffix=""):
         if v not in flat: sys.exit(f"⛔ 말씀이 개역개정 원문과 다르다: {d['ref']} — {v[:40]}…")
     else:
         print("⚠️ 개역개정 구절 파일이 없어 말씀 대조를 못 했다 (material/)")
-    quote_check.check_day(d, f"{n:03d}")   # 학습서 인용 대조 — _check.book 의 「」가 학습서 원문에 그대로 (quote_check.py)
+    quote_check.check_day(d, f"{n:03d}")
+    step_check.check_day(d, f"{n:03d}")   # 오늘 한 걸음 모양 — 오늘 할 수 있는 한 동작 · 막연한 말 · 장절 없는 찾기(step_check.py · 12/12 관리자)   # 학습서 인용 대조 — _check.book 의 「」가 학습서 원문에 그대로 (quote_check.py)
     say = {"hook": d["title_say"], "verse": f'{d["ref_say"]}. {d["verse_say"]}', "book": d["book_say"],
            "reflect": d["reflect_say"], "step": d["step_say"], "end": d["end_say"] + (" " + d["group_say"] if d.get("group_say") else "")}
     for k, v in say.items():
