@@ -40,3 +40,9 @@ motion/gal365/img/
 motion/gal365/promo/
 motion/g365-promo.*
 motion/audio/g365-promo/
+# BEE Korea 홍보 쇼츠(12/12): 기도지·소식지·DB 조사·의논 글은 공개 저장소에 올리지 않는다(VM 에만)
+motion/bee-shorts/research/
+motion/bee-shorts/round*/
+motion/bee-shorts/plan/
+motion/bee-shorts/img/
+motion/bee-shorts/out/
