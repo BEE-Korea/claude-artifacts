@@ -1,0 +1,8 @@
+✅ hook 1.00 | A young couple carried their newborn in a basket up and down steep mountains for two days. Where were they going?
+✅ grad 0.94 | to a graduation high in the mountains of Nepal. Some walked down for a whole day, slept, and set out again at 3 in the morning. Others walked for 12 hours.
+✅ deer 0.98 | A local pastor's wife smiled and said, these people are like deer. Ordinary Nepalese like us take much longer.
+✅ past 0.97 | In Nepal's mountains, this way of learning and teaching began in one village more than 20 years ago. When the missionary arrived, two men had walked for two days to meet him.
+✅ ask 1.00 | They had one request. Let us study the Bible just like our pastor does.
+✅ teach 1.00 | The missionary handed that study to three local pastors who had learned it first. Those who had learned now taught.
+✅ now 0.94 | From that small beginning, 78 seminars were held in Nepal last year alone. The school goes to the student. This is what BEE Korea does.
+✅ end 1.00 | Would your church like to study the Bible like this? Write to us.

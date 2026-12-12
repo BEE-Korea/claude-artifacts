@@ -46,3 +46,5 @@ motion/bee-shorts/round*/
 motion/bee-shorts/plan/
 motion/bee-shorts/img/
 motion/bee-shorts/out/
+motion/bee-shorts/**/_check-*.txt
+motion/bee-shorts/make.log
