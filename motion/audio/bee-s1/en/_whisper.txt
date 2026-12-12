@@ -4,5 +4,5 @@
 ✅ past 0.97 | In Nepal's mountains, this way of learning and teaching began in one village more than 20 years ago. When the missionary arrived, two men had walked for two days to meet him.
 ✅ ask 1.00 | They had one request. Let us study the Bible just like our pastor does.
 ✅ teach 1.00 | The missionary handed that study to three local pastors who had learned it first. Those who had learned now taught.
-✅ now 0.94 | From that small beginning, 78 seminars were held in Nepal last year alone. The school goes to the student. This is what BEE Korea does.
-✅ end 1.00 | Would your church like to study the Bible like this? Write to us.
+⚠️ now 0.69 | From that small beginning, in 2026, 342 people graduated in Nepal and 1,183 around the world. The school goes to the student.
+✅ end 1.00 | Would your church like to study the Bible like this? Write to us. With the word to the world. BEE Korea.

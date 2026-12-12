@@ -25,11 +25,11 @@ window.NARR={
   "text": "The missionary handed that study to three local pastors who had learned it first. Those who had learned, now taught."
  },
  "now": {
-  "dur": 10.082,
-  "text": "From that small beginning, seventy-eight seminars were held in Nepal last year alone. The school goes to the student. This is what BEE Korea does."
+  "dur": 11.788,
+  "text": "From that small beginning, in twenty twenty-six, three hundred forty-two people graduated in Nepal, and one thousand one hundred eighty-three around the world. The school goes to the student."
  },
  "end": {
-  "dur": 3.481,
-  "text": "Would your church like to study the Bible like this? Write to us."
+  "dur": 7.579,
+  "text": "Would your church like to study the Bible like this? Write to us. With the Word, to the World. BEE Korea."
  }
 };

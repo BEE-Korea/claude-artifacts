@@ -20,7 +20,7 @@ for L in ko en; do
   MP4=$OUT/bee-s$N-$L-short.mp4
   tools/make-motion.sh bee-s$N $L short "$OUT" >>"$LOG" 2>&1
   if [ -s "$MP4" ] && [ "$MP4" -nt "$M/bee-s$N.html" ]; then
-    [ $L = ko ] && C="홍보 쇼츠 ${N}편 한국어판 첫판 — $Q" || C="홍보 쇼츠 ${N}편 영어판 첫판 (English) — $Q"
+    [ $L = ko ] && C="홍보 쇼츠 ${N}편 한국어판 — $Q" || C="홍보 쇼츠 ${N}편 영어판 (English) — $Q"
     say --file "$MP4" "$C (유튜브는 관리자 확인 뒤)"
   else
     say --alert red 홍보쇼츠 "${N}편 $L 렌더 실패" --todo "Claude 세션에서 bee-shorts/make.log 확인" --detail "$(tail -3 "$LOG")"
